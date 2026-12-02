@@ -1,0 +1,1226 @@
+{
+  "about": "Simulated demo data, fictional businesses (demo). Alerts show signs of a violation, not proof; the final decision is made by the competent authority.",
+  "as_of": "2026-12-01",
+  "generated_at": "2026-12-02T21:35:08+05:00",
+  "id_counters": {
+    "promo": 9,
+    "trust": 5
+  },
+  "alerts": [
+    {
+      "id": "promo-0001",
+      "kind": "promotion",
+      "key": "promotion:917954603-99935287525133536-20260903",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "917954603",
+        "name": "Kamalak Market (demo)"
+      },
+      "promotion_id": "917954603-99935287525133536-20260903",
+      "product": "Mikroto'lqinli pech",
+      "mxik": "99935287525133536",
+      "category": "maishiy texnika",
+      "promotion": {
+        "start": "2026-09-03",
+        "end": "2026-09-20",
+        "days": 18,
+        "label": "-27%",
+        "old_price": 1940000.0,
+        "sale_price": 1410000.0,
+        "stated_pct": 27.0,
+        "real_pct_vs_old": 27.3,
+        "min30": 1440000.0,
+        "real_pct_vs_min30": 2.1
+      },
+      "flags": [
+        {
+          "kind": "old_above_min30",
+          "numbers": {
+            "old_price": 1940000.0,
+            "min30": 1440000.0,
+            "min30_date": "2026-08-04",
+            "excess_pct": 34.7222,
+            "coverage_days": 20
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-04",
+              "2026-09-03"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 40
+        },
+        {
+          "kind": "old_never_charged",
+          "numbers": {
+            "old_price": 1940000.0,
+            "max_paid_90d": 1440000.0,
+            "days_checked": 38,
+            "from": "2026-07-05",
+            "to": "2026-09-01"
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-05",
+              "2026-09-01",
+              "2026-09-03"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 30
+        },
+        {
+          "kind": "impossible_markup",
+          "numbers": {
+            "old_price": 1940000.0,
+            "sale_price": 1410000.0,
+            "cost": 1027670.0,
+            "cost_date": "2026-07-31",
+            "old_markup": 1.6855,
+            "sale_markup": 1.2393,
+            "normal_markup_business": 1.2125,
+            "normal_markup_category": 1.2134
+          },
+          "evidence": {
+            "receipt_dates": [],
+            "einvoice_ids": [
+              "EF-2026-000494",
+              "EF-2026-000836"
+            ]
+          },
+          "points": 25
+        },
+        {
+          "kind": "above_fair_price",
+          "numbers": {
+            "old_price": 1940000.0,
+            "fair_price": 1431299.3653,
+            "excess_pct": 35.5412,
+            "threshold_pct": 31.0,
+            "cost": 1015800.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-09-03"
+            ],
+            "einvoice_ids": [
+              "EF-2026-000836"
+            ]
+          },
+          "points": 25
+        }
+      ],
+      "rule_score": 100,
+      "model_p": 0.973,
+      "final_score": 100,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0002",
+      "kind": "promotion",
+      "key": "promotion:917954603-99973006443474239-20261013",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "917954603",
+        "name": "Kamalak Market (demo)"
+      },
+      "promotion_id": "917954603-99973006443474239-20261013",
+      "product": "Elektr choynak 1.7 L",
+      "mxik": "99973006443474239",
+      "category": "maishiy texnika",
+      "promotion": {
+        "start": "2026-10-13",
+        "end": "2026-11-03",
+        "days": 22,
+        "label": "-25%",
+        "old_price": 200000.0,
+        "sale_price": 150000.0,
+        "stated_pct": 25.0,
+        "real_pct_vs_old": 25.0,
+        "min30": 150000.0,
+        "real_pct_vs_min30": 0.0
+      },
+      "flags": [
+        {
+          "kind": "old_above_min30",
+          "numbers": {
+            "old_price": 200000.0,
+            "min30": 150000.0,
+            "min30_date": "2026-09-13",
+            "excess_pct": 33.3333,
+            "coverage_days": 29
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-09-13",
+              "2026-10-13"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 40
+        },
+        {
+          "kind": "old_never_charged",
+          "numbers": {
+            "old_price": 200000.0,
+            "max_paid_90d": 150000.0,
+            "days_checked": 84,
+            "from": "2026-07-15",
+            "to": "2026-10-12"
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-15",
+              "2026-10-12",
+              "2026-10-13"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 30
+        },
+        {
+          "kind": "impossible_markup",
+          "numbers": {
+            "old_price": 200000.0,
+            "sale_price": 150000.0,
+            "cost": 100000.0,
+            "cost_date": "2026-07-21",
+            "old_markup": 1.7857,
+            "sale_markup": 1.3393,
+            "normal_markup_business": 1.2125,
+            "normal_markup_category": 1.2134
+          },
+          "evidence": {
+            "receipt_dates": [],
+            "einvoice_ids": [
+              "EF-2026-000349",
+              "EF-2026-001531"
+            ]
+          },
+          "points": 25
+        },
+        {
+          "kind": "no_saving",
+          "numbers": {
+            "sale_price": 150000.0,
+            "min30": 150000.0,
+            "real_saving_pct": 0.0,
+            "coverage_days": 29
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-09-13",
+              "2026-10-13"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 25
+        },
+        {
+          "kind": "above_fair_price",
+          "numbers": {
+            "old_price": 200000.0,
+            "fair_price": 141553.8098,
+            "excess_pct": 41.289,
+            "threshold_pct": 31.0,
+            "cost": 100000.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-10-13"
+            ],
+            "einvoice_ids": [
+              "EF-2026-001531"
+            ]
+          },
+          "points": 25
+        }
+      ],
+      "rule_score": 100,
+      "model_p": 0.98,
+      "final_score": 100,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0003",
+      "kind": "promotion",
+      "key": "promotion:934748406-99905873520145173-20260929",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "934748406",
+        "name": "Marvarid Market (demo)"
+      },
+      "promotion_id": "934748406-99905873520145173-20260929",
+      "product": "Smartfon 128 GB",
+      "mxik": "99905873520145173",
+      "category": "elektronika",
+      "promotion": {
+        "start": "2026-09-29",
+        "end": "2026-10-13",
+        "days": 15,
+        "label": "-24%",
+        "old_price": 4600000.0,
+        "sale_price": 3500000.0,
+        "stated_pct": 24.0,
+        "real_pct_vs_old": 23.9,
+        "min30": 3540000.0,
+        "real_pct_vs_min30": 1.1
+      },
+      "flags": [
+        {
+          "kind": "old_above_min30",
+          "numbers": {
+            "old_price": 4600000.0,
+            "min30": 3540000.0,
+            "min30_date": "2026-08-30",
+            "excess_pct": 29.9435,
+            "coverage_days": 18
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-30",
+              "2026-09-29"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 40
+        },
+        {
+          "kind": "impossible_markup",
+          "numbers": {
+            "old_price": 4600000.0,
+            "sale_price": 3500000.0,
+            "cost": 2459060.0,
+            "cost_date": "2026-08-11",
+            "old_markup": 1.6702,
+            "sale_markup": 1.2911,
+            "normal_markup_business": 1.1793,
+            "normal_markup_category": 1.2025
+          },
+          "evidence": {
+            "receipt_dates": [],
+            "einvoice_ids": [
+              "EF-2026-000667",
+              "EF-2026-001183"
+            ]
+          },
+          "points": 25
+        },
+        {
+          "kind": "pump",
+          "numbers": {
+            "base_price": 3540000.0,
+            "pre_sale_price": 4600000.0,
+            "raise_pct": 29.9435,
+            "sale_price": 3500000.0,
+            "raised_from": "2026-09-13",
+            "market_raise_pct": 0.0,
+            "cost_raise_pct": -1.37
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-29",
+              "2026-09-13",
+              "2026-09-29"
+            ],
+            "einvoice_ids": [
+              "EF-2026-000900",
+              "EF-2026-001183"
+            ]
+          },
+          "points": 40
+        },
+        {
+          "kind": "no_saving",
+          "numbers": {
+            "sale_price": 3500000.0,
+            "min30": 3540000.0,
+            "real_saving_pct": 1.1299,
+            "coverage_days": 18
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-30",
+              "2026-09-29"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 25
+        },
+        {
+          "kind": "above_fair_price",
+          "numbers": {
+            "old_price": 4600000.0,
+            "fair_price": 3487040.6006,
+            "excess_pct": 31.917,
+            "threshold_pct": 31.0,
+            "cost": 2420360.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-09-29"
+            ],
+            "einvoice_ids": [
+              "EF-2026-001183"
+            ]
+          },
+          "points": 25
+        }
+      ],
+      "rule_score": 100,
+      "model_p": 0.992,
+      "final_score": 100,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0004",
+      "kind": "promotion",
+      "key": "promotion:985042680-99962093542134761-20260725",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "985042680",
+        "name": "Yashil Bozorcha (demo)"
+      },
+      "promotion_id": "985042680-99962093542134761-20260725",
+      "product": "Soch quritgich (fen)",
+      "mxik": "99962093542134761",
+      "category": "maishiy texnika",
+      "promotion": {
+        "start": "2026-07-25",
+        "end": "2026-12-01",
+        "days": 130,
+        "label": "-37%",
+        "old_price": 350000.0,
+        "sale_price": 219000.0,
+        "stated_pct": 37.0,
+        "real_pct_vs_old": 37.4,
+        "min30": 219000.0,
+        "real_pct_vs_min30": 0.0
+      },
+      "flags": [
+        {
+          "kind": "old_above_min30",
+          "numbers": {
+            "old_price": 350000.0,
+            "min30": 219000.0,
+            "min30_date": "2026-07-05",
+            "excess_pct": 59.8174,
+            "coverage_days": 16
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-05",
+              "2026-07-25"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 40
+        },
+        {
+          "kind": "old_never_charged",
+          "numbers": {
+            "old_price": 350000.0,
+            "max_paid_90d": 219000.0,
+            "days_checked": 16,
+            "from": "2026-07-05",
+            "to": "2026-07-24"
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-05",
+              "2026-07-24",
+              "2026-07-25"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 30
+        },
+        {
+          "kind": "impossible_markup",
+          "numbers": {
+            "old_price": 350000.0,
+            "sale_price": 219000.0,
+            "cost": 166320.0,
+            "cost_date": "2026-07-05",
+            "old_markup": 1.8789,
+            "sale_markup": 1.1919,
+            "normal_markup_business": 1.1757,
+            "normal_markup_category": 1.2134
+          },
+          "evidence": {
+            "receipt_dates": [],
+            "einvoice_ids": [
+              "EF-2026-000122",
+              "EF-2026-000329"
+            ]
+          },
+          "points": 25
+        },
+        {
+          "kind": "endless",
+          "numbers": {
+            "promo_days": 130,
+            "sale_days": 111,
+            "old_charged_days": 0,
+            "ongoing": true
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-25",
+              "2026-12-01"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 35
+        },
+        {
+          "kind": "no_saving",
+          "numbers": {
+            "sale_price": 219000.0,
+            "min30": 219000.0,
+            "real_saving_pct": 0.0,
+            "coverage_days": 16
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-05",
+              "2026-07-25"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 25
+        },
+        {
+          "kind": "above_fair_price",
+          "numbers": {
+            "old_price": 350000.0,
+            "fair_price": 220984.4507,
+            "excess_pct": 58.3822,
+            "threshold_pct": 31.0,
+            "cost": 164060.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-25"
+            ],
+            "einvoice_ids": [
+              "EF-2026-000329"
+            ]
+          },
+          "points": 25
+        }
+      ],
+      "rule_score": 100,
+      "model_p": 0.994,
+      "final_score": 100,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0005",
+      "kind": "promotion",
+      "key": "promotion:985042680-99938001070067714-20260802",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "985042680",
+        "name": "Yashil Bozorcha (demo)"
+      },
+      "promotion_id": "985042680-99938001070067714-20260802",
+      "product": "Qishki kurtka",
+      "mxik": "99938001070067714",
+      "category": "kiyim",
+      "promotion": {
+        "start": "2026-08-02",
+        "end": "2026-12-01",
+        "days": 122,
+        "label": "-34%",
+        "old_price": 1060000.0,
+        "sale_price": 704000.0,
+        "stated_pct": 34.0,
+        "real_pct_vs_old": 33.6,
+        "min30": 704000.0,
+        "real_pct_vs_min30": 0.0
+      },
+      "flags": [
+        {
+          "kind": "old_above_min30",
+          "numbers": {
+            "old_price": 1060000.0,
+            "min30": 704000.0,
+            "min30_date": "2026-07-06",
+            "excess_pct": 50.5682,
+            "coverage_days": 15
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-06",
+              "2026-08-02"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 40
+        },
+        {
+          "kind": "old_never_charged",
+          "numbers": {
+            "old_price": 1060000.0,
+            "max_paid_90d": 704000.0,
+            "days_checked": 15,
+            "from": "2026-07-06",
+            "to": "2026-07-28"
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-06",
+              "2026-07-28",
+              "2026-08-02"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 30
+        },
+        {
+          "kind": "impossible_markup",
+          "numbers": {
+            "old_price": 1060000.0,
+            "sale_price": 704000.0,
+            "cost": 512070.0,
+            "cost_date": "2026-07-05",
+            "old_markup": 1.8482,
+            "sale_markup": 1.2315,
+            "normal_markup_business": 1.1757,
+            "normal_markup_category": 1.1937
+          },
+          "evidence": {
+            "receipt_dates": [],
+            "einvoice_ids": [
+              "EF-2026-000119",
+              "EF-2026-000500"
+            ]
+          },
+          "points": 25
+        },
+        {
+          "kind": "endless",
+          "numbers": {
+            "promo_days": 122,
+            "sale_days": 85,
+            "old_charged_days": 0,
+            "ongoing": true
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-02",
+              "2026-12-01"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 35
+        },
+        {
+          "kind": "no_saving",
+          "numbers": {
+            "sale_price": 704000.0,
+            "min30": 704000.0,
+            "real_saving_pct": 0.0,
+            "coverage_days": 15
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-07-06",
+              "2026-08-02"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 25
+        },
+        {
+          "kind": "above_fair_price",
+          "numbers": {
+            "old_price": 1060000.0,
+            "fair_price": 685320.9003,
+            "excess_pct": 54.6721,
+            "threshold_pct": 31.0,
+            "cost": 510410.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-02"
+            ],
+            "einvoice_ids": [
+              "EF-2026-000500"
+            ]
+          },
+          "points": 25
+        }
+      ],
+      "rule_score": 100,
+      "model_p": 0.996,
+      "final_score": 100,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0006",
+      "kind": "promotion",
+      "key": "promotion:975544903-99931423807766036-20260919",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "975544903",
+        "name": "Zumrad Do'koni (demo)"
+      },
+      "promotion_id": "975544903-99931423807766036-20260919",
+      "product": "Televizor 43\"",
+      "mxik": "99931423807766036",
+      "category": "elektronika",
+      "promotion": {
+        "start": "2026-09-19",
+        "end": "2026-10-07",
+        "days": 19,
+        "label": "-21%",
+        "old_price": 5390000.0,
+        "sale_price": 4270000.0,
+        "stated_pct": 21.0,
+        "real_pct_vs_old": 20.8,
+        "min30": 5390000.0,
+        "real_pct_vs_min30": 20.8
+      },
+      "flags": [
+        {
+          "kind": "impossible_markup",
+          "numbers": {
+            "old_price": 5390000.0,
+            "sale_price": 4270000.0,
+            "cost": 2989280.0,
+            "cost_date": "2026-07-05",
+            "old_markup": 1.6099,
+            "sale_markup": 1.2849,
+            "normal_markup_business": 1.181,
+            "normal_markup_category": 1.2025
+          },
+          "evidence": {
+            "receipt_dates": [],
+            "einvoice_ids": [
+              "EF-2026-000101",
+              "EF-2026-001115"
+            ]
+          },
+          "points": 25
+        },
+        {
+          "kind": "pump",
+          "numbers": {
+            "base_price": 4310000.0,
+            "pre_sale_price": 5390000.0,
+            "raise_pct": 25.058,
+            "sale_price": 4270000.0,
+            "raised_from": "2026-08-14",
+            "market_raise_pct": 0.0,
+            "cost_raise_pct": -0.888
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-08-14",
+              "2026-08-19",
+              "2026-09-19"
+            ],
+            "einvoice_ids": [
+              "EF-2026-000770",
+              "EF-2026-001115"
+            ]
+          },
+          "points": 40
+        }
+      ],
+      "rule_score": 65,
+      "model_p": 0.981,
+      "final_score": 98,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0007",
+      "kind": "promotion",
+      "key": "promotion:986021979-99995846429402833-20261004",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "986021979",
+        "name": "Quyosh Savdo (demo)"
+      },
+      "promotion_id": "986021979-99995846429402833-20261004",
+      "product": "Kir yuvish mashinasi 7 kg",
+      "mxik": "99995846429402833",
+      "category": "maishiy texnika",
+      "promotion": {
+        "start": "2026-10-04",
+        "end": "2026-10-23",
+        "days": 20,
+        "label": "-13%",
+        "old_price": 5510000.0,
+        "sale_price": 4790000.0,
+        "stated_pct": 13.0,
+        "real_pct_vs_old": 13.1,
+        "min30": 4790000.0,
+        "real_pct_vs_min30": 0.0
+      },
+      "flags": [
+        {
+          "kind": "old_above_min30",
+          "numbers": {
+            "old_price": 5510000.0,
+            "min30": 4790000.0,
+            "min30_date": "2026-09-05",
+            "excess_pct": 15.0313,
+            "coverage_days": 20
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-09-05",
+              "2026-10-04"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 40
+        },
+        {
+          "kind": "no_saving",
+          "numbers": {
+            "sale_price": 4790000.0,
+            "min30": 4790000.0,
+            "real_saving_pct": 0.0,
+            "coverage_days": 20
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-09-05",
+              "2026-10-04"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 25
+        }
+      ],
+      "rule_score": 65,
+      "model_p": 0.95,
+      "final_score": 95,
+      "level": "critical",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0008",
+      "kind": "promotion",
+      "key": "promotion:986021979-99916027430788729-20261102",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "986021979",
+        "name": "Quyosh Savdo (demo)"
+      },
+      "promotion_id": "986021979-99916027430788729-20261102",
+      "product": "Dazmol",
+      "mxik": "99916027430788729",
+      "category": "maishiy texnika",
+      "promotion": {
+        "start": "2026-11-02",
+        "end": "2026-11-15",
+        "days": 14,
+        "label": "-40%",
+        "old_price": 346000.0,
+        "sale_price": 294000.0,
+        "stated_pct": 40.0,
+        "real_pct_vs_old": 15.0,
+        "min30": 346000.0,
+        "real_pct_vs_min30": 15.0
+      },
+      "flags": [
+        {
+          "kind": "label_gap",
+          "numbers": {
+            "stated_pct": 40.0,
+            "real_pct": 15.0289,
+            "old_price": 346000.0,
+            "sale_price": 294000.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-11-02"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 52.5
+        }
+      ],
+      "rule_score": 52,
+      "model_p": 0.413,
+      "final_score": 52,
+      "level": "serious",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "promo-0009",
+      "kind": "promotion",
+      "key": "promotion:975544903-99902363242334772-20261023",
+      "audience": [
+        "committee",
+        "business"
+      ],
+      "business": {
+        "stir": "975544903",
+        "name": "Zumrad Do'koni (demo)"
+      },
+      "promotion_id": "975544903-99902363242334772-20261023",
+      "product": "Krossovka",
+      "mxik": "99902363242334772",
+      "category": "kiyim",
+      "promotion": {
+        "start": "2026-10-23",
+        "end": "2026-11-05",
+        "days": 14,
+        "label": "-30%",
+        "old_price": 440000.0,
+        "sale_price": 396000.0,
+        "stated_pct": 30.0,
+        "real_pct_vs_old": 10.0,
+        "min30": 440000.0,
+        "real_pct_vs_min30": 10.0
+      },
+      "flags": [
+        {
+          "kind": "label_gap",
+          "numbers": {
+            "stated_pct": 30.0,
+            "real_pct": 10.0,
+            "old_price": 440000.0,
+            "sale_price": 396000.0
+          },
+          "evidence": {
+            "receipt_dates": [
+              "2026-10-23"
+            ],
+            "einvoice_ids": []
+          },
+          "points": 50.0
+        }
+      ],
+      "rule_score": 50,
+      "model_p": 0.484,
+      "final_score": 50,
+      "level": "serious",
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "trust-0001",
+      "kind": "trust",
+      "key": "trust:917954603:serious_case",
+      "audience": [
+        "committee"
+      ],
+      "business": {
+        "stir": "917954603",
+        "name": "Kamalak Market (demo)"
+      },
+      "band": "serious_case",
+      "threshold": 30,
+      "trust_score": 0,
+      "trust_no_decay": 0,
+      "trust_level": "very_low",
+      "as_of": "2026-12-01",
+      "promotion_ids": [
+        "917954603-99973006443474239-20261013",
+        "917954603-99935287525133536-20260903"
+      ],
+      "alert_ids": [
+        "promo-0002",
+        "promo-0001"
+      ],
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "trust-0002",
+      "kind": "trust",
+      "key": "trust:985042680:serious_case",
+      "audience": [
+        "committee"
+      ],
+      "business": {
+        "stir": "985042680",
+        "name": "Yashil Bozorcha (demo)"
+      },
+      "band": "serious_case",
+      "threshold": 30,
+      "trust_score": 0,
+      "trust_no_decay": 0,
+      "trust_level": "very_low",
+      "as_of": "2026-12-01",
+      "promotion_ids": [
+        "985042680-99938001070067714-20260802",
+        "985042680-99962093542134761-20260725"
+      ],
+      "alert_ids": [
+        "promo-0005",
+        "promo-0004"
+      ],
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "trust-0003",
+      "kind": "trust",
+      "key": "trust:986021979:serious_case",
+      "audience": [
+        "committee"
+      ],
+      "business": {
+        "stir": "986021979",
+        "name": "Quyosh Savdo (demo)"
+      },
+      "band": "serious_case",
+      "threshold": 30,
+      "trust_score": 4,
+      "trust_no_decay": 2,
+      "trust_level": "very_low",
+      "as_of": "2026-12-01",
+      "promotion_ids": [
+        "986021979-99995846429402833-20261004",
+        "986021979-99916027430788729-20261102"
+      ],
+      "alert_ids": [
+        "promo-0007",
+        "promo-0008"
+      ],
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "trust-0004",
+      "kind": "trust",
+      "key": "trust:975544903:serious_case",
+      "audience": [
+        "committee"
+      ],
+      "business": {
+        "stir": "975544903",
+        "name": "Zumrad Do'koni (demo)"
+      },
+      "band": "serious_case",
+      "threshold": 30,
+      "trust_score": 7,
+      "trust_no_decay": 1,
+      "trust_level": "very_low",
+      "as_of": "2026-12-01",
+      "promotion_ids": [
+        "975544903-99931423807766036-20260919",
+        "975544903-99902363242334772-20261023"
+      ],
+      "alert_ids": [
+        "promo-0006",
+        "promo-0009"
+      ],
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    },
+    {
+      "id": "trust-0005",
+      "kind": "trust",
+      "key": "trust:934748406:serious_case",
+      "audience": [
+        "committee"
+      ],
+      "business": {
+        "stir": "934748406",
+        "name": "Marvarid Market (demo)"
+      },
+      "band": "serious_case",
+      "threshold": 30,
+      "trust_score": 9,
+      "trust_no_decay": 0,
+      "trust_level": "very_low",
+      "as_of": "2026-12-01",
+      "promotion_ids": [
+        "934748406-99905873520145173-20260929"
+      ],
+      "alert_ids": [
+        "promo-0003"
+      ],
+      "status": "new",
+      "created_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-02T21:35:08+05:00",
+      "business_response": "",
+      "committee_note": "",
+      "history": [
+        {
+          "at": "2026-12-02T21:35:08+05:00",
+          "status": "new",
+          "by": "system"
+        }
+      ]
+    }
+  ]
+}

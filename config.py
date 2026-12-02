@@ -119,6 +119,16 @@ TRUST_NEEDS_RULE_FLAG = True   # count a promotion only if at least one rule fir
                                # has no evidence the business could see or answer (it is reported as model_only)
 # the trust level is the risk level of (100 - trust), so one promotion's risk level and the trust level agree
 TRUST_LEVELS = {"critical": "very_low", "serious": "low", "warning": "medium", "ok": "high"}
+# Time decay: a violation's risk counts in full for TRUST_DECAY_FULL_DAYS after the promotion ended, then fades
+# linearly to TRUST_DECAY_MIN_WEIGHT at TRUST_DECAY_END_DAYS and stays there. MIN_WEIGHT = 1.0 switches decay off.
+TRUST_DECAY_FULL_DAYS = 30
+TRUST_DECAY_END_DAYS = 180
+TRUST_DECAY_MIN_WEIGHT = 0.25
+
+# --- Alerts (alerts.py) ---------------------------------------------------------
+ALERTS_JSON = DATA_DIR / "alerts.json"
+# Committee alert when a business's trust score (with decay) is below a threshold; most severe first
+TRUST_THRESHOLDS = [(30, "serious_case"), (50, "inspection"), (70, "warning")]
 
 
 def trust_level(trust: float | None) -> str:

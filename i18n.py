@@ -80,6 +80,65 @@ TEXTS: dict[str, dict[str, str]] = {
         "en": "The score starts at 100. Each promotion with signs of a violation takes its risk share of the points "
               "left: one promotion at risk 45 brings it to 55, two bring it to 30. Promotions without signs do not "
               "change it."},
+    "trust.decay": {
+        "uz": "Eski qoidabuzarliklar kamroq hisoblanadi: aksiya tugaganidan keyin {full} kun to'liq, so'ng {end} "
+              "kungacha asta-sekin {min_pct}% gacha kamayadi.",
+        "ru": "Давние нарушения учитываются слабее: {full} дн. после окончания акции — полностью, затем вес "
+              "постепенно снижается до {min_pct}% к {end}-му дню.",
+        "en": "Older violations count for less: in full for {full} days after the promotion ends, then gradually "
+              "down to {min_pct}% at {end} days."},
+    "trust.decayed": {"uz": "Vaqt o'tishi hisobga olinmasa, reyting {score}/100 bo'lardi.",
+                      "ru": "Без учёта давности рейтинг был бы {score}/100.",
+                      "en": "Without the time decay the score would be {score}/100."},
+
+    # ---- alerts (alerts.py): statuses, kinds, trust thresholds, refusals
+    "alert.status.new": {"uz": "Yangi", "ru": "Новое", "en": "New"},
+    "alert.status.sent_to_business": {"uz": "Korxonaga yuborildi", "ru": "Направлено организации",
+                                      "en": "Sent to the business"},
+    "alert.status.business_responded": {"uz": "Korxona javob berdi", "ru": "Получен ответ организации",
+                                        "en": "Business responded"},
+    "alert.status.closed": {"uz": "Yopildi", "ru": "Закрыто", "en": "Closed"},
+    "alert.status.escalated": {"uz": "Keyingi bosqichga o'tkazildi", "ru": "Передано на следующий этап",
+                               "en": "Escalated"},
+    "alert.kind.promotion": {"uz": "Aksiyada qoidabuzarlik belgilari", "ru": "Признаки нарушения в акции",
+                             "en": "Signs of a violation in a promotion"},
+    "alert.kind.trust": {"uz": "Ishonchlilik reytingi chegaradan past", "ru": "Рейтинг доверия ниже порога",
+                         "en": "Trust score below a threshold"},
+    "alert.kind.review": {"uz": "Model shubhasi: xodim ko'rib chiqishi kerak",
+                          "ru": "Подозрение модели: нужна проверка сотрудником",
+                          "en": "Model suspicion: needs a human review"},
+    "alert.review": {
+        "uz": "Model bu aksiyani shubhali deb hisoblaydi (ehtimollik {p}), lekin hech bir qoida ishlamadi. Korxonaga "
+              "xabar yuborilmaydi va reytingi o'zgarmaydi; Qo'mita xodimi ko'rib chiqadi.",
+        "ru": "Модель считает акцию подозрительной (вероятность {p}), но ни одно правило не сработало. Организация "
+              "не уведомляется, её рейтинг не меняется; решение принимает сотрудник Комитета.",
+        "en": "The model finds this promotion suspicious (p = {p}), but no rule fired. The business is not notified "
+              "and its trust score does not change; a Committee officer decides."},
+    "threshold.warning": {
+        "uz": "Ogohlantirish: ishonchlilik reytingi {score}/100, ya'ni {threshold} dan past.",
+        "ru": "Предупреждение: рейтинг доверия {score}/100 — ниже {threshold}.",
+        "en": "Warning: the trust score is {score}/100, below {threshold}."},
+    "threshold.inspection": {
+        "uz": "Tekshiruv tavsiya etiladi: ishonchlilik reytingi {score}/100, ya'ni {threshold} dan past.",
+        "ru": "Рекомендуется проверка: рейтинг доверия {score}/100 — ниже {threshold}.",
+        "en": "Inspection recommended: the trust score is {score}/100, below {threshold}."},
+    "threshold.serious_case": {
+        "uz": "Jiddiy holat: ishonchlilik reytingi {score}/100, ya'ni {threshold} dan past. Ish qo'zg'atish masalasini "
+              "ko'rib chiqing.",
+        "ru": "Серьёзный случай: рейтинг доверия {score}/100 — ниже {threshold}. Рассмотрите возбуждение дела.",
+        "en": "Serious case: the trust score is {score}/100, below {threshold}. Consider opening a case."},
+    "alert.error.unknown_id": {"uz": "{id} ogohlantirishi topilmadi.", "ru": "Уведомление {id} не найдено.",
+                               "en": "Alert {id} not found."},
+    "alert.error.bad_status": {
+        "uz": "{id}: «{status}» holatida bu amalni bajarib bo'lmaydi (mumkin: {allowed}).",
+        "ru": "{id}: в статусе «{status}» это действие недоступно (допустимо: {allowed}).",
+        "en": "{id}: not allowed in status \"{status}\" (allowed from: {allowed})."},
+    "alert.error.committee_only": {"uz": "{id} faqat Qo'mita uchun: u korxonaga yuborilmaydi.",
+                                   "ru": "{id} — только для Комитета: организации не направляется.",
+                                   "en": "{id} is for the Committee only: it never goes to the business."},
+    "alert.error.empty_response": {"uz": "{id}: javob matni bo'sh bo'lmasligi kerak.",
+                                   "ru": "{id}: текст ответа не может быть пустым.",
+                                   "en": "{id}: the response text must not be empty."},
 
     # ---- flags: title + detail (placeholders = the flag's numbers)
     "flag.old_above_min30.title": {"uz": "Eski narx 30 kunlik eng past narxdan yuqori",
@@ -161,6 +220,9 @@ TEXTS: dict[str, dict[str, str]] = {
 FLAG_KINDS = ("old_above_min30", "old_never_charged", "impossible_markup", "pump", "endless", "label_gap",
               "no_saving", "above_fair_price")
 TRUST_LEVELS = ("high", "medium", "low", "very_low", "not_assessed")
+ALERT_STATUSES = ("new", "sent_to_business", "business_responded", "closed", "escalated")
+ALERT_KINDS = ("promotion", "trust", "review")
+THRESHOLD_BANDS = ("warning", "inspection", "serious_case")
 
 
 def _fmt(key: str, v) -> str:
@@ -217,6 +279,9 @@ def explain_trust(row, lang: str = DEFAULT_LANG) -> tuple[str, str]:
     head = f"{t('trust_score', lang, score=row.get('trust_score'))} — {t(f'trust.{level}', lang)}"
     detail = t("trust.summary" if row.get("counted") else "trust.clean", lang, promotions=row.get("promotions"),
                counted=row.get("counted"), worst=row.get("worst_score"))
+    before = row.get("trust_no_decay")
+    if before is not None and before == before and before != row.get("trust_score"):   # skip None / NaN / equal
+        detail += " " + t("trust.decayed", lang, score=before)
     if row.get("model_only"):
         detail += " " + t("trust.model_only", lang, n=row.get("model_only"))
     return head, detail
@@ -230,4 +295,7 @@ def check() -> list[str]:
             if f"flag.{kind}.{part}" not in TEXTS:
                 problems.append(f"flag.{kind}.{part}: missing")
     problems += [f"trust.{lv}: missing" for lv in TRUST_LEVELS if f"trust.{lv}" not in TEXTS]
+    problems += [f"{k}: missing" for k in (*(f"alert.status.{s}" for s in ALERT_STATUSES),
+                                           *(f"alert.kind.{k}" for k in ALERT_KINDS),
+                                           *(f"threshold.{b}" for b in THRESHOLD_BANDS)) if k not in TEXTS]
     return problems

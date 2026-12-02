@@ -23,7 +23,11 @@ The app works fully without an API key.
 python generate_demo_data.py      # hand-made demo set -> data/ (seed 2026)
 python engine.py                  # rules (+ local models if models/ exists), ranked promotions
 python evaluate.py                # precision / recall against data/demo_truth.csv
-python trust.py                   # business trust scores (0-100), lowest first (+ check vs demo_truth.csv)
+python trust.py                   # business trust scores (0-100), ranking before/after time decay
+python alerts.py                  # alerts for the Committee and the businesses -> data/alerts.json
+python alerts.py send promo-0001                  # Committee -> business
+python alerts.py respond promo-0001 "answer"      # the business answers
+python alerts.py close promo-0001 "note"          # or: escalate promo-0001 "note"
 python train.py                   # generates data/train + data/test, trains local models -> models/
 ```
 
@@ -33,7 +37,10 @@ python train.py                   # generates data/train + data/test, trains loc
 - `i18n.py` — all user-facing texts (uz / ru / en)
 - `generate_demo_data.py` — simulated businesses, e-invoices, receipts and ground truth
 - `engine.py` — purchase-cost chain, promotion episodes, rule flags with evidence, risk score
-- `trust.py` — per-business trust score (0–100) from the final combined risk (rules + model) of its promotions
+- `trust.py` — per-business trust score (0–100) from the final combined risk (rules + model) of its promotions,
+  with time decay (full weight for 30 days, then down to 25% at 180 days)
+- `alerts.py` — `data/alerts.json`: one alert per rule-backed promotion (Committee + business), trust-threshold
+  alerts and model-only review items (Committee only); status workflow with checks
 - `ml.py`, `train.py` — local scikit-learn models (fair price, fake-discount classifier, IsolationForest);
   metrics in `models/report.md` (simulated data)
 - `evaluate.py` — comparison with `demo_truth.csv`

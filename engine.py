@@ -350,6 +350,7 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
             f["points"] = flag_points(f)
         score = int(round(min(100, sum(f["points"] for f in flags))))
         out.append({
+            "promotion_id": f"{r}-{m}-{start:%Y%m%d}",    # seller-mxik-start: unique and stable across runs
             "retailer_stir": r, "retailer_name": bname.get(r, ""), "mxik": m, "product_name": pname.get(m, ""),
             "category": cat, "start": start.date(), "end": ep["end"].date(), "days": ep["days"],
             "sale_days": ep["sale_days"], "old_price": old, "sale_price": paid, "label": ep["label"],
