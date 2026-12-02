@@ -45,7 +45,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 16px 20px 40px; }
 .grid2 > .card { margin-bottom: 0; } .grid2 + .card { margin-top: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1050px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .tiles, .grid3 { grid-template-columns: minmax(0, 1fr); } main { padding: 12px; } }
+@media (max-width: 640px) { .tiles, .grid3 { grid-template-columns: minmax(0, 1fr); } main { padding: 12px; } .top { position: static; padding: 10px 12px; } }
 .scroll { max-height: 640px; overflow: auto; margin: 0 -6px; padding: 0 6px; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -96,6 +96,7 @@ tr[data-href]:focus { outline: 2px solid var(--link); outline-offset: -2px; }
 .big-score small { font-size: 16px; font-weight: 500; }
 .verdict { display: grid; gap: 6px; padding: 12px 14px; border-radius: 9px; border-style: solid; border-width: 1px 1px 1px 5px; margin: 10px 0; }
 .verdict .line { font-size: 15px; }
+.verdict .flag { background: var(--surface); margin: 0; }
 .score-box { border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; }
 .score-box .label { font-size: 12.5px; color: var(--text-2); }
 .score-box .value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -228,7 +229,7 @@ function currentStir() {
   if (p[0] === "business" && p[1]) return p[1];
   const biz = (S.boot?.logins || []).filter(x => x.role === "business");
   const saved = localStorage.getItem("stir");
-  return biz.some(b => b.stir === saved) ? saved : (biz.find(b => b.role === "retailer") || biz[0] || {}).stir || "";
+  return biz.some(b => b.stir === saved) ? saved : (biz.find(b => b.business_role === "retailer") || biz[0] || {}).stir || "";
 }
 
 // ------------------------------------------------------------------ router (#/committee, #/committee/promotion/ID ...)
@@ -303,7 +304,8 @@ function alertCard(a, by = "committee") {
   const flagList = by === "business"
     ? flags.map(f => `<div class="flag"><b>${esc(f.title)}</b><div>${esc(f.detail)}</div></div>`).join("")
     : (flags.length ? `<ul class="flags-mini">${flags.map(f => `<li>${esc(f.title)}</li>`).join("")}</ul>` : "");
-  const acts = (a.actions || []).map(x => x.action === "send"
+  const respond = by === "business" && (a.actions || []).find(x => x.action === "respond");
+  const acts = (a.actions || []).filter(x => x.action !== "respond").map(x => x.action === "send"
     ? `<button class="btn primary" data-act="send" data-id="${esc(a.id)}">${esc(x.label)}</button>`
     : `<button class="btn ${x.action === "escalate" ? "danger" : ""}" data-act="note" data-id="${esc(a.id)}" data-action="${x.action}" data-label="${esc(x.label)}">${esc(x.label)}</button>`).join("");
   return `<article class="alert" id="alert-${esc(a.id)}">
@@ -315,6 +317,10 @@ function alertCard(a, by = "committee") {
     ${a.business_response ? `<div class="quote"><b>${esc(T("ui.alert.response"))}:</b> ${esc(a.business_response)}</div>` : ""}
     ${a.committee_note ? `<div class="quote"><b>${esc(T("ui.alert.note"))}:</b> ${esc(a.committee_note)}</div>` : ""}
     ${acts ? `<div class="actions">${acts}</div>` : ""}
+    ${respond ? `<form class="note-form" data-form="respond" data-id="${esc(a.id)}"><label for="r-${esc(a.id)}"><b>${esc(T("ui.me.respond_label"))}</b></label>
+      <textarea id="r-${esc(a.id)}" name="text" maxlength="4000" required></textarea>
+      <div><button class="btn primary">${esc(respond.label)}</button></div></form>` : ""}
+    ${by === "business" ? historyHtml(a.history) : ""}
     <div class="form-slot"></div>
   </article>`;
 }
@@ -416,7 +422,7 @@ function loweredList(items, committee) {
       <td class="nowrap">${esc(period(x.start, x.end))}${x.weight < 1 ? `<br><small>${esc(T("ui.biz.weight", { w: Math.round(x.weight * 100) }))}</small>` : ""}</td>
       <td>${badge(x.level, `${x.level_label} · ${x.score}/100`)}</td>
       <td class="signs"><small>${x.flag_titles.map(esc).join("<br>")}</small></td>
-      <td>${x.alert ? chip(x.alert.status, x.alert.status_label) : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      <td>${x.alert ? chip(x.alert.status, x.alert.status_label) : committee ? "—" : `<small>${esc(T("ui.me.not_sent"))}</small>`}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 // ------------------------------------------------------------------ A. Committee: one promotion
@@ -493,11 +499,21 @@ function niceTicks(lo, hi, count = 5) {
   for (let v = Math.floor(lo / step) * step; v <= Math.ceil(hi / step) * step + step / 2; v += step) out.push(v);
   return out;
 }
+function fillGaps(vals, maxGap) {         // carry a value over short runs of empty days (no receipts that day)
+  const out = [...vals];
+  for (let i = 0; i < out.length; i++) {
+    if (out[i] != null || i === 0 || out[i - 1] == null) continue;
+    let j = i; while (j < out.length && vals[j] == null) j++;
+    if (j < out.length && j - i <= maxGap) for (let k = i; k < j; k++) out[k] = out[i - 1];
+    i = j - 1;
+  }
+  return out;
+}
 function chartGeom(ch) {
   const ser = ch.series.filter(s => SERIES[s.key]);
   const vals = ser.flatMap(s => s.values).filter(v => v != null);
   const span = Math.max(...vals) - Math.min(...vals) || Math.max(...vals) * 0.1;
-  const ticks = niceTicks(Math.min(...vals) - span * 0.04, Math.max(...vals) + span * 0.04);
+  const ticks = niceTicks(Math.min(...vals) - span * 0.04, Math.max(...vals) + span * 0.14);     // headroom for labels
   const lo = ticks[0], hi = ticks[ticks.length - 1], n = ch.dates.length;
   const pw = CH.W - CH.l - CH.r, ph = CH.H - CH.t - CH.b, dx = pw / n;
   return { ser, ticks, n, dx, X: i => CH.l + (i + 0.5) * dx, Y: v => CH.t + ph - (v - lo) / (hi - lo) * ph, ph };
@@ -505,7 +521,7 @@ function chartGeom(ch) {
 function chartHtml(ch) {
   const g = chartGeom(ch), { X, Y, dx } = g, f = v => v.toFixed(1);
   const line = vals => { let d = "", pen = false; vals.forEach((v, i) => { if (v == null) return; d += (pen ? "L" : "M") + f(X(i)) + "," + f(Y(v)); pen = true; }); return d; };
-  const step = vals => { let d = "", pen = false; vals.forEach((v, i) => { if (v == null) { pen = false; return; } const x0 = CH.l + i * dx;
+  const step = vals => { let d = "", pen = false; fillGaps(vals, 7).forEach((v, i) => { if (v == null) { pen = false; return; } const x0 = CH.l + i * dx;
     d += (pen ? "V" : "M" + f(x0) + ",") + f(Y(v)) + "H" + f(x0 + dx); pen = true; }); return d; };
   const p = ch.promotion, i0 = ch.dates.indexOf(String(p.start).slice(0, 10)), i1 = ch.dates.indexOf(String(p.end).slice(0, 10));
   const xs = ch.dates.map((d, i) => [d, i]).filter(([d]) => d.endsWith("-01") || d.endsWith("-15"));
@@ -517,10 +533,11 @@ function chartHtml(ch) {
   // selective direct labels: the crossed-out price and the 30-day minimum at the promotion start
   let labels = "";
   if (i0 >= 0 && p.old_price != null) {
-    const yo = Y(p.old_price), xL = CH.l + i0 * dx + 4;
-    labels += `<text x="${f(xL)}" y="${f(yo - 6)}" font-size="11.5" fill="var(--text)">${esc(money(p.old_price))}</text>`;
-    if (p.min30 != null && Math.abs(Y(p.min30) - yo) > 16)
-      labels += `<text x="${f(xL)}" y="${f(Y(p.min30) + 14)}" font-size="11.5" fill="var(--text)">${esc(T("ui.chart.min30_label", { v: money(p.min30) }))}</text>`;
+    const yo = Y(p.old_price), xL = CH.l + i0 * dx + 4, halo = 'stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+    labels += `<text x="${f(xL)}" y="${f(yo - 7)}" font-size="11.5" fill="var(--text)" ${halo}>${esc(money(p.old_price))}</text>`;
+    const below = Y(Math.min(p.min30 ?? Infinity, p.sale_price ?? Infinity)) + 16;         // under the minimum and the sale price
+    if (p.min30 != null && below - yo > 22 && below < CH.H - CH.b - 4)
+      labels += `<text x="${f(xL)}" y="${f(below)}" font-size="11.5" fill="var(--text)" ${halo}>${esc(T("ui.chart.min30_label", { v: money(p.min30) }))}</text>`;
   }
   const legend = [
     ...g.ser.map(s => {
@@ -600,13 +617,61 @@ async function viewChain(mxik, retailer) {
 }
 
 // ------------------------------------------------------------------ B. Business view
-async function viewBusiness() {
-  return `<section class="card"><p class="empty">…</p></section>`;
+async function viewBusiness(stir) {
+  const login = { role: "business", stir };
+  const [me, al] = await Promise.all([api("/api/me", { login }), api("/api/me/alerts", { login })]);
+  localStorage.setItem("stir", stir);
+  const b = me.business, x = me.explanation;
+  return `
+  <section class="card"><div class="head-row">
+    <div><small>${esc(T("ui.me.trust"))}</small><h2 style="margin:2px 0">${esc(b.name)}</h2>
+      <small>${esc(T("ui.biz.stir"))} ${esc(b.stir)} · ${esc(b.role_label)} · ${esc(b.region)}</small></div>
+    <div style="text-align:right"><div class="big-score">${b.trust_score ?? "—"}${b.trust_score == null ? "" : "<small>/100</small>"}</div>
+      <div style="margin-top:6px">${badge(b.trust_level, b.trust_level_label)}</div></div></div>
+    <p style="margin:8px 0 0">${esc(x.headline)}. ${esc(x.detail)}</p>
+    <details class="method"><summary>${esc(T("ui.ranking.how"))}</summary><p>${esc(x.method)}</p><p>${esc(x.decay)}</p></details>
+  </section>
+  <section class="card"><h2>${esc(T("ui.me.lowered_by"))}</h2>${loweredList(me.lowered_by, false)}</section>
+  <section class="card"><div class="card-head"><h2>${esc(T("ui.me.alerts"))}</h2>
+    <small>${esc(T("ui.me.alerts_sub", { waiting: me.alerts.awaiting_response, late: me.alerts.deadline_passed }))}</small></div>
+    ${al.alerts.length ? al.alerts.map(a => alertCard(a, "business")).join("") : `<p class="empty">${esc(T("ui.me.no_alerts"))}</p>`}</section>
+  <p class="disclaimer">${esc(me.disclaimer)}</p>`;
 }
+const historyHtml = h => h?.length ? `<details class="method"><summary>${esc(T("ui.me.history"))} (${h.length})</summary><ul class="notes">
+  ${h.map(e => `<li>${esc(dt(e.at))} ${esc(String(e.at).slice(11, 16))} · ${esc(T(`alert.status.${e.status}`))} · ${esc(T(`ui.me.by.${e.by}`))}${e.text ? `: ${esc(e.text)}` : ""}</li>`).join("")}</ul></details>` : "";
 
 // ------------------------------------------------------------------ C. Customer view
-async function viewCustomer() {
-  return `<section class="card"><p class="empty">…</p></section>`;
+async function viewCustomer(rid) {
+  const ex = S.boot?.receipt_examples || [];
+  let result = "";
+  if (rid) {
+    try { result = receiptHtml(await api(`/api/receipt/${encodeURIComponent(rid)}`)); }
+    catch (e) { result = errorBox(e); }
+  }
+  return `<section class="card"><h2>${esc(T("ui.cust.title"))}</h2><p class="muted" style="margin-top:0">${esc(T("ui.cust.intro"))}</p>
+    <form class="receipt-form" data-form="receipt"><input name="rid" value="${esc(rid || "")}" placeholder="${esc(T("ui.cust.placeholder"))}"
+      aria-label="${esc(T("ui.col.receipt_id"))}" required autocomplete="off" spellcheck="false">
+      <button class="btn primary">${esc(T("ui.cust.check"))}</button></form>
+    <div class="examples"><small>${esc(T("ui.cust.examples"))}</small>
+      ${ex.map(x => `<button class="btn" type="button" data-act="receipt" data-id="${esc(x)}">${esc(x)}</button>`).join("")}</div></section>
+    ${result}`;
+}
+function receiptHtml(r) {
+  return `<section class="card">
+    <dl class="kv"><dt>${esc(T("ui.cust.seller"))}</dt><dd><b>${esc(r.seller.name)}</b> · ${esc(T("ui.biz.stir"))} ${esc(r.seller.stir)} · ${esc(r.seller.region)}</dd>
+      <dt>${esc(T("ui.col.date"))}</dt><dd>${esc(dt(r.date))}</dd><dt>${esc(T("ui.col.receipt_id"))}</dt><dd><code>${esc(r.receipt_id)}</code></dd></dl>
+    ${r.lines.map(l => `<div class="verdict t-${TONE[l.verdict] || "neutral"}">
+      <div>${badge(l.verdict, l.verdict_label)} <b>${esc(l.product)}</b></div>
+      <div class="headline">${esc(l.headline || l.verdict_label)}</div>
+      <div>${l.stated_text ? esc(l.stated_text) : `${esc(T("ui.col.price_paid"))}: ${esc(money(l.price_paid))}`}</div>
+      ${l.real_text ? `<div>${esc(l.real_text)}</div>` : ""}
+      ${l.note ? `<div class="muted">${esc(l.note)}</div>` : ""}
+      ${(l.flags || []).map(f => `<div class="flag"><b>${esc(f.title)}</b><div>${esc(f.detail)}</div></div>`).join("")}
+      ${l.restricted_note ? `<small class="muted">${esc(l.restricted_note)}</small>` : ""}</div>`).join("")}
+    ${r.advice.length ? `<h3>${esc(T("ui.cust.advice"))}</h3><ol class="notes">${r.advice.map(a => `<li>${esc(a)}</li>`).join("")}</ol>` : ""}
+    ${r.disclaimer ? `<p class="disclaimer">${esc(r.disclaimer)}</p>` : ""}
+    ${r.about ? `<p class="disclaimer">${esc(r.about)}</p>` : ""}
+  </section>`;
 }
 
 // ------------------------------------------------------------------ events
@@ -635,6 +700,8 @@ document.addEventListener("click", async e => {
       <div class="actions" style="margin:0"><button class="btn ${b.dataset.action === "escalate" ? "danger" : "primary"}">${esc(b.dataset.label)}</button>
       <button type="button" class="btn" data-act="cancel">${esc(T("ui.cancel"))}</button></div></form>`;
     $("textarea", slot).focus();
+  } else if (act === "receipt") {
+    go(`#/customer/${encodeURIComponent(b.dataset.id)}`);
   } else if (act === "cancel") {
     b.closest(".form-slot").innerHTML = "";
   }
@@ -648,6 +715,17 @@ document.addEventListener("submit", async e => {
   if (!f) return;
   e.preventDefault();
   if (f.dataset.form === "note") await alertAction($("button", f), f.dataset.id, f.dataset.action, { note: f.note.value });
+  else if (f.dataset.form === "receipt") go(`#/customer/${encodeURIComponent(f.rid.value.trim())}`);
+  else if (f.dataset.form === "respond") {
+    const btn = $("button", f), stir = parseHash().parts[1] || currentStir();
+    btn.disabled = true;
+    try {
+      const a = await api(`/api/me/alerts/${encodeURIComponent(f.dataset.id)}/respond`, { method: "POST", body: { text: f.text.value },
+        login: { role: "business", stir } });
+      toast(`${a.id}: ${a.status_label}`);
+      route(true);
+    } catch (err) { btn.disabled = false; toast(err.message, true); }
+  }
 });
 async function alertAction(btn, id, action, body) {
   btn.disabled = true;

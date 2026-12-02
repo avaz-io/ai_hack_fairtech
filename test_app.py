@@ -314,6 +314,7 @@ def check_promotions(c: Client, promo_id: str) -> None:
     print(f"  {ps['count']} promotions, riskiest first ({scores[:4]}...); filters {f['filters']} -> {f['count']}")
     u = c.json("/api/ui", lang="ru")
     assert u["simulated"] and u["receipt_examples"] and u["logins"][0] == {"role": "committee"}
+    assert {x["role"] for x in u["logins"][1:]} == {"business"} and all(x["business_role"] for x in u["logins"][1:])
     assert all(k.startswith(api.UI_TEXT_PREFIXES) for k in u["texts"]) and "ui.title" in u["texts"]
     print(f"  /api/ui?lang=ru: {len(u['texts'])} texts, {len(u['logins'])} demo logins, examples {u['receipt_examples']}")
 

@@ -1035,7 +1035,8 @@ def ui(request: Request, lang: str = Depends(lang_q)):
     roles = {r: i for i, r in enumerate(i18n.BUSINESS_ROLES)}
     biz = sorted(st.biz, key=lambda s: (roles.get(_s(st.biz[s].get("role")), 9), _s(st.biz[s].get("name"))))
     return jsonable(out | {"simulated": st.simulated, "as_of": st.as_of, "receipt_examples": st.examples,
-                           "logins": [{"role": "committee"}] + [{"role": "business", **node(st, s, lang)} for s in biz]})
+                           "logins": [{"role": "committee"}] + [{**(n := node(st, s, lang)), "role": "business",
+                                                                    "business_role": n["role"]} for s in biz]})
 
 
 @router.get("/", include_in_schema=False)
