@@ -91,6 +91,14 @@ def _flag(kind: str, numbers: dict, receipt_dates=(), einvoice_ids=()) -> dict:
                          "einvoice_ids": list(dict.fromkeys(einvoice_ids))}}
 
 
+def flag_points(flag: dict) -> float:
+    pts = C.FLAG_WEIGHTS[flag["kind"]]
+    if flag["kind"] == "label_gap":
+        gap = abs(flag["numbers"]["stated_pct"] - flag["numbers"]["real_pct"]) / 100
+        pts += min(C.LABEL_GAP_MAX_EXTRA, gap * C.LABEL_GAP_SCALE)
+    return round(pts, 1)
+
+
 # ---------------------------------------------------------------- analysis
 def analyze(data: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
     data = data or load()
@@ -214,7 +222,9 @@ def analyze(data: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
                                              "real_saving_pct": real_min30, "coverage_days": coverage},
                                receipt_dates=[min30_date, start]))
 
-        score = min(100, sum(C.FLAG_WEIGHTS[f["kind"]] for f in flags))
+        for f in flags:
+            f["points"] = flag_points(f)
+        score = int(round(min(100, sum(f["points"] for f in flags))))
         out.append({
             "retailer_stir": r, "retailer_name": bname.get(r, ""), "mxik": m, "product_name": pname.get(m, ""),
             "category": cat, "start": start.date(), "end": ep["end"].date(), "days": ep["days"],

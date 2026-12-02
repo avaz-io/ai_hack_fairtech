@@ -71,9 +71,13 @@ FLAG_WEIGHTS = {
     "impossible_markup": 25,
     "pump": 40,
     "endless": 35,
-    "label_gap": 20,
+    "label_gap": 35,          # base; plus min(LABEL_GAP_MAX_EXTRA, gap * LABEL_GAP_SCALE)
     "no_saving": 25,
 }
+
+# label_gap alone must reach "serious": 35 + min(15, gap * 50), gap as a fraction (0.25 = 25 p.p.)
+LABEL_GAP_SCALE = 50
+LABEL_GAP_MAX_EXTRA = 15
 
 # Risk score (0-100) -> level
 LEVELS = [
