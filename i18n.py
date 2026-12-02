@@ -151,6 +151,178 @@ TEXTS: dict[str, dict[str, str]] = {
     "alert.error.empty_response": {"uz": "{id}: javob matni bo'sh bo'lmasligi kerak.",
                                    "ru": "{id}: текст ответа не может быть пустым.",
                                    "en": "{id}: the response text must not be empty."},
+    "alert.action.send": {"uz": "Korxonaga yuborish", "ru": "Направить организации", "en": "Send to the business"},
+    "alert.action.respond": {"uz": "Javob berish", "ru": "Ответить", "en": "Respond"},
+    "alert.action.close": {"uz": "Yopish", "ru": "Закрыть", "en": "Close"},
+    "alert.action.escalate": {"uz": "Keyingi bosqichga o'tkazish", "ru": "Передать на следующий этап",
+                              "en": "Escalate"},
+
+    # ---- web API (app.py): data note, business roles, chart series, supply chain
+    "data.simulated": {"uz": "Modellashtirilgan demo ma'lumotlar: «(demo)» deb belgilangan korxonalar haqiqiy emas.",
+                       "ru": "Смоделированные демо-данные: организации с пометкой «(demo)» вымышлены.",
+                       "en": "Simulated demo data: businesses marked \"(demo)\" are fictional."},
+    "role.manufacturer": {"uz": "Ishlab chiqaruvchi", "ru": "Производитель", "en": "Manufacturer"},
+    "role.wholesaler": {"uz": "Ulgurji sotuvchi", "ru": "Оптовый поставщик", "en": "Wholesaler"},
+    "role.retailer": {"uz": "Chakana sotuvchi", "ru": "Розничный продавец", "en": "Retailer"},
+    "series.own_price": {"uz": "Do'kon narxi (cheklar bo'yicha)", "ru": "Цена магазина (по чекам)",
+                         "en": "Shop's price (receipts)"},
+    "series.old_price": {"uz": "Ustidan chizilgan eski narx (aksiya kunlari)",
+                         "ru": "Зачёркнутая старая цена (дни акции)", "en": "Crossed-out old price (promotion days)"},
+    "series.market_median": {"uz": "Boshqa do'konlardagi narx (mediana)", "ru": "Цена в других магазинах (медиана)",
+                             "en": "Other shops' price (median)"},
+    "series.purchase_cost": {"uz": "Xarid narxi (elektron hisob-faktura, QQSsiz)",
+                             "ru": "Закупочная цена (электронная счёт-фактура, без НДС)",
+                             "en": "Purchase cost (e-invoice, excl. VAT)"},
+    "series.min30": {"uz": "Oldingi 30 kundagi eng past narx", "ru": "Минимальная цена за предыдущие 30 дней",
+                     "en": "Lowest price of the previous 30 days"},
+    "series.min30.note": {
+        "uz": "Aksiya kunlarida — aksiya boshlanishidan oldingi 30 kundagi eng past narx: qoidaga ko'ra ustidan "
+              "chizilgan eski narx aynan shu narx bo'lishi kerak.",
+        "ru": "В дни акции — минимальная цена за 30 дней до её начала: по правилам зачёркнутая цена должна быть "
+              "именно такой.",
+        "en": "On promotion days: the lowest price of the 30 days before the promotion started; by the rules, the "
+              "crossed-out price must be this price."},
+    "chain.note": {
+        "uz": "Hisob-fakturalardagi narxlar QQSsiz, do'kon narxlari QQS bilan ({vat}%). Ustama = sotish narxi / "
+              "xarid narxi − 1 (do'kon uchun QQSsiz narx bo'yicha).",
+        "ru": "Цены в счетах-фактурах — без НДС, цены магазинов — с НДС ({vat}%). Наценка = цена продажи / цена "
+              "закупки − 1 (для магазина — по цене без НДС).",
+        "en": "E-invoice prices exclude VAT, shop prices include it ({vat}%). Markup = selling price / purchase "
+              "price − 1 (for a shop, from its price without VAT)."},
+
+    # ---- customer: verdict for the discounts on a receipt
+    "receipt.verdict.no_discount": {"uz": "Chegirma yo'q", "ru": "Без скидки", "en": "No discount"},
+    "receipt.verdict.ok": {"uz": "Soxta chegirma belgilari aniqlanmadi", "ru": "Признаков ложной скидки не выявлено",
+                           "en": "No signs of a fake discount found"},
+    "receipt.verdict.signs": {"uz": "Soxta chegirma belgilari: {level}", "ru": "Признаки ложной скидки: {level}",
+                              "en": "Signs of a fake discount: {level}"},
+    "receipt.stated": {"uz": "Chekda: eski narx {old_price} so'm, to'langan narx {price_paid} so'm, chegirma {label}.",
+                       "ru": "В чеке: старая цена {old_price} сум, оплачено {price_paid} сум, скидка {label}.",
+                       "en": "On the receipt: old price {old_price} so'm, paid {price_paid} so'm, discount {label}."},
+    "receipt.real": {
+        "uz": "Aksiyadan oldingi 30 kunda eng past narx {min30} so'm bo'lgan ({min30_date}), demak haqiqiy chegirma: "
+              "{real}.",
+        "ru": "Минимальная цена за 30 дней до акции была {min30} сум ({min30_date}), значит реальная скидка: {real}.",
+        "en": "The lowest price in the 30 days before the promotion was {min30} so'm ({min30_date}), so the real "
+              "discount is {real}."},
+    "receipt.headline": {"uz": "Yorliqda {stated}, haqiqiy chegirma: {real}",
+                         "ru": "На ценнике {stated}, реальная скидка: {real}",
+                         "en": "{stated} on the tag, real discount: {real}"},
+    "receipt.restricted_signs": {
+        "uz": "Belgilarning bir qismi sotuvchining soliq hujjatlaridan olingan; ularning tafsilotlari faqat Qo'mita "
+              "uchun.",
+        "ru": "Часть признаков получена из налоговых документов продавца; подробности доступны только Комитету.",
+        "en": "Some of the signs come from the seller's tax documents; their details are for the Committee only."},
+    "flag.pump.detail_public": {
+        "uz": "{raised_from} dan narx {base_price} so'mdan {pre_sale_price} so'mgacha (+{raise_pct}%) ko'tarilgan, "
+              "keyin \"chegirma\" bilan {sale_price} so'mga qaytarilgan.",
+        "ru": "С {raised_from} цена поднята с {base_price} до {pre_sale_price} сум (+{raise_pct}%), затем «скидкой» "
+              "возвращена к {sale_price} сум.",
+        "en": "From {raised_from} the price went from {base_price} to {pre_sale_price} so'm (+{raise_pct}%); the "
+              "\"discount\" then brought it back to {sale_price} so'm."},
+    "receipt.advice.ask_records": {
+        "uz": "Sotuvchidan oxirgi 30 kunlik narxlar yozuvini ko'rsatishni so'rang: sotuvchi uni saqlashi va xaridor "
+              "talab qilganda ko'rsatishi shart.",
+        "ru": "Попросите продавца показать записи о ценах за последние 30 дней: продавец обязан их хранить и "
+              "показывать покупателю по требованию.",
+        "en": "Ask the seller to show the price records of the last 30 days: the seller must keep them and show them "
+              "to a customer on request."},
+    "receipt.advice.keep": {"uz": "Chekni va iloji bo'lsa, narx yorlig'ining suratini saqlab qo'ying.",
+                            "ru": "Сохраните чек и, если можете, фото ценника.",
+                            "en": "Keep the receipt and, if you can, a photo of the price tag."},
+    "receipt.advice.report": {
+        "uz": "Raqobatni rivojlantirish va iste'molchilar huquqlarini himoya qilish qo'mitasiga chekni ilova qilib "
+              "murojaat qilishingiz mumkin.",
+        "ru": "Вы можете обратиться в Комитет по развитию конкуренции и защите прав потребителей, приложив чек.",
+        "en": "You can report it to the Committee for the Development of Competition and Protection of Consumer "
+              "Rights, attaching the receipt."},
+
+    # ---- model report (models/report.md)
+    "models.simulated": {
+        "uz": "Barcha ko'rsatkichlar MODELLASHTIRILGAN ma'lumotlarda o'lchangan (generate_demo_data.py). Ular "
+              "modellar kiritilgan qonuniyatlarni o'rganishini ko'rsatadi, haqiqiy chakana savdo ma'lumotlarida "
+              "qanday ishlashini emas.",
+        "ru": "Все показатели измерены на СМОДЕЛИРОВАННЫХ данных (generate_demo_data.py). Они показывают, что модели "
+              "выучивают заложенные закономерности, а не то, как они работали бы на реальных данных розничной "
+              "торговли.",
+        "en": "All numbers are measured on SIMULATED data (generate_demo_data.py). They show that the models learn "
+              "the injected patterns, not how they would perform on real retail data."},
+    "models.set.test": {"uz": "TEST to'plami (boshqa korxonalar), belgilashlar o'zgartirilmagan (~3% xato)",
+                        "ru": "Тестовая выборка (другие организации), разметка как есть (~3% ошибок)",
+                        "en": "TEST set (different businesses), labels as given (~3% noise)"},
+    "models.set.test_clean": {"uz": "TEST to'plami, xatosiz belgilashlar (ma'lumot uchun)",
+                              "ru": "Тестовая выборка, разметка без ошибок (для справки)",
+                              "en": "TEST set, clean labels (for reference)"},
+    "models.set.demo": {"uz": "Qo'lda tuzilgan demo to'plam (data/)", "ru": "Ручной демо-набор (data/)",
+                        "en": "Hand-made demo set (data/)"},
+    "models.method.rules": {"uz": "Faqat qoidalar", "ru": "Только правила", "en": "Rules only"},
+    "models.method.rules_fair": {"uz": "Qoidalar + adolatli narx belgisi", "ru": "Правила + признак справедливой цены",
+                                 "en": "Rules + fair-price flag"},
+    "models.method.model": {"uz": "Faqat model (p ≥ 0,5)", "ru": "Только модель (p ≥ 0,5)",
+                            "en": "Model only (p ≥ 0.5)"},
+    "models.method.combined_max": {"uz": "Birgalikda, oddiy max(qoida, 100·p)",
+                                   "ru": "Совместно, простой max(правила, 100·p)",
+                                   "en": "Combined, simple max(rule, 100·p)"},
+    "models.method.combined": {"uz": "Birgalikda (yakuniy xavf ≥ 20) — qo'llaniladi",
+                               "ru": "Совместно (итоговый риск ≥ 20) — используется",
+                               "en": "Combined (final risk ≥ 20) — used"},
+    "home.no_frontend": {
+        "uz": "Chegirma Detektor API ishlamoqda. Veb-sahifa (static/index.html) hali tayyor emas; API tavsifi: /docs.",
+        "ru": "API Chegirma Detektor работает. Веб-страница (static/index.html) ещё не готова; описание API — /docs.",
+        "en": "The Chegirma Detektor API is running. The web page (static/index.html) is not built yet; the API is "
+              "described at /docs."},
+
+    # ---- API errors
+    "api.error.data_missing": {
+        "uz": "{dir} papkasida ma'lumotlar yo'q (topilmadi: {files}). Demo ma'lumotlarni yarating: "
+              "python generate_demo_data.py",
+        "ru": "В папке {dir} нет данных (не найдены: {files}). Создайте демо-данные: python generate_demo_data.py",
+        "en": "No data in {dir} (missing: {files}). Generate the demo data: python generate_demo_data.py"},
+    "api.error.data_error": {"uz": "{dir} papkasidagi ma'lumotlarni yuklab bo'lmadi: {error}",
+                             "ru": "Не удалось загрузить данные из {dir}: {error}",
+                             "en": "Could not load the data in {dir}: {error}"},
+    "api.error.login_required": {
+        "uz": "Demo kirish kerak: role=committee yoki role=business va stir=<STIR> (X-Role / X-Stir sarlavhalari "
+              "yoki so'rov parametrlari).",
+        "ru": "Нужен демо-вход: role=committee или role=business и stir=<ИНН> (заголовки X-Role / X-Stir или "
+              "параметры запроса).",
+        "en": "Demo login needed: role=committee, or role=business with stir=<STIR> (X-Role / X-Stir headers or "
+              "query parameters)."},
+    "api.error.unknown_role": {"uz": "Noma'lum rol «{role}»: committee yoki business bo'lishi kerak.",
+                               "ru": "Неизвестная роль «{role}»: должна быть committee или business.",
+                               "en": "Unknown role \"{role}\": use committee or business."},
+    "api.error.stir_required": {"uz": "Korxona sifatida kirish uchun uning STIRi kerak (stir=...).",
+                                "ru": "Для входа организации нужен её ИНН (stir=...).",
+                                "en": "A business login needs its STIR (stir=...)."},
+    "api.error.unknown_business": {"uz": "Ma'lumotlarda STIRi {stir} bo'lgan korxona yo'q.",
+                                   "ru": "В данных нет организации с ИНН {stir}.",
+                                   "en": "No business with STIR {stir} in the data."},
+    "api.error.committee_required": {"uz": "Bu faqat Qo'mita uchun (role=committee).",
+                                     "ru": "Это доступно только Комитету (role=committee).",
+                                     "en": "This is for the Committee only (role=committee)."},
+    "api.error.business_required": {"uz": "Bu faqat korxona uchun (role=business&stir=<STIR>).",
+                                    "ru": "Это доступно только организации (role=business&stir=<ИНН>).",
+                                    "en": "This is for a business only (role=business&stir=<STIR>)."},
+    "api.error.unknown_promotion": {"uz": "{id} aksiyasi topilmadi.", "ru": "Акция {id} не найдена.",
+                                    "en": "Promotion {id} not found."},
+    "api.error.unknown_product": {"uz": "Ma'lumotlarda MXIK {mxik} bo'lgan mahsulot yo'q.",
+                                  "ru": "В данных нет товара с ИКПУ {mxik}.",
+                                  "en": "No product with MXIK {mxik} in the data."},
+    "api.error.unknown_receipt": {
+        "uz": "{id} cheki topilmadi. Demo chek raqami: R-<sotuvchi STIRi>-<yyyymmdd>-<MXIK>, masalan {example}.",
+        "ru": "Чек {id} не найден. Демо-номер чека: R-<ИНН продавца>-<ггггммдд>-<ИКПУ>, например {example}.",
+        "en": "Receipt {id} not found. Demo receipt ids look like R-<seller STIR>-<yyyymmdd>-<MXIK>, e.g. "
+              "{example}."},
+    "api.error.no_models": {
+        "uz": "Modellar hisoboti yo'q (models/report.md). Lokal modellarni o'qiting: python train.py",
+        "ru": "Нет отчёта о моделях (models/report.md). Обучите локальные модели: python train.py",
+        "en": "No model report (models/report.md). Train the local models: python train.py"},
+    "api.error.bad_request": {"uz": "Noto'g'ri so'rov: {fields}.", "ru": "Некорректный запрос: {fields}.",
+                              "en": "Invalid request: {fields}."},
+    "api.error.not_found": {"uz": "Topilmadi: {path}", "ru": "Не найдено: {path}", "en": "Not found: {path}"},
+    "api.error.method_not_allowed": {"uz": "{method} usuli bu yerda ishlatilmaydi.",
+                                     "ru": "Метод {method} здесь не поддерживается.",
+                                     "en": "Method {method} is not allowed here."},
 
     # ---- flags: title + detail (placeholders = the flag's numbers)
     "flag.old_above_min30.title": {"uz": "Eski narx 30 kunlik eng past narxdan yuqori",
@@ -235,6 +407,17 @@ TRUST_LEVELS = ("high", "medium", "low", "very_low", "not_assessed")
 ALERT_STATUSES = ("new", "sent_to_business", "business_responded", "closed", "escalated")
 ALERT_KINDS = ("promotion", "trust", "review")
 THRESHOLD_BANDS = ("warning", "inspection", "serious_case")
+ALERT_ERRORS = ("unknown_id", "bad_status", "committee_only", "empty_response", "deadline_not_passed")
+ALERT_ACTIONS = ("send", "respond", "close", "escalate")
+BUSINESS_ROLES = ("manufacturer", "wholesaler", "retailer")
+CHART_SERIES = ("own_price", "old_price", "market_median", "purchase_cost", "min30")
+RECEIPT_VERDICTS = ("no_discount", "ok", "signs")
+RECEIPT_ADVICE = ("ask_records", "keep", "report")
+MODEL_SETS = ("test", "test_clean", "demo")
+MODEL_METHODS = ("rules", "rules_fair", "model", "combined_max", "combined")
+API_ERRORS = ("data_missing", "data_error", "login_required", "unknown_role", "stir_required", "unknown_business",
+              "committee_required", "business_required", "unknown_promotion", "unknown_product", "unknown_receipt",
+              "no_models", "bad_request", "not_found", "method_not_allowed")
 
 
 def _fmt(key: str, v) -> str:
@@ -309,5 +492,14 @@ def check() -> list[str]:
     problems += [f"trust.{lv}: missing" for lv in TRUST_LEVELS if f"trust.{lv}" not in TEXTS]
     problems += [f"{k}: missing" for k in (*(f"alert.status.{s}" for s in ALERT_STATUSES),
                                            *(f"alert.kind.{k}" for k in ALERT_KINDS),
-                                           *(f"threshold.{b}" for b in THRESHOLD_BANDS)) if k not in TEXTS]
+                                           *(f"threshold.{b}" for b in THRESHOLD_BANDS),
+                                           *(f"alert.error.{c}" for c in ALERT_ERRORS),
+                                           *(f"alert.action.{a}" for a in ALERT_ACTIONS),
+                                           *(f"role.{r}" for r in BUSINESS_ROLES),
+                                           *(f"series.{s}" for s in CHART_SERIES),
+                                           *(f"receipt.verdict.{v}" for v in RECEIPT_VERDICTS),
+                                           *(f"receipt.advice.{a}" for a in RECEIPT_ADVICE),
+                                           *(f"models.set.{s}" for s in MODEL_SETS),
+                                           *(f"models.method.{m}" for m in MODEL_METHODS),
+                                           *(f"api.error.{c}" for c in API_ERRORS)) if k not in TEXTS]
     return problems

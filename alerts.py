@@ -165,11 +165,15 @@ def _merge(counters: dict, old: list[dict], cands: list[dict], now: str, stats: 
     return out
 
 
-def build(data_dir=None, path=None) -> tuple[dict, dict, pd.DataFrame]:
-    """Create or refresh the alerts file from the current analysis -> (document, what changed, trust table)."""
+def build(data_dir=None, path=None, data: dict | None = None, res: pd.DataFrame | None = None
+          ) -> tuple[dict, dict, pd.DataFrame]:
+    """Create or refresh the alerts file from the current analysis -> (document, what changed, trust table).
+
+    data / res: the already loaded data and engine.analyze(data), so a caller (app.py) does not compute them twice.
+    """
     path = Path(path) if path else alerts_path(data_dir)
-    data = load(data_dir)
-    res, as_of = analyze(data), data["receipts"].date.max()
+    data = data if data is not None else load(data_dir)
+    res, as_of = (res if res is not None else analyze(data)), data["receipts"].date.max()
     tr = trust_scores(res, data["businesses"], as_of=as_of)
     doc, now = load_alerts(path), _now()
     counters = dict(doc.get("id_counters", {}))
@@ -224,20 +228,33 @@ def deadline_passed(a: dict, today: date | None = None) -> bool:
     return (today or datetime.now().astimezone().date()) > due
 
 
+def _refusal(action: str, a: dict, today: date | None = None) -> AlertError | None:
+    """Why the action is not allowed on this alert now (None = allowed): kind, status and response deadline."""
+    allowed = TRANSITIONS[action].get(a["kind"])
+    if allowed is None:
+        return AlertError("committee_only", id=a["id"])
+    if a["status"] not in allowed:
+        return AlertError("bad_status", id=a["id"], status=a["status"], allowed=allowed)
+    if action == "escalate" and a["status"] == "sent_to_business" and not deadline_passed(a, today):
+        due = response_due(a)
+        return AlertError("deadline_not_passed", id=a["id"], due=due.isoformat() if due else "-")
+    return None
+
+
+def allowed_actions(a: dict, by: str | None = None, today: date | None = None) -> list[str]:
+    """Actions accepted on this alert now (by = "committee" / "business": only that actor's), e.g. for UI buttons."""
+    return [x for x in TRANSITIONS if (by is None or ACTOR[x] == by) and _refusal(x, a, today) is None]
+
+
 def _act(action: str, alert_id: str, path=None, text: str | None = None) -> dict:
     path = Path(path) if path else C.ALERTS_JSON
     doc = load_alerts(path)
     a = next((x for x in doc["alerts"] if x["id"] == alert_id), None)
     if a is None:
         raise AlertError("unknown_id", id=alert_id)
-    allowed = TRANSITIONS[action].get(a["kind"])
-    if allowed is None:
-        raise AlertError("committee_only", id=alert_id)
-    if a["status"] not in allowed:
-        raise AlertError("bad_status", id=alert_id, status=a["status"], allowed=allowed)
-    if action == "escalate" and a["status"] == "sent_to_business" and not deadline_passed(a):
-        due = response_due(a)
-        raise AlertError("deadline_not_passed", id=alert_id, due=due.isoformat() if due else "-")
+    refusal = _refusal(action, a)
+    if refusal is not None:
+        raise refusal
     text = (text or "").strip()
     if action == "respond" and not text:
         raise AlertError("empty_response", id=alert_id)

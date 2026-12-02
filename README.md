@@ -29,7 +29,15 @@ python alerts.py send promo-0001                  # Committee -> business
 python alerts.py respond promo-0001 "answer"      # the business answers
 python alerts.py close promo-0001 "note"          # or: escalate promo-0001 "note"
 python train.py                   # generates data/train + data/test, trains local models -> models/
+uvicorn app:app --reload          # web API on http://127.0.0.1:8000 (interactive docs: /docs)
+python app.py data/test           # the same on the TEST set
+python test_app.py                # every API endpoint through FastAPI's TestClient, with sample JSON
 ```
+
+Demo login (no real authentication): header `X-Role: committee`, or `X-Role: business` + `X-Stir: <STIR>`
+(or `?role=committee`, `?role=business&stir=917954603`). Texts: `?lang=uz|ru|en`. A customer checks a receipt
+without a login: `/api/receipt/R-917954603-20261013-99973006443474239` (demo receipt id =
+`R-<seller STIR>-<yyyymmdd>-<MXIK>`, one per shop × product × day).
 
 ## Layout
 
@@ -45,5 +53,8 @@ python train.py                   # generates data/train + data/test, trains loc
 - `ml.py`, `train.py` — local scikit-learn models (fair price, fake-discount classifier, IsolationForest);
   metrics in `models/report.md` (simulated data)
 - `evaluate.py` — comparison with `demo_truth.csv`
+- `app.py` — FastAPI: Committee (overview, trust ranking, business, alerts + actions, promotion with chart series,
+  e-invoice chain, model metrics, CSV export), business (`/api/me`, its alerts, respond), customer (receipt verdict;
+  only receipt-based signs, no tax-document details); `test_app.py` checks every endpoint
 - `data/` — demo data (`businesses`, `products`, `einvoices`, `receipts`, `demo_truth`), `open/` real open data
 - `static/` — frontend (`index.html`)

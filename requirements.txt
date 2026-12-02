@@ -6,3 +6,4 @@ scikit-learn
 anthropic
 python-multipart
 pillow
+httpx                # FastAPI TestClient (test_app.py)
