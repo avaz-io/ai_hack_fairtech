@@ -207,6 +207,7 @@ def check_me(c: Client, stir: str, committee_trust: int) -> None:
     assert me["business"]["trust_score"] == committee_trust
     assert "model_only" not in me["business"] and "band" not in me["business"]
     assert me["alerts"]["total"] == 0 and all(x["alert"] is None for x in me["lowered_by"])   # nothing sent yet
+    assert not any(set(x["flag_kinds"]) & set(api.MODEL_FLAGS) for x in me["lowered_by"]), "model-only signs stay hidden"
     show("GET /api/me?lang=en (business, before anything was sent)", me, n=1)
 
 
@@ -228,6 +229,8 @@ def check_workflow(c: Client, alerts_path: Path, stir: str, other: str, promo_id
     mine = c.json("/api/me/alerts", biz, lang="en")
     assert mine["count"] == 1 and [x["action"] for x in mine["alerts"][0]["actions"]] == ["respond"]
     assert "committee_note" not in mine["alerts"][0] and mine["alerts"][0]["deadline_text"].startswith("Response due")
+    assert "model_p" not in mine["alerts"][0], "the model's probability stays with the Committee"
+    assert not {f["kind"] for f in mine["alerts"][0]["flags"]} & set(api.MODEL_FLAGS), "model-only signs stay hidden"
     show("GET /api/me/alerts?lang=en (business)", mine, n=1)
     assert c.json("/api/me/alerts", as_business(other))["count"] == 0
     assert c.post(f"/api/me/alerts/{aid}/respond", as_business(other), 404, {"text": "not mine"})["error"] == "unknown_id"

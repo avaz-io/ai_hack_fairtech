@@ -31,7 +31,8 @@ Page       GET  /api/ui                      the page's texts (i18n ui.*), demo 
 Receipt ids: receipts.csv has one row per shop x product x day (daily totals), so a demo receipt id is
 R-<seller STIR>-<yyyymmdd>-<MXIK> (e.g. R-917954603-20261013-99973006443474239) and every receipt for that product
 on that day gets the same verdict. A customer sees only the signs that come from receipt prices: purchase costs
-from e-invoices (tax documents) and the model's numbers stay with the Committee.
+from e-invoices (tax documents) and the model's numbers stay with the Committee. A business sees its purchase-cost
+signs but never the model-only ones (above_fair_price) or the model's probability.
 Results are signs of a violation, never proof. Demo businesses are fictional.
 """
 from __future__ import annotations
@@ -73,6 +74,9 @@ RECEIPT_ID = re.compile(r"R-(\d+)-(\d{8})-(\d+)", re.IGNORECASE)
 # flags a customer may see: they come from receipt prices. impossible_markup / above_fair_price use purchase costs
 # from e-invoices (tax documents) and the model, so their details are for the Committee only
 PUBLIC_FLAGS = ("old_above_min30", "old_never_charged", "pump", "endless", "label_gap", "no_saving")
+# model-only signs and numbers: the Committee's, never shown to the business (purchase-cost signs are)
+MODEL_FLAGS = ("above_fair_price",)
+MODEL_KEYS = ("model_p",)
 META_KEYS = ("trained", "trained_on", "clf_config", "clear_p", "soft_max_excess", "fair_threshold")
 TEXT_MAX = 4000
 
@@ -422,7 +426,7 @@ def lowered_by(st: State, stir: str, lang: str, visible=None) -> list[dict]:
         a = by_pid.get(x["promotion_id"])
         if a is not None and visible is not None and not visible(a):
             a = None
-        kinds = [k for k in x["flag_kinds"].split(",") if k]
+        kinds = [k for k in x["flag_kinds"].split(",") if k and (visible is None or k not in MODEL_FLAGS)]
         out.append({**x, "flag_kinds": kinds, "flag_titles": [t(f"flag.{k}.title", lang) for k in kinds],
                     "level_label": i18n.level_text(x["level"], lang), "alert": alert_ref(a, lang)})
     return out
@@ -439,14 +443,14 @@ def flag_view(f: dict, lang: str, public: bool = False) -> dict:
 
 def alert_view(st: State, a: dict, lang: str, by: str = "committee") -> dict:
     """An alert with its texts in lang, response deadline and the actions allowed now (for by's buttons)."""
-    hidden = ("committee_note", "audience", "key") if by == "business" else ()
+    hidden = ("committee_note", "audience", "key", *MODEL_KEYS) if by == "business" else ()
     v = {k: x for k, x in a.items() if k not in hidden}
     v["kind_label"] = t(f"alert.kind.{a['kind']}", lang)
     v["status_label"] = t(f"alert.status.{a['status']}", lang)
     if a.get("level"):
         v["level_label"] = i18n.level_text(a["level"], lang)
     if a.get("flags") is not None:
-        v["flags"] = [flag_view(f, lang) for f in a["flags"]]
+        v["flags"] = [flag_view(f, lang) for f in a["flags"] if by != "business" or f["kind"] not in MODEL_FLAGS]
     if a["kind"] == "trust":
         v["message"] = t(f"threshold.{a['band']}", lang, score=a["trust_score"], threshold=a["threshold"])
         v["trust_level_label"] = t(f"trust.{a['trust_level']}", lang)
