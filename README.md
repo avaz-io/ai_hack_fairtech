@@ -23,6 +23,7 @@ The app works fully without an API key.
 python generate_demo_data.py      # hand-made demo set -> data/ (seed 2026)
 python engine.py                  # rules (+ local models if models/ exists), ranked promotions
 python evaluate.py                # precision / recall against data/demo_truth.csv
+python trust.py                   # business trust scores (0-100), lowest first (+ check vs demo_truth.csv)
 python train.py                   # generates data/train + data/test, trains local models -> models/
 ```
 
@@ -32,6 +33,7 @@ python train.py                   # generates data/train + data/test, trains loc
 - `i18n.py` — all user-facing texts (uz / ru / en)
 - `generate_demo_data.py` — simulated businesses, e-invoices, receipts and ground truth
 - `engine.py` — purchase-cost chain, promotion episodes, rule flags with evidence, risk score
+- `trust.py` — per-business trust score (0–100) from the final combined risk (rules + model) of its promotions
 - `ml.py`, `train.py` — local scikit-learn models (fair price, fake-discount classifier, IsolationForest);
   metrics in `models/report.md` (simulated data)
 - `evaluate.py` — comparison with `demo_truth.csv`

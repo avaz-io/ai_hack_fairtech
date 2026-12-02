@@ -17,7 +17,7 @@ TEXTS: dict[str, dict[str, str]] = {
     "level.serious": {"uz": "Jiddiy xavf", "ru": "Серьёзный риск", "en": "Serious risk"},
     "level.warning": {"uz": "Ogohlantirish", "ru": "Предупреждение", "en": "Warning"},
     "level.ok": {"uz": "Belgilar aniqlanmadi", "ru": "Признаков не выявлено", "en": "No signs found"},
-    # ---- model confidence ("trust") levels
+    # ---- model confidence levels (how sure the classifier is; the business trust score is further below)
     "confidence.high": {"uz": "yuqori", "ru": "высокая", "en": "high"},
     "confidence.medium": {"uz": "o'rtacha", "ru": "средняя", "en": "medium"},
     "confidence.low": {"uz": "past", "ru": "низкая", "en": "low"},
@@ -44,6 +44,42 @@ TEXTS: dict[str, dict[str, str]] = {
     "insufficient_history": {"uz": "30 kunlik tarix yetarli emas ({days} kun) — 30 kunlik qoida tekshirilmadi.",
                              "ru": "Недостаточно истории за 30 дней ({days} дн.) — правило 30 дней не проверено.",
                              "en": "Not enough 30-day history ({days} days) — the 30-day rule was not checked."},
+
+    # ---- business trust score (trust.py)
+    "trust.high": {"uz": "Yuqori ishonch", "ru": "Высокое доверие", "en": "High trust"},
+    "trust.medium": {"uz": "O'rtacha ishonch", "ru": "Среднее доверие", "en": "Medium trust"},
+    "trust.low": {"uz": "Past ishonch", "ru": "Низкое доверие", "en": "Low trust"},
+    "trust.very_low": {"uz": "Juda past ishonch", "ru": "Очень низкое доверие", "en": "Very low trust"},
+    "trust.not_assessed": {"uz": "Baholanmadi", "ru": "Не оценивался", "en": "Not assessed"},
+    "trust_score": {"uz": "Ishonchlilik reytingi: {score}/100", "ru": "Рейтинг доверия: {score}/100",
+                    "en": "Trust score: {score}/100"},
+    # "label: number" wording, so it reads right for any count (1 promotion, 2 promotions...)
+    "trust.summary": {
+        "uz": "Tekshirilgan aksiyalar: {promotions}. Qoidabuzarlik belgilari aniqlangan aksiyalar: {counted} "
+              "(eng yuqori xavf {worst}/100).",
+        "ru": "Проверено акций: {promotions}. Акций с признаками нарушения: {counted} (наибольший риск {worst}/100).",
+        "en": "Promotions checked: {promotions}. With signs of a violation: {counted} (highest risk {worst}/100)."},
+    "trust.clean": {"uz": "Tekshirilgan aksiyalar: {promotions}. Qoidabuzarlik belgilari aniqlanmadi.",
+                    "ru": "Проверено акций: {promotions}. Признаков нарушения не выявлено.",
+                    "en": "Promotions checked: {promotions}. No signs of a violation found."},
+    "trust.no_promotions": {"uz": "Ma'lumotlarda bu korxonaning aksiyalari yo'q, shuning uchun reyting hisoblanmadi.",
+                            "ru": "В данных нет акций этой организации, поэтому рейтинг не рассчитан.",
+                            "en": "The data has no promotions by this business, so no trust score was computed."},
+    "trust.model_only": {
+        "uz": "Faqat model shubhali deb topgan aksiyalar: {n}. Qoidalar bo'yicha dalil bo'lmagani uchun ular "
+              "reytingga ta'sir qilmaydi.",
+        "ru": "Акций, отмеченных только моделью: {n}. Без доказательств по правилам они не влияют на рейтинг.",
+        "en": "Promotions flagged by the model alone: {n}. Without rule-based evidence they do not affect the score."},
+    "trust.method": {
+        "uz": "Reyting 100 dan boshlanadi. Qoidabuzarlik belgilari bor har bir aksiya qolgan ballardan o'z xavf "
+              "ulushini oladi: xavfi 45 bo'lgan bitta aksiya reytingni 55 ga, ikkitasi 30 ga tushiradi. Belgilarsiz "
+              "aksiyalar reytingni o'zgartirmaydi.",
+        "ru": "Рейтинг начинается со 100. Каждая акция с признаками нарушения забирает свою долю риска от оставшихся "
+              "баллов: одна акция с риском 45 снижает рейтинг до 55, две — до 30. Акции без признаков рейтинг не "
+              "меняют.",
+        "en": "The score starts at 100. Each promotion with signs of a violation takes its risk share of the points "
+              "left: one promotion at risk 45 brings it to 55, two bring it to 30. Promotions without signs do not "
+              "change it."},
 
     # ---- flags: title + detail (placeholders = the flag's numbers)
     "flag.old_above_min30.title": {"uz": "Eski narx 30 kunlik eng past narxdan yuqori",
@@ -124,6 +160,7 @@ TEXTS: dict[str, dict[str, str]] = {
 
 FLAG_KINDS = ("old_above_min30", "old_never_charged", "impossible_markup", "pump", "endless", "label_gap",
               "no_saving", "above_fair_price")
+TRUST_LEVELS = ("high", "medium", "low", "very_low", "not_assessed")
 
 
 def _fmt(key: str, v) -> str:
@@ -172,11 +209,25 @@ def model_confidence_text(p: float | None, confidence: str | None, lang: str = D
         p=f"{p:.0%}", level=t(f"confidence.{confidence}", lang))
 
 
+def explain_trust(row, lang: str = DEFAULT_LANG) -> tuple[str, str]:
+    """(headline, detail) for one row of trust.trust_scores() (a dict or a pandas row)."""
+    level = row.get("trust_level") or "not_assessed"
+    if level == "not_assessed":
+        return t("trust.not_assessed", lang), t("trust.no_promotions", lang)
+    head = f"{t('trust_score', lang, score=row.get('trust_score'))} — {t(f'trust.{level}', lang)}"
+    detail = t("trust.summary" if row.get("counted") else "trust.clean", lang, promotions=row.get("promotions"),
+               counted=row.get("counted"), worst=row.get("worst_score"))
+    if row.get("model_only"):
+        detail += " " + t("trust.model_only", lang, n=row.get("model_only"))
+    return head, detail
+
+
 def check() -> list[str]:
-    """Every key has all languages; every flag kind has a title and a detail."""
+    """Every key has all languages; every flag kind has a title and a detail; every trust level has a name."""
     problems = [f"{k}: missing {lang}" for k, v in TEXTS.items() for lang in LANGS if not v.get(lang)]
     for kind in FLAG_KINDS:
         for part in ("title", "detail"):
             if f"flag.{kind}.{part}" not in TEXTS:
                 problems.append(f"flag.{kind}.{part}: missing")
+    problems += [f"trust.{lv}: missing" for lv in TRUST_LEVELS if f"trust.{lv}" not in TEXTS]
     return problems

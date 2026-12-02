@@ -87,7 +87,7 @@ MODEL_CLEAR_P = 0.10          # defaults; train.py tunes both on TRAIN and store
 MODEL_DAMP = 0.25
 ANOMALY_BONUS = 5             # points added when IsolationForest marks a promotion as unusual
 ANOMALY_CONTAMINATION = 0.05
-# model confidence ("trust") levels for p
+# model confidence levels for p (how sure the classifier is; the business trust score is TRUST_* below)
 CONFIDENCE_LEVELS = [(0.8, "high"), (0.5, "medium"), (0.0, "low")]
 
 # label_gap alone must reach "serious": 40 + min(15, gap * 50), gap as a fraction (0.25 = 25 p.p.).
@@ -109,6 +109,23 @@ def risk_level(score: float) -> str:
         if score >= threshold:
             return name
     return "ok"
+
+
+# --- Business trust score (trust.py) -------------------------------------------
+# trust = 100 * prod(1 - score / 100) over the business's promotions with signs of a violation (level != ok),
+# score = the FINAL combined risk from engine.analyze (rules + model). One such promotion at risk s gives
+# 100 - s; each further one takes its risk share of what is left. Promotions without signs change nothing.
+TRUST_NEEDS_RULE_FLAG = True   # count a promotion only if at least one rule fired: a risk from the model alone
+                               # has no evidence the business could see or answer (it is reported as model_only)
+# the trust level is the risk level of (100 - trust), so one promotion's risk level and the trust level agree
+TRUST_LEVELS = {"critical": "very_low", "serious": "low", "warning": "medium", "ok": "high"}
+
+
+def trust_level(trust: float | None) -> str:
+    """'not_assessed' = no promotions in the data (e.g. manufacturers, wholesalers)."""
+    if trust is None or trust != trust:  # None or NaN
+        return "not_assessed"
+    return TRUST_LEVELS[risk_level(100 - trust)]
 
 
 # Agricultural products are exempt from the 30-day lowest-price rule.
