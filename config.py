@@ -73,7 +73,22 @@ FLAG_WEIGHTS = {
     "endless": 35,
     "label_gap": 35,          # base; plus min(LABEL_GAP_MAX_EXTRA, gap * LABEL_GAP_SCALE)
     "no_saving": 25,
+    "above_fair_price": 25,   # model-based: old price above the predicted fair price
 }
+
+# --- Local models (train.py) ------------------------------------------------
+FAIR_PRICE_X_DEFAULT = 0.25   # above_fair_price threshold if models/meta.json has none (tuned on TRAIN)
+MODEL_MIN_P = 0.5             # model probability counts towards the final risk only from here
+# Flags that depend on (noisy) price history. If ONLY these fired and the model is clearly negative
+# (p < MODEL_CLEAR_P, tuned on TRAIN and stored in models/meta.json), they count MODEL_DAMP of their points.
+SOFT_FLAGS = {"old_above_min30", "no_saving", "above_fair_price"}
+SOFT_MAX_EXCESS = 0.05        # old_above_min30 is soft only if the old price is <= 5% above the 30-day min
+MODEL_CLEAR_P = 0.10          # defaults; train.py tunes both on TRAIN and stores them in models/meta.json
+MODEL_DAMP = 0.25
+ANOMALY_BONUS = 5             # points added when IsolationForest marks a promotion as unusual
+ANOMALY_CONTAMINATION = 0.05
+# model confidence ("trust") levels for p
+CONFIDENCE_LEVELS = [(0.8, "high"), (0.5, "medium"), (0.0, "low")]
 
 # label_gap alone must reach "serious": 35 + min(15, gap * 50), gap as a fraction (0.25 = 25 p.p.)
 LABEL_GAP_SCALE = 50

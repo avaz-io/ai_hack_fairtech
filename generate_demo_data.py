@@ -1,42 +1,43 @@
-"""Step 3: generate SIMULATED demo data (seed 2026). All businesses are fictional "... (demo)".
+"""Generate SIMULATED retail data. Every business is fictional and named "... (demo)".
 
-Outputs (150 days ending 2026-12-01):
-  data/businesses.csv  stir, name, role, region
-  data/products.csv    mxik, name, category, unit, base_cost, cost_source
-  data/einvoices.csv   manufacturer -> wholesaler -> retailer purchases (prices net of VAT)
-  data/receipts.csv    daily aggregated retail sales per retailer x product (prices incl. VAT)
-  data/demo_truth.csv  injected scenarios: retailer_stir, mxik, start, end, scenario, is_fake
+  python generate_demo_data.py                                       # demo set -> data/ (seed 2026, hand-made scenarios)
+  python generate_demo_data.py --seed 1 --scale 5 --out data/train   # procedural TRAIN set (~40 retailers, ~60 products)
+  python generate_demo_data.py --seed 2 --scale 5 --out data/test    # procedural TEST set (different businesses)
 
-Price chain: manufacturer cost -> wholesaler +10-30% -> retailer +12% VAT +10-30%.
-Retail shelf prices are sticky: they only follow cost changes of more than 5%.
+Outputs (150 days ending 2026-12-01) in the output folder:
+  businesses.csv  stir, name, role, region
+  products.csv    mxik, name, category, unit, base_cost, cost_source
+  einvoices.csv   manufacturer -> wholesaler -> retailer purchases (prices net of VAT)
+  receipts.csv    daily aggregated retail sales per retailer x product (prices incl. VAT)
+  demo_truth.csv  retailer_stir, mxik, start, end, scenario, is_fake (+ is_fake_clean when label noise is used)
+
+Price chain: manufacturer cost -> wholesaler +10-30% -> retailer +12% VAT +10-30%; shelf prices are sticky
+(they follow cost changes of more than 5%). Procedural sets add realism: occasional repricing, day-to-day price
+noise, "...900" rounding at some shops, honest promotions close to the rule thresholds (still within them), and ~3% label noise.
 """
 from __future__ import annotations
 
+import argparse
+import math
 import re
 import sys
 from datetime import date, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 import config as C
 
-SEED = 2026
 END = date(2026, 12, 1)
 N_DAYS = 150
 START = END - timedelta(days=N_DAYS - 1)
 DATES = [START + timedelta(days=i) for i in range(N_DAYS)]
-SHOCK_DAY = 80            # market-wide manufacturer cost increase (sugar, sunflower oil)
-SHOCK_PCT = 0.20
 STICKY = 0.05
-AGRI_SEASON_DAY = 60      # potato cost falls ~23% for everyone after this day
-AGRI_SEASON_MULT = 1.30
 MARKUP = 1.20 * (1 + C.VAT_RATE) * 1.20   # typical manufacturer cost -> shelf price ratio
 
-rng = np.random.default_rng(SEED)
 
-
-def d(i: int) -> str:
+def iso(i: int) -> str:
     return DATES[i].isoformat()
 
 
@@ -46,34 +47,19 @@ def rnd(x: float) -> int:
     return int(round(x / step) * step)
 
 
-# ---------------------------------------------------------------- businesses
-def make_stirs(n: int) -> list[str]:
-    out: set[str] = set()
-    while len(out) < n:
-        out.add("9" + "".join(str(x) for x in rng.integers(0, 10, 8)))
-    return sorted(out)
+def rnd99(x: float) -> int:
+    """'...900' style shelf price used by some shops (14 900, 1 249 000)."""
+    if x < 10_000:
+        return rnd(x)
+    step = 1_000 if x < 1_000_000 else 10_000
+    return int(math.ceil(x / step) * step - step // 10)
 
 
-REGIONS = ["Toshkent shahri", "Samarqand viloyati", "Farg'ona viloyati", "Buxoro viloyati", "Andijon viloyati"]
-MANUFACTURERS = [  # key, name, categories made
-    ("M1", "Dala Non Zavodi (demo)", {"oziq-ovqat", "meva-sabzavot"}),
-    ("M2", "Toza Kimyo Ishlab Chiqarish (demo)", {"gigiena", "kiyim"}),
-    ("M3", "Volt Texnika Zavodi (demo)", {"maishiy texnika", "elektronika"}),
-]
-WHOLESALERS = [("W1", "Ulgurji Markaz Sharq (demo)"), ("W2", "Ulgurji Markaz G'arb (demo)"),
-               ("W3", "Ulgurji Markaz Janub (demo)")]
-RETAILERS = [  # key, name, personality, wholesaler
-    ("R1", "Lola Market (demo)", "honest", "W1"),
-    ("R2", "Bahor Savdo (demo)", "honest", "W1"),
-    ("R3", "Sadaf Do'koni (demo)", "honest", "W1"),
-    ("R4", "Kamalak Market (demo)", "inflates_old_prices", "W2"),
-    ("R5", "Quyosh Savdo (demo)", "inflates_old_prices", "W2"),
-    ("R6", "Marvarid Market (demo)", "pumps_before_sales", "W3"),
-    ("R7", "Zumrad Do'koni (demo)", "pumps_before_sales", "W3"),
-    ("R8", "Yashil Bozorcha (demo)", "endless_sales", "W3"),
-]
+REGIONS = ["Toshkent shahri", "Samarqand viloyati", "Farg'ona viloyati", "Buxoro viloyati", "Andijon viloyati",
+           "Namangan viloyati", "Qashqadaryo viloyati", "Xorazm viloyati"]
+GROUPS = {"food": {"oziq-ovqat", "meva-sabzavot"}, "home": {"gigiena", "kiyim"},
+          "tech": {"maishiy texnika", "elektronika"}}
 
-# ---------------------------------------------------------------- products
 # key, name, category, unit, open-data column (retail price used for calibration), fallback shelf price
 PRODUCTS = [
     ("sugar", "Shakar", "oziq-ovqat", "kg", "Shakar (kg)", 12_000),
@@ -104,9 +90,63 @@ PRODUCTS = [
     ("sneakers", "Krossovka", "kiyim", "dona", None, 450_000),
     ("jacket", "Qishki kurtka", "kiyim", "dona", None, 750_000),
 ]
-FOOD_CORE = ["sugar", "oil", "flour", "milk", "eggs"]   # every retailer sells these
-NONFOOD = [p[0] for p in PRODUCTS if p[2] in {"maishiy texnika", "elektronika", "kiyim"}]
-OTHER = [p[0] for p in PRODUCTS if p[0] not in FOOD_CORE and p[0] not in NONFOOD]
+FOOD_CORE = ["sugar", "oil", "flour", "milk", "eggs"]
+VARIANTS = ["ekonom", "premium", "katta qadoq", "kichik qadoq", "oilaviy", "mini", "maxi", "pro", "lite",
+            "plus", "klassik", "yangi model"]
+
+# ---------------------------------------------------------------- demo world (hand-made)
+DEMO_MANUFACTURERS = [("M1", "Dala Non Zavodi (demo)", "food"), ("M2", "Toza Kimyo Ishlab Chiqarish (demo)", "home"),
+                      ("M3", "Volt Texnika Zavodi (demo)", "tech")]
+DEMO_WHOLESALERS = [("W1", "Ulgurji Markaz Sharq (demo)"), ("W2", "Ulgurji Markaz G'arb (demo)"),
+                    ("W3", "Ulgurji Markaz Janub (demo)")]
+DEMO_RETAILERS = [  # key, name, personality, wholesaler
+    ("R1", "Lola Market (demo)", "honest", "W1"),
+    ("R2", "Bahor Savdo (demo)", "honest", "W1"),
+    ("R3", "Sadaf Do'koni (demo)", "honest", "W1"),
+    ("R4", "Kamalak Market (demo)", "inflates_old_prices", "W2"),
+    ("R5", "Quyosh Savdo (demo)", "inflates_old_prices", "W2"),
+    ("R6", "Marvarid Market (demo)", "pumps_before_sales", "W3"),
+    ("R7", "Zumrad Do'koni (demo)", "pumps_before_sales", "W3"),
+    ("R8", "Yashil Bozorcha (demo)", "endless_sales", "W3"),
+]
+DEMO_SHOCKS = [("sugar", 80, 0.20), ("oil", 80, 0.20)]     # market-wide manufacturer cost increase
+DEMO_SEASON = {"potato": (60, 1.30)}                       # pre-harvest cost multiplier until that day
+# retailer, product, scenario, is_fake, first day, last day, params
+DEMO_SCENARIOS = [
+    ("R4", "kettle", "organizers_example", True, 100, 121, dict(old=200_000, paid=150_000)),
+    ("R1", "tv", "honest_discount", False, 60, 74, dict(pct=0.15)),
+    ("R1", "sugar", "honest_discount", False, 135, 144, dict(pct=0.10)),
+    ("R2", "sneakers", "honest_discount", False, 50, 63, dict(pct=0.20)),
+    ("R2", "vacuum", "honest_discount", False, 100, 113, dict(pct=0.12)),
+    ("R3", "hairdryer", "honest_discount", False, 70, 79, dict(pct=0.10)),
+    ("R3", "phone", "honest_discount", False, 110, 123, dict(pct=0.08)),
+    ("R4", "milk", "honest_discount", False, 40, 46, dict(pct=0.10)),
+    ("R6", "toothpaste", "honest_discount", False, 40, 50, dict(pct=0.15)),
+    ("R4", "microwave", "inflated_old_price", True, 60, 80, dict(old_mult=1.35, paid_mult=0.98)),
+    ("R5", "washer", "stale_old_price", True, 90, 110, dict(high_mult=1.15, high_from=0, high_until=49)),
+    ("R6", "phone", "pump_short", True, 70, 100, dict(pump_mult=1.30, promo_from=84)),
+    ("R7", "tv", "pump_long", True, 40, 95, dict(pump_mult=1.25, promo_from=76)),
+    ("R8", "jacket", "endless_sale", True, 28, 149, dict(old_mult=1.5, charged_days=2)),
+    ("R8", "hairdryer", "endless_sale", True, 20, 149, dict(old_mult=1.6, charged_days=0)),
+    ("R5", "iron", "exaggerated_percent", True, 120, 133, dict(real=0.15, label=40)),
+    ("R7", "sneakers", "exaggerated_percent", True, 110, 123, dict(real=0.10, label=30)),
+    ("R5", "potato", "agri_exempt", False, 95, 110, dict(old_day=0)),
+]
+
+# ---------------------------------------------------------------- procedural world
+NAME_A = ["Lola", "Bahor", "Sadaf", "Kamalak", "Quyosh", "Marvarid", "Zumrad", "Yashil", "Nur", "Oydin", "Gulshan",
+          "Mezon", "Shams", "Durdona", "Anor", "Bodom", "Chinor", "Lochin", "Tulpor", "Sarvar", "Nilufar", "Olma"]
+NAME_B = ["Market", "Savdo", "Do'koni", "Bozorcha", "Supermarket", "Savdo Uyi", "Minimarket"]
+PERSONALITIES = [("honest", 0.50), ("inflates_old_prices", 0.15), ("pumps_before_sales", 0.15),
+                 ("endless_sales", 0.10), ("exaggerates", 0.10)]
+HONEST_TYPES = [("honest_discount", 0.50), ("honest_long", 0.15), ("honest_label_rounding", 0.15),
+                ("honest_small_saving", 0.10), ("honest_after_raise", 0.10)]
+FAKE_TYPES = {
+    "inflates_old_prices": [("inflated_old_price", 0.4), ("inflated_subtle", 0.3), ("stale_old_price", 0.3)],
+    "pumps_before_sales": [("pump_short", 0.4), ("pump_long", 0.35), ("pump_subtle", 0.25)],
+    "endless_sales": [("endless_sale", 1.0)],
+    "exaggerates": [("exaggerated_percent", 1.0)],
+}
 
 
 def _norm(s: str) -> str:
@@ -118,257 +158,446 @@ def open_data_prices() -> dict[str, float]:
     if not path.exists():
         return {}
     df = pd.read_csv(path, dtype=str, encoding="utf-8-sig")
-    row = df.iloc[0]
     out = {}
     for col in df.columns:
         try:
-            out[_norm(col)] = float(str(row[col]).replace(" ", "").replace(",", ""))
+            out[_norm(col)] = float(str(df.iloc[0][col]).replace(" ", "").replace(",", ""))
         except ValueError:
             pass
     return out
 
 
-# ---------------------------------------------------------------- scenarios
-# Each: retailer, product, scenario, is_fake, start_day, end_day, params
-SCENARIOS = [
-    # the organizers' example, exactly: e-invoice 100 000 -> shows old 200 000 -> sells 150 000
-    ("R4", "kettle", "organizers_example", True, 100, 121, dict(old=200_000, paid=150_000)),
-    ("R1", "tv", "honest_discount", False, 60, 74, dict(pct=0.15)),
-    ("R1", "sugar", "honest_discount", False, 135, 144, dict(pct=0.10)),   # after the market increase
-    ("R2", "sneakers", "honest_discount", False, 50, 63, dict(pct=0.20)),
-    ("R2", "vacuum", "honest_discount", False, 100, 113, dict(pct=0.12)),
-    ("R3", "hairdryer", "honest_discount", False, 70, 79, dict(pct=0.10)),
-    ("R3", "phone", "honest_discount", False, 110, 123, dict(pct=0.08)),
-    ("R4", "milk", "honest_discount", False, 40, 46, dict(pct=0.10)),
-    ("R6", "toothpaste", "honest_discount", False, 40, 50, dict(pct=0.15)),
-    # 30-day rule breaks
-    ("R4", "microwave", "inflated_old_price", True, 60, 80, dict(old_mult=1.35, paid_mult=0.98)),
-    ("R5", "washer", "stale_old_price", True, 90, 110, dict(high_mult=1.15, high_until=49)),
-    # pump and dump
-    ("R6", "phone", "pump_short", True, 70, 100, dict(pump_mult=1.30, promo_from=84)),
-    ("R7", "tv", "pump_long", True, 40, 95, dict(pump_mult=1.25, promo_from=76)),
-    # endless sales (old price charged 0-2 days)
-    ("R8", "jacket", "endless_sale", True, 28, 149, dict(old_mult=1.5, charged_days=2)),
-    ("R8", "hairdryer", "endless_sale", True, 20, 149, dict(old_mult=1.6, charged_days=0)),
-    # stated % larger than real
-    ("R5", "iron", "exaggerated_percent", True, 120, 133, dict(real=0.15, label=40)),
-    ("R7", "sneakers", "exaggerated_percent", True, 110, 123, dict(real=0.10, label=30)),
-    # agricultural: shows the pre-harvest price (>30 days old) as "old" -- exempt from the 30-day rule
-    ("R5", "potato", "agri_exempt", False, 95, 110, {}),
-]
+def pick(rng, items):
+    names, probs = zip(*items)
+    return names[rng.choice(len(names), p=np.array(probs) / sum(probs))]
+
+
+class Gen:
+    def __init__(self, seed: int, scale: int, procedural: bool, label_noise: float):
+        self.rng = np.random.default_rng(seed)
+        self.seed, self.scale, self.proc, self.label_noise = seed, scale, procedural, label_noise
+
+    # ------------------------------------------------------------ world
+    def stirs(self, n: int) -> list[str]:
+        out: set[str] = set()
+        prefix = f"9{self.seed % 10}" if self.proc else "9"
+        while len(out) < n:
+            out.add(prefix + "".join(str(x) for x in self.rng.integers(0, 10, 9 - len(prefix))))
+        return list(self.rng.permutation(sorted(out)))
+
+    def build_world(self) -> None:
+        rng = self.rng
+        if self.proc:
+            n_m, n_w, n_r = 3 * max(1, math.ceil(self.scale / 2)), max(3, 2 * self.scale), 8 * self.scale
+            groups = list(GROUPS)
+            self.manufacturers = [(f"M{i + 1}", f"{NAME_A[(i * 7 + self.seed) % len(NAME_A)]} Ishlab Chiqarish "
+                                   f"{self.seed}-{i + 1:02d} (demo)", groups[i % 3]) for i in range(n_m)]
+            self.wholesalers = [(f"W{i + 1}", f"Ulgurji Markaz {self.seed}-{i + 1:02d} (demo)") for i in range(n_w)]
+            quota = [p for p, share in PERSONALITIES for _ in range(int(round(share * n_r)))]
+            quota = (quota + ["honest"] * n_r)[:n_r]
+            pers = rng.permutation(quota)
+            self.retailers = []
+            for i in range(n_r):
+                name = f"{NAME_A[rng.integers(len(NAME_A))]} {NAME_B[rng.integers(len(NAME_B))]} {self.seed}-{i + 1:02d} (demo)"
+                self.retailers.append((f"R{i + 1}", name, str(pers[i]), f"W{rng.integers(n_w) + 1}"))
+        else:
+            self.manufacturers, self.wholesalers, self.retailers = DEMO_MANUFACTURERS, DEMO_WHOLESALERS, DEMO_RETAILERS
+        keys = [m[0] for m in self.manufacturers] + [w[0] for w in self.wholesalers] + [r[0] for r in self.retailers]
+        self.stir = dict(zip(keys, self.stirs(len(keys))))
+        self.round_style = {r[0]: ("99" if self.proc and rng.random() < 0.3 else "step") for r in self.retailers}
+
+        # products
+        od = open_data_prices()
+        prods = []
+        for k, name, cat, unit, col, fallback in PRODUCTS:
+            shelf, src = fallback, "assumed"
+            if col and _norm(col) in od:
+                shelf, src = od[_norm(col)], "open_data:avg_prices_basic_goods 2026-02-12"
+            prods.append((k, name, cat, unit, shelf / MARKUP, src))
+        if self.proc:
+            n_p = len(PRODUCTS) + 8 * (self.scale - 1)
+            used = set()
+            while len(prods) < n_p:
+                t = PRODUCTS[rng.integers(len(PRODUCTS))]
+                v = VARIANTS[rng.integers(len(VARIANTS))]
+                if (t[0], v) in used:
+                    continue
+                used.add((t[0], v))
+                base = next(p for p in prods if p[0] == t[0])
+                prods.append((f"{t[0]}_{_norm(v)}", f"{t[1]} ({v})", t[2], t[3],
+                              base[4] * rng.uniform(0.6, 1.6), "assumed (variant)"))
+        self.base_cost, self.cat, self.name_of, self.mxik, rows = {}, {}, {}, {}, []
+        nums = self.rng.choice(10**8, size=len(prods), replace=False)
+        for (k, name, cat, unit, cost, src), num in zip(prods, nums):
+            cost = 83_000 if (k == "kettle" and not self.proc) else round(cost / 10) * 10
+            self.base_cost[k], self.cat[k], self.name_of[k] = cost, cat, name
+            self.mxik[k] = f"999{num:08d}{rng.integers(0, 10**6):06d}"
+            rows.append((self.mxik[k], name, cat, unit, cost, src))
+        self.products = pd.DataFrame(rows, columns=["mxik", "name", "category", "unit", "base_cost", "cost_source"])
+        self.keys = [p[0] for p in prods]
+        group_of_cat = {c: g for g, cs in GROUPS.items() for c in cs}
+        by_group = {g: [m[0] for m in self.manufacturers if m[2] == g] for g in GROUPS}
+        self.mfr_of = {k: by_group[group_of_cat[self.cat[k]]][rng.integers(len(by_group[group_of_cat[self.cat[k]]]))]
+                       for k in self.keys}
+
+        # market events
+        agri = [k for k in self.keys if self.cat[k] == "meva-sabzavot"]
+        if self.proc:
+            nonagri = [k for k in self.keys if k not in agri]
+            n_sh = max(2, self.scale)
+            self.shocks = [(k, int(rng.integers(40, 121)), float(rng.uniform(0.10, 0.25)))
+                           for k in rng.choice(nonagri, n_sh, replace=False)]
+            self.season = {k: (int(rng.integers(45, 76)), float(rng.uniform(1.15, 1.35))) for k in agri}
+        else:
+            self.shocks, self.season = DEMO_SHOCKS, DEMO_SEASON
+
+        # assortment
+        nonfood = [k for k in self.keys if self.cat[k] in GROUPS["tech"] | {"kiyim"}]
+        other = [k for k in self.keys if k not in FOOD_CORE and k not in nonfood]
+        self.assort = {}
+        for r, *_ in self.retailers:
+            if self.proc:
+                s = set(FOOD_CORE) | {k for k in self.keys if k not in FOOD_CORE and rng.random() < 0.35}
+            else:
+                s = set(FOOD_CORE) | set(rng.choice(other, 6, replace=False)) | set(rng.choice(nonfood, 5, replace=False))
+            self.assort[r] = s
+        if not self.proc:
+            for r, p, *_ in DEMO_SCENARIOS:
+                self.assort[r].add(p)
+        for k in (self.keys if self.proc else nonfood):
+            while sum(k in a for a in self.assort.values()) < 3:
+                self.assort[self.retailers[rng.integers(len(self.retailers))][0]].add(k)
+
+    def mfr_cost(self, k: str, day: int) -> float:
+        c = self.base_cost[k]
+        if k in self.season and day < self.season[k][0]:
+            c *= self.season[k][1]
+        for sk, sd, pct in self.shocks:
+            if sk == k and day >= sd:
+                c *= 1 + pct
+        return c
+
+    # ------------------------------------------------------------ invoices + sticky prices
+    def build_prices(self) -> None:
+        rng = self.rng
+        wh_of = {r: w for r, _, _, w in self.retailers}
+        m1 = {(w, p): rng.uniform(0.10, 0.30) for w, _ in self.wholesalers for p in self.keys}
+        m2 = {(r, p): rng.uniform(0.10, 0.30) for r in self.assort for p in sorted(self.assort[r])}
+        self.regular, self.wr_rows = {}, []
+        for r in self.assort:
+            w, style = wh_of[r], self.round_style[r]
+            shelf = rnd99 if style == "99" else rnd
+            for p in sorted(self.assort[r]):
+                reg = np.zeros(N_DAYS)
+                cur, day, inv_days = None, 0, []
+                while day < N_DAYS:
+                    inv_days.append(day)
+                    day += int(rng.integers(7, 22))
+                for j, day in enumerate(inv_days):
+                    nxt = inv_days[j + 1] if j + 1 < len(inv_days) else N_DAYS
+                    net = int(round(self.mfr_cost(p, day) * (1 + m1[w, p]) * (1 + rng.uniform(-0.01, 0.01)), -1))
+                    if not self.proc and r == "R4" and p == "kettle":
+                        net = 100_000
+                    cand = shelf(net * (1 + C.VAT_RATE) * (1 + m2[r, p]))
+                    if cur is None or abs(cand / cur - 1) > STICKY:
+                        cur = cand
+                    elif self.proc and rng.random() < 0.05:          # occasional repricing
+                        cur = shelf(cur * rng.uniform(0.94, 1.07))
+                    reg[day:nxt] = cur
+                    qty = int(rng.poisson(self.lam(cur) * (nxt - day) * 1.1)) + 1
+                    self.wr_rows.append((day, w, r, p, qty, net))
+                self.regular[r, p] = reg
+
+    @staticmethod
+    def lam(price: float) -> float:
+        return float(np.clip(400_000 / price, 0.9, 60))
+
+    def build_invoices(self) -> pd.DataFrame:
+        rng, inv = self.rng, []
+
+        def add(day, seller, buyer, p, qty, net):
+            total_net = qty * net
+            vat = round(total_net * C.VAT_RATE)
+            inv.append([iso(day), self.stir[seller], self.stir[buyer], self.mxik[p], self.name_of[p],
+                        qty, net, int(C.VAT_RATE * 100), vat, total_net + vat])
+
+        for w, _ in self.wholesalers:
+            sold: dict[str, list] = {}
+            for day, ww, r, p, qty, net in self.wr_rows:
+                if ww == w:
+                    sold.setdefault(p, []).append((day, qty))
+            for p in sorted(sold):
+                day = 0
+                while day < N_DAYS:
+                    nxt = min(N_DAYS, day + int(rng.integers(7, 22)))
+                    need = sum(q for dd, q in sold[p] if day <= dd < nxt + 21)
+                    net = int(round(self.mfr_cost(p, day) * (1 + rng.uniform(-0.005, 0.005)), -1))
+                    add(day, self.mfr_of[p], w, p, max(need, 1), net)
+                    day = nxt
+        for day, w, r, p, qty, net in self.wr_rows:
+            add(day, w, r, p, qty, net)
+        df = pd.DataFrame(inv, columns=["date", "seller_stir", "buyer_stir", "mxik", "product_name", "quantity",
+                                        "unit_price", "vat_rate", "vat_amount", "total_with_vat"])
+        df = df.sort_values(["date", "seller_stir", "buyer_stir", "mxik"], kind="stable").reset_index(drop=True)
+        df.insert(0, "invoice_id", [f"EF-2026-{i + 1:06d}" for i in range(len(df))])
+        return df
+
+    # ------------------------------------------------------------ scenarios
+    def sample_scenarios(self) -> list[tuple]:
+        rng, out = self.rng, []
+        occupied: dict[tuple, list] = {}
+        for r, _, pers, _ in self.retailers:
+            prods = sorted(self.assort[r])
+            agri = [p for p in prods if self.cat[p] == "meva-sabzavot" and p in self.season]
+            nonagri = [p for p in prods if self.cat[p] != "meva-sabzavot"]
+            for _ in range(int(rng.integers(3, 8))):
+                for _try in range(25):
+                    if agri and rng.random() < 0.08:
+                        scen = "agri_exempt"
+                    elif pers == "honest" or rng.random() < 0.5:
+                        scen = pick(rng, HONEST_TYPES)
+                    else:
+                        scen = pick(rng, FAKE_TYPES[pers])
+                    pool = agri if scen == "agri_exempt" else nonagri
+                    p = pool[rng.integers(len(pool))]
+                    s = self.make_scenario(scen, p)
+                    if s is None:
+                        continue
+                    a, b, prm = s
+                    lo, hi = a - 40, b + 35
+                    if any(lo <= y and x <= hi for x, y in occupied.get((r, p), [])):
+                        continue
+                    occupied.setdefault((r, p), []).append((a, b))
+                    fake = not (scen.startswith("honest") or scen == "agri_exempt")
+                    out.append((r, p, scen, fake, a, b, prm))
+                    break
+        return out
+
+    def make_scenario(self, scen: str, p: str):
+        rng = self.rng
+
+        def ri(lo, hi):
+            return int(rng.integers(lo, hi + 1))
+
+        if scen in ("honest_discount", "honest_label_rounding", "honest_small_saving", "inflated_old_price",
+                    "inflated_subtle", "exaggerated_percent", "honest_long"):
+            dur = ri(30, 44) if scen == "honest_long" else ri(5, 20)
+            a = ri(35, N_DAYS - dur - 1)
+            prm = {"honest_discount": lambda: dict(pct=rng.uniform(0.05, 0.30)),
+                   "honest_long": lambda: dict(pct=rng.uniform(0.05, 0.20)),
+                   "honest_label_rounding": lambda: dict(pct=rng.uniform(0.08, 0.30),
+                                                         label_off=ri(1, 2) * int(rng.choice([-1, 1]))),
+                   "honest_small_saving": lambda: dict(pct=rng.uniform(0.03, 0.05)),
+                   "inflated_old_price": lambda: dict(old_mult=rng.uniform(1.2, 1.6), paid_mult=rng.uniform(0.95, 1.02)),
+                   "inflated_subtle": lambda: dict(old_mult=rng.uniform(1.05, 1.12), paid_mult=rng.uniform(0.97, 1.0)),
+                   "exaggerated_percent": lambda: dict(real=rng.uniform(0.05, 0.20), extra=rng.uniform(6, 30)),
+                   }[scen]()
+            return a, a + dur - 1, prm
+        if scen == "honest_after_raise":
+            raise_len, dur = ri(31, 45), ri(5, 15)
+            a = ri(5, N_DAYS - raise_len - dur - 1)
+            return a, a + raise_len + dur - 1, dict(raise_=rng.uniform(0.05, 0.09), promo_from=a + raise_len,
+                                                    pct=rng.uniform(0.08, 0.20))
+        if scen == "agri_exempt":
+            sd = self.season[p][0]
+            dur = ri(7, 15)
+            if sd + 35 > N_DAYS - dur - 1:
+                return None
+            a = ri(sd + 35, N_DAYS - dur - 1)
+            return a, a + dur - 1, dict(old_day=max(0, sd - 5))
+        if scen == "stale_old_price":
+            dur = ri(7, 20)
+            a = ri(70, N_DAYS - dur - 1)
+            hf, hu = max(0, a - 90), a - 35 - ri(0, 10)
+            if hu - hf < 10:
+                return None
+            return a, a + dur - 1, dict(high_mult=rng.uniform(1.10, 1.30), high_from=hf, high_until=hu)
+        if scen.startswith("pump"):
+            plen = {"pump_short": ri(10, 25), "pump_long": ri(31, 45), "pump_subtle": ri(31, 40)}[scen]
+            mult = rng.uniform(1.10, 1.15) if scen == "pump_subtle" else rng.uniform(1.15, 1.40)
+            dur = ri(7, 20)
+            lo = max(30, 60 - plen if scen == "pump_short" else 35)
+            if lo > N_DAYS - plen - dur - 1:
+                return None
+            a = ri(lo, N_DAYS - plen - dur - 1)
+            return a, a + plen + dur - 1, dict(pump_mult=mult, promo_from=a + plen)
+        if scen == "endless_sale":
+            dur = ri(45, 125)
+            a = ri(10, max(10, N_DAYS - dur))
+            return a, min(N_DAYS - 1, a + dur - 1), dict(old_mult=rng.uniform(1.3, 1.7), charged_days=ri(0, 3))
+        raise ValueError(scen)
+
+    def apply_scenarios(self, scenarios) -> pd.DataFrame:
+        self.paid = {k: v.copy() for k, v in self.regular.items()}
+        self.old = {k: np.full(N_DAYS, np.nan) for k in self.regular}
+        self.label = {k: np.array([""] * N_DAYS, dtype=object) for k in self.regular}
+        truth = []
+
+        def promo(k, a, b, old_p, paid_p, lbl=None):
+            old_p, paid_p = int(old_p), int(paid_p)
+            if old_p <= paid_p:                     # rounding ate the discount: cut the sale price by one
+                step = 100 if old_p < 100_000 else 1_000 if old_p < 1_000_000 else 10_000   # step, never
+                paid_p = old_p - step                                                       # invent an old price
+            real = round((old_p - paid_p) / old_p * 100)
+            for i in range(a, b + 1):
+                self.old[k][i], self.paid[k][i] = old_p, paid_p
+                self.label[k][i] = f"-{real if lbl is None else max(1, int(round(lbl)))}%"
+
+        for r, p, scen, fake, a, b, prm in scenarios:
+            k = (r, p)
+            base = self.regular[k]
+            if scen == "organizers_example":
+                base[:] = prm["paid"]
+                self.paid[k][:] = prm["paid"]
+                promo(k, a, b, prm["old"], prm["paid"])
+            elif scen in ("honest_discount", "honest_long", "honest_small_saving", "honest_label_rounding"):
+                ref = base[max(0, a - C.WINDOW_DAYS):a].min()
+                paid = rnd(ref * (1 - prm["pct"]))
+                lbl = None
+                if scen == "honest_label_rounding":
+                    lbl = (ref - paid) / ref * 100 + prm["label_off"]
+                promo(k, a, b, ref, paid, lbl)
+            elif scen == "honest_after_raise":
+                pf = prm["promo_from"]
+                raised = rnd(base[a] * (1 + prm["raise_"]))
+                self.paid[k][a:pf] = raised
+                promo(k, pf, b, raised, rnd(raised * (1 - prm["pct"])))
+            elif scen in ("inflated_old_price", "inflated_subtle"):
+                ref = base[a - 1]
+                promo(k, a, b, rnd(ref * prm["old_mult"]), rnd(ref * prm["paid_mult"]))
+            elif scen == "stale_old_price":
+                hi = rnd(base[prm["high_from"]] * prm["high_mult"])
+                self.paid[k][prm["high_from"]:prm["high_until"] + 1] = hi
+                promo(k, a, b, hi, base[a])
+            elif scen == "agri_exempt":
+                promo(k, a, b, base[prm["old_day"]], base[a])
+            elif scen.startswith("pump"):
+                pf = prm["promo_from"]
+                pumped = rnd(base[a] * prm["pump_mult"])
+                self.paid[k][a:pf] = pumped
+                promo(k, pf, b, pumped, rnd(base[pf] * 0.99))
+            elif scen == "endless_sale":
+                o = rnd(base[a] * prm["old_mult"])
+                cd = prm["charged_days"]
+                self.paid[k][max(0, a - cd):a] = o
+                promo(k, a, b, o, base[a])
+            elif scen == "exaggerated_percent":
+                ref = base[a - 1]
+                paid = rnd(ref * (1 - prm["real"]))
+                lbl = prm.get("label")
+                if lbl is None:
+                    lbl = (ref - paid) / ref * 100 + prm["extra"]
+                promo(k, a, b, ref, paid, lbl)
+            else:
+                raise ValueError(scen)
+            truth.append((self.stir[r], self.mxik[p], iso(a), iso(b), scen, fake))
+        for r in self.assort:
+            for sk, sd, _ in self.shocks:
+                if sk in self.assort[r]:
+                    truth.append((self.stir[r], self.mxik[sk], iso(sd), iso(N_DAYS - 1), "market_cost_increase", False))
+        t = pd.DataFrame(truth, columns=["retailer_stir", "mxik", "start", "end", "scenario", "is_fake"])
+        if self.label_noise > 0:
+            t["is_fake_clean"] = t.is_fake
+            promo_idx = t.index[t.scenario != "market_cost_increase"]
+            n = int(round(self.label_noise * len(promo_idx)))
+            flip = self.rng.choice(promo_idx, n, replace=False)
+            t.loc[flip, "is_fake"] = ~t.loc[flip, "is_fake"]
+        return t
+
+    # ------------------------------------------------------------ receipts
+    def build_receipts(self) -> pd.DataFrame:
+        rng, rec = self.rng, []
+        for (r, p), pr in self.paid.items():
+            base, old, lab = self.regular[r, p], self.old[r, p], self.label[r, p]
+            for i in range(N_DAYS):
+                price = float(pr[i])
+                promo = not np.isnan(old[i])
+                if self.proc and not promo and rng.random() < 0.04:     # day-to-day price noise
+                    price = float(rnd(price * (1 + rng.normal(0, 0.015))))
+                mult = 1.2 if DATES[i].weekday() >= 5 else 1.0
+                mult *= min(1.0, (base[i] / price) ** 2)
+                if promo:
+                    mult *= 1.15 + 3 * max(0.0, (base[i] - price) / base[i])
+                q = int(rng.poisson(self.lam(price) * mult))
+                if q == 0:
+                    continue
+                n_rec = q if price >= 50_000 else max(1, int(round(q / rng.uniform(1.3, 2.0))))
+                total = int(q * price)
+                rec.append((iso(i), self.stir[r], self.mxik[p], n_rec, q, int(price),
+                            int(old[i]) if promo else "", int(old[i] - price) if promo else "",
+                            lab[i], total, round(total * C.VAT_RATE / (1 + C.VAT_RATE))))
+        return pd.DataFrame(rec, columns=["date", "retailer_stir", "mxik", "receipts_count", "quantity",
+                                          "price_paid", "old_price_shown", "discount_amount", "discount_label",
+                                          "total_paid", "vat_amount"])
+
+    def businesses(self) -> pd.DataFrame:
+        rows = []
+        for i, (k, name, _) in enumerate(self.manufacturers):
+            rows.append((self.stir[k], name, "manufacturer", REGIONS[i % len(REGIONS)]))
+        for i, (k, name) in enumerate(self.wholesalers):
+            rows.append((self.stir[k], name, "wholesaler", REGIONS[(i + 1) % len(REGIONS)]))
+        for i, (k, name, _, _) in enumerate(self.retailers):
+            rows.append((self.stir[k], name, "retailer", REGIONS[i % len(REGIONS)]))
+        return pd.DataFrame(rows, columns=["stir", "name", "role", "region"])
+
+
+def generate(seed: int, scale: int, out: Path, procedural: bool, label_noise: float, quiet: bool = False) -> dict:
+    g = Gen(seed, scale, procedural, label_noise)
+    g.build_world()
+    g.build_prices()
+    einvoices = g.build_invoices()
+    scenarios = g.sample_scenarios() if procedural else DEMO_SCENARIOS
+    truth = g.apply_scenarios(scenarios)
+    receipts = g.build_receipts()
+    businesses = g.businesses()
+    out.mkdir(parents=True, exist_ok=True)
+    files = {"businesses.csv": businesses, "products.csv": g.products, "einvoices.csv": einvoices,
+             "receipts.csv": receipts, "demo_truth.csv": truth}
+    for name, df in files.items():
+        df.to_csv(out / name, index=False, encoding="utf-8")
+    if not quiet:
+        report(g, files, out)
+    return files
+
+
+def report(g: Gen, files: dict, out: Path) -> None:
+    for name, df in files.items():
+        print(f"{out / name}: {len(df):,} rows")
+    b, t, r = files["businesses.csv"], files["demo_truth.csv"], files["receipts.csv"]
+    print(f"\nperiod {START} .. {END} ({N_DAYS} days); roles {b.role.value_counts().to_dict()}; "
+          f"products {len(files['products.csv'])}")
+    print("market cost increases:", [(g.name_of[k], iso(d), f"+{p:.0%}") for k, d, p in g.shocks])
+    print("receipts on promo days:", (r.old_price_shown != "").sum())
+    print("personalities:", pd.Series([x[2] for x in g.retailers]).value_counts().to_dict())
+    if not g.proc:
+        for k, name, pers, w in g.retailers:
+            print(f"  {g.stir[k]}  {name:<26} {pers}")
+    agg = t.groupby("scenario").agg(rows=("is_fake", "size"), fake=("is_fake", "sum"))
+    if "is_fake_clean" in t:
+        agg["fake_clean"] = t.groupby("scenario").is_fake_clean.sum()
+        print(f"label noise: {(t.is_fake != t.is_fake_clean).sum()} flipped labels")
+    print(agg.to_string())
+    if not g.proc:
+        e, rr = files["einvoices.csv"], files["receipts.csv"]
+        st, mx = g.stir["R4"], g.mxik["kettle"]
+        ex_r = rr[(rr.retailer_stir == st) & (rr.mxik == mx) & (rr.old_price_shown != "")]
+        print("\norganizers' example: e-invoice unit prices",
+              sorted(e[(e.buyer_stir == st) & (e.mxik == mx)].unit_price.unique().tolist()),
+              "| promo receipts", ex_r[["price_paid", "old_price_shown", "discount_label"]].drop_duplicates()
+              .to_dict("records"), f"on {len(ex_r)} days")
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    C.DATA_DIR.mkdir(exist_ok=True)
-
-    # ---- businesses
-    keys = [m[0] for m in MANUFACTURERS] + [w[0] for w in WHOLESALERS] + [r[0] for r in RETAILERS]
-    stir = dict(zip(keys, rng.permutation(make_stirs(len(keys)))))
-    biz = []
-    for i, (k, name, _) in enumerate(MANUFACTURERS):
-        biz.append((stir[k], name, "manufacturer", REGIONS[i % len(REGIONS)]))
-    for i, (k, name) in enumerate(WHOLESALERS):
-        biz.append((stir[k], name, "wholesaler", REGIONS[(i + 1) % len(REGIONS)]))
-    for i, (k, name, _, _) in enumerate(RETAILERS):
-        biz.append((stir[k], name, "retailer", REGIONS[i % len(REGIONS)]))
-    businesses = pd.DataFrame(biz, columns=["stir", "name", "role", "region"])
-
-    # ---- products
-    od = open_data_prices()
-    mxik_nums = rng.choice(10**8, size=len(PRODUCTS), replace=False)
-    prod, base_cost, cat = [], {}, {}
-    mxik = {}
-    for (k, name, category, unit, col, fallback), num in zip(PRODUCTS, mxik_nums):
-        shelf, src = fallback, "assumed"
-        if col and _norm(col) in od:
-            shelf, src = od[_norm(col)], "open_data:avg_prices_basic_goods 2026-02-12"
-        cost = round(shelf / MARKUP / 10) * 10
-        if k == "kettle":   # chosen so the wholesale price is ~100 000 net
-            cost = 83_000
-        base_cost[k], cat[k] = cost, category
-        mxik[k] = f"999{num:08d}{rng.integers(0, 10**6):06d}"
-        prod.append((mxik[k], name, category, unit, cost, src))
-    products = pd.DataFrame(prod, columns=["mxik", "name", "category", "unit", "base_cost", "cost_source"])
-    name_of = {p[0]: p[1] for p in PRODUCTS}
-    mfr_of = {k: next(m[0] for m in MANUFACTURERS if cat[k] in m[2]) for k in base_cost}
-
-    def mfr_cost(k: str, day: int) -> float:
-        if k == "potato" and day < AGRI_SEASON_DAY:   # pre-harvest prices, then the harvest drop
-            return base_cost[k] * AGRI_SEASON_MULT
-        return base_cost[k] * (1 + SHOCK_PCT if k in ("sugar", "oil") and day >= SHOCK_DAY else 1)
-
-    # ---- assortment: core food + random others + scenario products; every non-food item at >=3 shops
-    assort = {}
-    for r, *_ in RETAILERS:
-        s = set(FOOD_CORE) | set(rng.choice(OTHER, 6, replace=False)) | set(rng.choice(NONFOOD, 5, replace=False))
-        assort[r] = s
-    for r, p, *_ in SCENARIOS:
-        assort[r].add(p)
-    for p in NONFOOD:
-        while sum(p in a for a in assort.values()) < 3:
-            assort[RETAILERS[rng.integers(len(RETAILERS))][0]].add(p)
-
-    wh_of = {r: w for r, _, _, w in RETAILERS}
-    m1 = {(w, p): rng.uniform(0.10, 0.30) for w, _ in WHOLESALERS for p in base_cost}
-    m2 = {(r, p): rng.uniform(0.10, 0.30) for r in assort for p in sorted(assort[r])}
-
-    def lam(p: str, price: float) -> float:
-        return float(np.clip(400_000 / price, 0.9, 60))
-
-    # ---- e-invoices wholesaler -> retailer, and sticky regular shelf prices
-    inv = []
-    inv_no = 0
-
-    def add_inv(day, seller, buyer, p, qty, net):
-        nonlocal inv_no
-        inv_no += 1
-        total_net = qty * net
-        vat = round(total_net * C.VAT_RATE)
-        inv.append((f"EF-2026-{inv_no:06d}", d(day), stir[seller], stir[buyer], mxik[p], name_of[p],
-                    qty, net, int(C.VAT_RATE * 100), vat, total_net + vat))
-
-    regular = {}
-    wr_rows = []   # (day, w, r, p, qty, net) collected, then mfr->w derived
-    for r in assort:
-        w = wh_of[r]
-        for p in sorted(assort[r]):
-            reg = np.zeros(N_DAYS)
-            cur, day = None, 0
-            inv_days = []
-            while day < N_DAYS:
-                inv_days.append(day)
-                day += int(rng.integers(7, 22))
-            for j, day in enumerate(inv_days):
-                nxt = inv_days[j + 1] if j + 1 < len(inv_days) else N_DAYS
-                net = int(round(mfr_cost(p, day) * (1 + m1[w, p]) * (1 + rng.uniform(-0.01, 0.01)), -1))
-                if r == "R4" and p == "kettle":
-                    net = 100_000
-                cand = rnd(net * (1 + C.VAT_RATE) * (1 + m2[r, p]))
-                if cur is None or abs(cand / cur - 1) > STICKY:
-                    cur = cand
-                reg[day:nxt] = cur
-                qty = int(rng.poisson(lam(p, cur) * (nxt - day) * 1.1)) + 1
-                wr_rows.append((day, w, r, p, qty, net))
-            regular[r, p] = reg
-
-    # manufacturer -> wholesaler: every 1-3 weeks, covering what the wholesaler resells
-    for w, _ in WHOLESALERS:
-        sold = {}
-        for day, ww, r, p, qty, net in wr_rows:
-            if ww == w:
-                sold.setdefault(p, []).append((day, qty))
-        for p, items in sold.items():
-            day = 0
-            while day < N_DAYS:
-                nxt = min(N_DAYS, day + int(rng.integers(7, 22)))
-                need = sum(q for dd, q in items if day <= dd < nxt + 21)
-                net = int(round(mfr_cost(p, day) * (1 + rng.uniform(-0.005, 0.005)), -1))
-                add_inv(day, mfr_of[p], w, p, max(need, 1), net)
-                day = nxt
-    for day, w, r, p, qty, net in wr_rows:
-        add_inv(day, w, r, p, qty, net)
-    einvoices = pd.DataFrame(inv, columns=["invoice_id", "date", "seller_stir", "buyer_stir", "mxik",
-                                           "product_name", "quantity", "unit_price", "vat_rate",
-                                           "vat_amount", "total_with_vat"])
-    einvoices = einvoices.sort_values(["date", "invoice_id"]).reset_index(drop=True)
-
-    # ---- daily shelf state, then scenario overrides
-    paid = {k: v.copy() for k, v in regular.items()}
-    old = {k: np.full(N_DAYS, np.nan) for k in regular}
-    label = {k: np.array([""] * N_DAYS, dtype=object) for k in regular}
-    truth = []
-
-    def promo(k, a, b, old_p, paid_p, lbl=None):
-        for i in range(a, b + 1):
-            old[k][i], paid[k][i] = old_p, paid_p
-            label[k][i] = f"-{lbl if lbl is not None else round((old_p - paid_p) / old_p * 100)}%"
-
-    for r, p, scen, fake, a, b, prm in SCENARIOS:
-        k = (r, p)
-        base = regular[k]
-        if scen == "organizers_example":
-            base[:] = prm["paid"]        # its regular shelf price is 150 000 all along
-            paid[k][:] = prm["paid"]
-            promo(k, a, b, prm["old"], prm["paid"])
-        elif scen == "honest_discount":
-            ref = base[a - 1]
-            promo(k, a, b, ref, rnd(ref * (1 - prm["pct"])))
-        elif scen == "inflated_old_price":
-            ref = base[a - 1]
-            promo(k, a, b, rnd(ref * prm["old_mult"]), rnd(ref * prm["paid_mult"]))
-        elif scen == "agri_exempt":
-            promo(k, a, b, base[0], base[a])
-        elif scen == "stale_old_price":
-            hi = rnd(base[0] * prm["high_mult"])
-            paid[k][: prm["high_until"] + 1] = hi
-            promo(k, a, b, hi, base[a])
-        elif scen.startswith("pump"):
-            pa = prm["promo_from"]
-            pumped = rnd(base[a] * prm["pump_mult"])
-            paid[k][a:pa] = pumped
-            promo(k, pa, b, pumped, rnd(base[pa] * 0.99))
-        elif scen == "endless_sale":
-            o = rnd(base[a] * prm["old_mult"])
-            cd = prm["charged_days"]
-            paid[k][a - cd:a] = o
-            promo(k, a, b, o, base[a])
-        elif scen == "exaggerated_percent":
-            ref = base[a - 1]
-            promo(k, a, b, ref, rnd(ref * (1 - prm["real"])), lbl=prm["label"])
-        truth.append((stir[r], mxik[p], d(a), d(b), scen, fake))
-    for r in assort:
-        for p in ("sugar", "oil"):
-            if p in assort[r]:
-                truth.append((stir[r], mxik[p], d(SHOCK_DAY), d(N_DAYS - 1), "market_cost_increase", False))
-    demo_truth = pd.DataFrame(truth, columns=["retailer_stir", "mxik", "start", "end", "scenario", "is_fake"])
-
-    # ---- receipts (daily aggregate per retailer x product)
-    rec = []
-    for (r, p), pr in paid.items():
-        base = regular[r, p]
-        for i in range(N_DAYS):
-            price = float(pr[i])
-            mult = 1.2 if DATES[i].weekday() >= 5 else 1.0
-            mult *= min(1.0, (base[i] / price) ** 2)          # higher price -> fewer sales
-            if not np.isnan(old[r, p][i]):
-                mult *= 1.15 + 3 * max(0.0, (base[i] - price) / base[i])
-            q = int(rng.poisson(lam(p, price) * mult))
-            if q == 0:
-                continue
-            n_rec = q if price >= 50_000 else max(1, int(round(q / rng.uniform(1.3, 2.0))))
-            total = int(q * price)
-            o = old[r, p][i]
-            rec.append((d(i), stir[r], mxik[p], n_rec, q, int(price),
-                        "" if np.isnan(o) else int(o), "" if np.isnan(o) else int(o - price),
-                        label[r, p][i], total, round(total * C.VAT_RATE / (1 + C.VAT_RATE))))
-    receipts = pd.DataFrame(rec, columns=["date", "retailer_stir", "mxik", "receipts_count", "quantity",
-                                          "price_paid", "old_price_shown", "discount_amount",
-                                          "discount_label", "total_paid", "vat_amount"])
-
-    # ---- write + report
-    for df, path in [(businesses, C.BUSINESSES_CSV), (products, C.PRODUCTS_CSV), (einvoices, C.EINVOICES_CSV),
-                     (receipts, C.RECEIPTS_CSV), (demo_truth, C.DEMO_TRUTH_CSV)]:
-        df.to_csv(path, index=False, encoding="utf-8")
-        print(f"{path.relative_to(C.BASE_DIR)}: {len(df):,} rows")
-    print(f"\nperiod {START} .. {END} ({N_DAYS} days), market cost increase on {d(SHOCK_DAY)}")
-    print("roles:", businesses.role.value_counts().to_dict())
-    print("cost calibrated from open data:", (products.cost_source != "assumed").sum(), "of", len(products))
-    print("receipts on promo days:", (receipts.old_price_shown != "").sum())
-    print("\nretailer personalities (generator only, not written to data):")
-    for r, name, pers, w in RETAILERS:
-        print(f"  {stir[r]}  {name:<26} {pers:<20} buys from {dict(WHOLESALERS)[w]}")
-    print("\nscenarios:")
-    print(demo_truth.groupby("scenario").agg(rows=("is_fake", "size"), fake=("is_fake", "sum")).to_string())
-
-    # organizers' example check
-    k_st, k_mx = stir["R4"], mxik["kettle"]
-    ex_inv = einvoices[(einvoices.buyer_stir == k_st) & (einvoices.mxik == k_mx)]
-    ex_rec = receipts[(receipts.retailer_stir == k_st) & (receipts.mxik == k_mx) & (receipts.old_price_shown != "")]
-    print(f"\norganizers' example ({name_of['kettle']}, {dict((x[0], x[1]) for x in RETAILERS)['R4']}):")
-    print("  e-invoice unit prices:", sorted(ex_inv.unit_price.unique()))
-    print("  promo receipts:", ex_rec[["price_paid", "old_price_shown", "discount_label"]]
-          .drop_duplicates().to_dict("records"), f"on {len(ex_rec)} days")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--scale", type=int, default=1, help="1 = hand-made demo set; >1 = procedural (8*scale retailers)")
+    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--label-noise", type=float, default=None, help="share of flipped labels (procedural default 0.03)")
+    a = ap.parse_args()
+    procedural = a.scale > 1
+    noise = a.label_noise if a.label_noise is not None else (0.03 if procedural else 0.0)
+    generate(a.seed, a.scale, a.out or C.DATA_DIR, procedural, noise)
 
 
 if __name__ == "__main__":

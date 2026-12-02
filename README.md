@@ -17,8 +17,23 @@ copy .env.example .env   # optional: add ANTHROPIC_API_KEY for photo reading and
 
 The app works fully without an API key.
 
+## Run
+
+```powershell
+python generate_demo_data.py      # hand-made demo set -> data/ (seed 2026)
+python engine.py                  # rules (+ local models if models/ exists), ranked promotions
+python evaluate.py                # precision / recall against data/demo_truth.csv
+python train.py                   # generates data/train + data/test, trains local models -> models/
+```
+
 ## Layout
 
-- `config.py` — paths, model, thresholds
-- `data/` — `prices.csv` (seller x product x day), `demo_truth.csv`
+- `config.py` — paths, model, thresholds, flag weights
+- `i18n.py` — all user-facing texts (uz / ru / en)
+- `generate_demo_data.py` — simulated businesses, e-invoices, receipts and ground truth
+- `engine.py` — purchase-cost chain, promotion episodes, rule flags with evidence, risk score
+- `ml.py`, `train.py` — local scikit-learn models (fair price, fake-discount classifier, IsolationForest);
+  metrics in `models/report.md` (simulated data)
+- `evaluate.py` — comparison with `demo_truth.csv`
+- `data/` — demo data (`businesses`, `products`, `einvoices`, `receipts`, `demo_truth`), `open/` real open data
 - `static/` — frontend (`index.html`)

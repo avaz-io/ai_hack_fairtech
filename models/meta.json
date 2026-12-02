@@ -1,0 +1,61 @@
+{
+  "categories": [
+    "elektronika",
+    "gigiena",
+    "kiyim",
+    "maishiy texnika",
+    "meva-sabzavot",
+    "oziq-ovqat"
+  ],
+  "fair_threshold": 0.31,
+  "iso_fill": {
+    "old_vs_min30": 1.0,
+    "sale_vs_min30": 0.8722897606216318,
+    "coverage_days": 30.0,
+    "old_margin_ratio": 1.0045316898885155,
+    "sale_margin_ratio": 0.224892630560864,
+    "old_vs_fair": 1.0036772389262267,
+    "old_vs_market": 1.0258064516129033,
+    "pump_ratio": 1.0,
+    "pump_excess": -0.0009254498714652559,
+    "market_raise": 0.0,
+    "cost_raise": 0.0,
+    "days": 13.0,
+    "label_gap": 0.03361344537815292,
+    "old_charged_share90": 0.9375,
+    "real_pct_vs_old": 16.666666666666664,
+    "is_agri": 0.0
+  },
+  "iso_threshold": 0.5625337834511618,
+  "clear_p": 0.5,
+  "soft_max_excess": 0.05,
+  "clf_config": "shallow",
+  "fair_features": [
+    "log_cost",
+    "category_code",
+    "own_past_markup",
+    "biz_markup",
+    "log_market_vs_cost",
+    "days_since_cost_change"
+  ],
+  "episode_features": [
+    "old_vs_min30",
+    "sale_vs_min30",
+    "coverage_days",
+    "old_margin_ratio",
+    "sale_margin_ratio",
+    "old_vs_fair",
+    "old_vs_market",
+    "pump_ratio",
+    "pump_excess",
+    "market_raise",
+    "cost_raise",
+    "days",
+    "label_gap",
+    "old_charged_share90",
+    "real_pct_vs_old",
+    "is_agri"
+  ],
+  "trained_on": "simulated data/train seed 1 scale 5",
+  "trained": "2026-12-02"
+}
