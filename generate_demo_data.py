@@ -29,6 +29,8 @@ DATES = [START + timedelta(days=i) for i in range(N_DAYS)]
 SHOCK_DAY = 80            # market-wide manufacturer cost increase (sugar, sunflower oil)
 SHOCK_PCT = 0.20
 STICKY = 0.05
+AGRI_SEASON_DAY = 60      # potato cost falls ~23% for everyone after this day
+AGRI_SEASON_MULT = 1.30
 MARKUP = 1.20 * (1 + C.VAT_RATE) * 1.20   # typical manufacturer cost -> shelf price ratio
 
 rng = np.random.default_rng(SEED)
@@ -151,8 +153,8 @@ SCENARIOS = [
     # stated % larger than real
     ("R5", "iron", "exaggerated_percent", True, 120, 133, dict(real=0.15, label=40)),
     ("R7", "sneakers", "exaggerated_percent", True, 110, 123, dict(real=0.10, label=30)),
-    # agricultural: old price from >30 days ago (seasonal drop), exempt from the 30-day rule
-    ("R5", "potato", "agri_exempt", False, 0, 90, dict(high_mult=1.30, high_until=59, promo_from=75)),
+    # agricultural: shows the pre-harvest price (>30 days old) as "old" -- exempt from the 30-day rule
+    ("R5", "potato", "agri_exempt", False, 95, 110, {}),
 ]
 
 
@@ -192,6 +194,8 @@ def main() -> None:
     mfr_of = {k: next(m[0] for m in MANUFACTURERS if cat[k] in m[2]) for k in base_cost}
 
     def mfr_cost(k: str, day: int) -> float:
+        if k == "potato" and day < AGRI_SEASON_DAY:   # pre-harvest prices, then the harvest drop
+            return base_cost[k] * AGRI_SEASON_MULT
         return base_cost[k] * (1 + SHOCK_PCT if k in ("sugar", "oil") and day >= SHOCK_DAY else 1)
 
     # ---- assortment: core food + random others + scenario products; every non-food item at >=3 shops
@@ -293,11 +297,12 @@ def main() -> None:
         elif scen == "inflated_old_price":
             ref = base[a - 1]
             promo(k, a, b, rnd(ref * prm["old_mult"]), rnd(ref * prm["paid_mult"]))
-        elif scen in ("stale_old_price", "agri_exempt"):
+        elif scen == "agri_exempt":
+            promo(k, a, b, base[0], base[a])
+        elif scen == "stale_old_price":
             hi = rnd(base[0] * prm["high_mult"])
             paid[k][: prm["high_until"] + 1] = hi
-            pa = prm.get("promo_from", a)
-            promo(k, pa, b, hi, base[pa])
+            promo(k, a, b, hi, base[a])
         elif scen.startswith("pump"):
             pa = prm["promo_from"]
             pumped = rnd(base[a] * prm["pump_mult"])

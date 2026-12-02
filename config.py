@@ -58,6 +58,23 @@ ENDLESS_MAX_OLD_DAYS = 3    # ...while the crossed-out price was actually charge
 LABEL_GAP = 0.03            # stated % differs from real % by >3 p.p. => mislabeled discount
 MARKET_PREMIUM = 0.05       # crossed-out price >=5% above market median => inflated reference
 
+EPISODE_MAX_GAP_DAYS = 14   # promo receipts further apart than this start a new episode
+NEVER_CHARGED_DAYS = 90     # look back this far for the "old price" actually being charged
+IMPOSSIBLE_MARKUP_FACTOR = 2.0  # old price margin over cost > 2x the normal margin
+PUMP_PRE_DAYS = 14          # "price just before the sale" = median of the last 14 days
+PUMP_BASE_FROM, PUMP_BASE_TO = 90, 30   # "own history" = median of days -90 .. -30
+
+# Risk points per flag (sum, capped at 100)
+FLAG_WEIGHTS = {
+    "old_above_min30": 40,
+    "old_never_charged": 30,
+    "impossible_markup": 25,
+    "pump": 40,
+    "endless": 35,
+    "label_gap": 20,
+    "no_saving": 25,
+}
+
 # Risk score (0-100) -> level
 LEVELS = [
     (70, "critical"),
