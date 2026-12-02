@@ -1,0 +1,28 @@
+mxik,name,category,unit,base_cost,cost_source
+99903753751942120,Shakar,oziq-ovqat,kg,7440,open_data:avg_prices_basic_goods 2026-02-12
+99994706205244768,Kungaboqar yog'i,oziq-ovqat,litr,14880,open_data:avg_prices_basic_goods 2026-02-12
+99925621046787726,Un 1-nav,oziq-ovqat,kg,4650,open_data:avg_prices_basic_goods 2026-02-12
+99994610434583088,Guruch,oziq-ovqat,kg,8680,open_data:avg_prices_basic_goods 2026-02-12
+99927033137639026,Makaron (qadoqlangan),oziq-ovqat,kg,8060,open_data:avg_prices_basic_goods 2026-02-12
+99996075894077551,Sut (qadoqlangan),oziq-ovqat,litr,8060,open_data:avg_prices_basic_goods 2026-02-12
+99929823837659607,Tuxum,oziq-ovqat,dona,680,open_data:avg_prices_basic_goods 2026-02-12
+99952075628069501,Sariyog' 72%,oziq-ovqat,kg,34100,open_data:avg_prices_basic_goods 2026-02-12
+99970101100546060,Grechka,oziq-ovqat,kg,8680,open_data:avg_prices_basic_goods 2026-02-12
+99935823113787049,Mol go'shti (suyaksiz),oziq-ovqat,kg,93010,open_data:avg_prices_basic_goods 2026-02-12
+99941657089917263,Tovuq go'shti,oziq-ovqat,kg,21700,open_data:avg_prices_basic_goods 2026-02-12
+99919020473989700,Kartoshka,meva-sabzavot,kg,4030,open_data:avg_prices_basic_goods 2026-02-12
+99988839534233263,Piyoz,meva-sabzavot,kg,1860,open_data:avg_prices_basic_goods 2026-02-12
+99910521900767638,Sabzi,meva-sabzavot,kg,1860,open_data:avg_prices_basic_goods 2026-02-12
+99956704966599315,Tish pastasi,gigiena,dona,8680,open_data:avg_prices_basic_goods 2026-02-12
+99977421205733644,Atir sovun,gigiena,dona,4650,open_data:avg_prices_basic_goods 2026-02-12
+99944381793814243,Kir yuvish kukuni,gigiena,dona,55800,open_data:avg_prices_basic_goods 2026-02-12
+99973006443474239,Elektr choynak 1.7 L,maishiy texnika,dona,83000,assumed
+99962093542134761,Soch quritgich (fen),maishiy texnika,dona,136410,assumed
+99916027430788729,Dazmol,maishiy texnika,dona,198410,assumed
+99960630214615508,Changyutgich,maishiy texnika,dona,682040,assumed
+99935287525133536,Mikroto'lqinli pech,maishiy texnika,dona,868060,assumed
+99995846429402833,Kir yuvish mashinasi 7 kg,maishiy texnika,dona,2976190,assumed
+99905873520145173,Smartfon 128 GB,elektronika,dona,1984130,assumed
+99931423807766036,"Televizor 43""",elektronika,dona,2604170,assumed
+99902363242334772,Krossovka,kiyim,dona,279020,assumed
+99938001070067714,Qishki kurtka,kiyim,dona,465030,assumed

@@ -36,3 +36,11 @@ prices like "2 450 000" or "2,450,000", dates ISO or dd.mm.yyyy.
 - Commit locally after each step, but NEVER run `git push` unless I explicitly say "push now".
 - Commit messages: plain message only, no "Co-Authored-By: Claude" or "Generated with Claude Code" lines.
 - Open data from raqobat.gov.uz (data.egov.uz) lives in data/open/. Simulated shops are only for demonstrating detection.
+## Updated scope (from the organizers)
+Track products through the supply chain with tax documents:
+- e-invoices (B2B): date, seller_stir, buyer_stir, mxik, product, qty, unit_price, vat
+- fiscal receipts (B2C, QR): receipt_id, datetime, seller_stir, mxik, qty, price_paid, old_price_shown, discount_amount, vat
+A fake discount = an "old price" that was never really charged, breaks the 30-day rule, or implies an impossible
+markup over the seller's real purchase cost. Each business gets a trust score (0-100); violations create alerts
+for BOTH the Committee (admin) and the business itself, which can respond.
+Demo businesses are fictional ("... (demo)", fake STIRs starting with 9). Never attach simulated violations to real companies.

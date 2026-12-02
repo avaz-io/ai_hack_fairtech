@@ -12,6 +12,12 @@ DATA_DIR = BASE_DIR / "data"
 STATIC_DIR = BASE_DIR / "static"
 PRICES_CSV = DATA_DIR / "prices.csv"
 DEMO_TRUTH_CSV = DATA_DIR / "demo_truth.csv"
+BUSINESSES_CSV = DATA_DIR / "businesses.csv"
+PRODUCTS_CSV = DATA_DIR / "products.csv"
+EINVOICES_CSV = DATA_DIR / "einvoices.csv"
+RECEIPTS_CSV = DATA_DIR / "receipts.csv"
+OPEN_DATA_DIR = DATA_DIR / "open"
+VAT_RATE = 0.12
 ENV_FILE = BASE_DIR / ".env"
 
 
