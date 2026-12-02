@@ -296,6 +296,26 @@ def check_export(c: Client, n_alerts: int, n_promotions: int) -> None:
     print(f"--- GET /api/export.csv?what=promotions: {len(prow)} rows, riskiest first; first row:")
     print("  " + p.content.decode("utf-8-sig").splitlines()[1][:230])
     assert c.json("/api/export.csv", COMMITTEE, expect=422, what="nope")["error"] == "bad_request"
+    semi = c.get("/api/export.csv", COMMITTEE, what="promotions", sep=";").content.decode("utf-8-sig")
+    assert list(csv.DictReader(io.StringIO(semi), delimiter=";"))[0]["score"] == prow[0]["score"]
+    print(f"  ?sep=; -> header: {semi.splitlines()[0][:80]}...")
+    assert c.json("/api/export.csv", COMMITTEE, expect=422, sep="|")["error"] == "bad_request"
+
+
+def check_promotions(c: Client, promo_id: str) -> None:
+    ps = c.json("/api/promotions", COMMITTEE, lang="en")
+    scores = [x["score"] for x in ps["promotions"]]
+    assert ps["count"] == ps["total"] and scores == sorted(scores, reverse=True)
+    top = ps["promotions"][0]
+    f = c.json("/api/promotions", COMMITTEE, level="critical,serious", business=top["retailer_name"][:5],
+               category=top["category"], q=top["product_name"][:4].lower())
+    assert promo_id in {x["promotion_id"] for x in ps["promotions"]} and f["count"] >= 1
+    assert all(x["level"] in ("critical", "serious") and x["category"] == top["category"] for x in f["promotions"])
+    print(f"  {ps['count']} promotions, riskiest first ({scores[:4]}...); filters {f['filters']} -> {f['count']}")
+    u = c.json("/api/ui", lang="ru")
+    assert u["simulated"] and u["receipt_examples"] and u["logins"][0] == {"role": "committee"}
+    assert all(k.startswith(api.UI_TEXT_PREFIXES) for k in u["texts"]) and "ui.title" in u["texts"]
+    print(f"  /api/ui?lang=ru: {len(u['texts'])} texts, {len(u['logins'])} demo logins, examples {u['receipt_examples']}")
 
 
 def check_receipt(c: Client, receipt_id: str) -> None:
@@ -434,6 +454,7 @@ def main() -> None:
             n_alerts = check_alerts(c, stir, me_row["name"].split()[0].lower())
             print("\n== 5. committee: promotion")
             check_promotion(c, promo_id)
+            check_promotions(c, promo_id)
             print("\n== 6. committee: supply chain")
             check_chain(c, mxik, stir)
             print("\n== 7. committee: models")

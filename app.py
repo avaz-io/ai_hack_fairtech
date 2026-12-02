@@ -17,12 +17,15 @@ Committee  GET  /api/overview                totals, flagged share, alerts by st
            GET  /api/business/{stir}         trust score, what lowered it, its promotions and alerts
            GET  /api/alerts                  filters status, level, business, kind (comma-separated values)
            POST /api/alerts/{id}/send | /close | /escalate      body {"note": "..."} for close / escalate
+           GET  /api/promotions              filters level, business, category, q; riskiest (final score) first
            GET  /api/promotion/{id}          flags with evidence, scores, chart series
            GET  /api/chain/{mxik}            e-invoice chain manufacturer -> wholesaler -> retailer, markups
            GET  /api/models                  metrics from models/report.md (simulated data)
-           GET  /api/export.csv              ?what=alerts (same filters as /api/alerts) | promotions; UTF-8 BOM
+           GET  /api/export.csv              ?what=alerts (same filters as /api/alerts) | promotions; UTF-8 BOM;
+                                             ?sep=, (default) | ; | tab
 Business   GET  /api/me, GET /api/me/alerts, POST /api/me/alerts/{id}/respond      body {"text": "..."}
 Customer   GET  /api/receipt/{receipt_id}    verdict for the discounts on a receipt (no login)
+Page       GET  /api/ui                      the page's texts (i18n ui.*), demo logins, receipt examples (no login)
            GET  /                            static/index.html
 
 Receipt ids: receipts.csv has one row per shop x product x day (daily totals), so a demo receipt id is
@@ -781,10 +784,10 @@ def promo_csv_row(p: dict, lang: str, by_pid: dict) -> dict:
             "alert_id": (v["alert"] or {}).get("id"), "alert_status": (v["alert"] or {}).get("status")}
 
 
-def csv_response(rows: list[dict], columns: list[str], filename: str) -> Response:
-    """UTF-8 with BOM (Excel then reads Cyrillic and o' correctly), CRLF line ends."""
+def csv_response(rows: list[dict], columns: list[str], filename: str, sep: str = ",") -> Response:
+    """UTF-8 with BOM (Excel then reads Cyrillic and o' correctly), CRLF line ends; sep ";" for Excel in uz/ru."""
     df = pd.DataFrame([{k: _num(r.get(k)) for k in columns} for r in rows], columns=columns, dtype=object)
-    body = "﻿" + df.to_csv(index=False, lineterminator="\r\n")
+    body = "﻿" + df.to_csv(index=False, sep=sep, lineterminator="\r\n")
     return Response(body.encode("utf-8"), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})
 
@@ -895,6 +898,35 @@ def alert_escalate(alert_id: str, body: NoteIn | None = None, u: User = Depends(
     return jsonable(alert_view(st, st.act(A.escalate, alert_id, (body or NoteIn()).note), lang))
 
 
+@router.get("/api/promotions", tags=["committee"])
+def promotions(level: str | None = Query(None, description="critical, serious, warning, ok (comma-separated)"),
+               business: str | None = Query(None, description="STIR, or part of the business name"),
+               category: str | None = Query(None, description="product category (exact)"),
+               q: str | None = Query(None, description="text in the product, business, MXIK or promotion id"),
+               u: User = Depends(committee), st: State = Depends(ctx), lang: str = Depends(lang_q)):
+    """All promotions, riskiest (final score) first, with filters."""
+    levels = {x.strip() for x in (level or "").split(",") if x.strip()}
+    b, cat, text = (business or "").strip(), (category or "").strip(), (q or "").strip().lower()
+
+    def keep(p: dict) -> bool:
+        if levels and p["level"] not in levels:
+            return False
+        if b and not (p["retailer_stir"] == b if b.isdigit() else b.lower() in _s(p["retailer_name"]).lower()):
+            return False
+        if cat and _s(p["category"]) != cat:
+            return False
+        return not text or any(text in _s(p[k]).lower()
+                               for k in ("product_name", "retailer_name", "mxik", "promotion_id"))
+
+    by_pid = st.alert_by_promotion()
+    items = sorted((p for p in st.promos.values() if keep(p)), key=lambda p: (-p["score"], str(p["start"])))
+    return jsonable({"total": len(st.promos), "count": len(items),
+                     "filters": {k: v for k, v in (("level", sorted(levels)), ("business", b), ("category", cat),
+                                                   ("q", text)) if v},
+                     "categories": sorted({_s(p["category"]) for p in st.promos.values()} - {""}),
+                     "promotions": [promo_summary(p, lang, by_pid) for p in items]})
+
+
 @router.get("/api/promotion/{promotion_id}", tags=["committee"])
 def promotion(promotion_id: str, u: User = Depends(committee), st: State = Depends(ctx), lang: str = Depends(lang_q)):
     """Flags with evidence, rule score, model p / confidence / unusual, final score, chart series."""
@@ -918,13 +950,14 @@ def models(u: User = Depends(committee), st: State = Depends(ctx), lang: str = D
 
 @router.get("/api/export.csv", tags=["committee"])
 def export_csv(what: str = Query("alerts", pattern="^(alerts|promotions)$"), f: AlertFilter = Depends(alert_filter),
+               sep: str = Query(",", pattern="^(,|;|tab)$", description=", (default) | ; (Excel in uz/ru) | tab"),
                u: User = Depends(committee), st: State = Depends(ctx), lang: str = Depends(lang_q)):
     """alerts (with the /api/alerts filters) or promotions (all, riskiest first), as CSV in UTF-8 with BOM."""
-    name = f"{what}_{st.as_of:%Y-%m-%d}.csv"
+    name, sep = f"{what}_{st.as_of:%Y-%m-%d}.csv", "\t" if sep == "tab" else sep
     if what == "alerts":
-        return csv_response([alert_csv_row(st, a, lang) for a in st.doc()["alerts"] if f(a)], ALERT_CSV, name)
+        return csv_response([alert_csv_row(st, a, lang) for a in st.doc()["alerts"] if f(a)], ALERT_CSV, name, sep)
     by_pid = st.alert_by_promotion()
-    return csv_response([promo_csv_row(p, lang, by_pid) for p in st.promos.values()], PROMO_CSV, name)
+    return csv_response([promo_csv_row(p, lang, by_pid) for p in st.promos.values()], PROMO_CSV, name, sep)
 
 
 @router.get("/api/me", tags=["business"])
@@ -985,6 +1018,24 @@ def receipt(receipt_id: str, st: State = Depends(ctx), lang: str = Depends(lang_
                      "advice": [t(f"receipt.advice.{k}", lang) for k in i18n.RECEIPT_ADVICE] if signs else [],
                      "disclaimer": t("disclaimer", lang) if signs else None,
                      "about": t("data.simulated", lang) if st.simulated else None})
+
+
+UI_TEXT_PREFIXES = ("ui.", "level.", "alert.status.", "data.simulated", "disclaimer")
+
+
+@router.get("/api/ui", tags=["page"])
+def ui(request: Request, lang: str = Depends(lang_q)):
+    """What static/index.html needs before a login: its texts, demo logins, receipt examples, demo-data flag."""
+    st: State = request.app.state.ctx
+    st.load()
+    out = {"lang": lang, "langs": list(i18n.LANGS),       # templates: the page fills in {n}, {from}...
+           "texts": {k: v.get(lang) or v["en"] for k, v in i18n.TEXTS.items() if k.startswith(UI_TEXT_PREFIXES)}}
+    if st.error:
+        return jsonable(out | {"error": st.error.code, "message": st.error.message(lang)})
+    roles = {r: i for i, r in enumerate(i18n.BUSINESS_ROLES)}
+    biz = sorted(st.biz, key=lambda s: (roles.get(_s(st.biz[s].get("role")), 9), _s(st.biz[s].get("name"))))
+    return jsonable(out | {"simulated": st.simulated, "as_of": st.as_of, "receipt_examples": st.examples,
+                           "logins": [{"role": "committee"}] + [{"role": "business", **node(st, s, lang)} for s in biz]})
 
 
 @router.get("/", include_in_schema=False)
