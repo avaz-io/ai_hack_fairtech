@@ -1,0 +1,72 @@
+"""Central configuration: paths, model, detection thresholds.
+
+All tunable thresholds live here (see CLAUDE.md). User-facing texts go in i18n.py.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+STATIC_DIR = BASE_DIR / "static"
+PRICES_CSV = DATA_DIR / "prices.csv"
+DEMO_TRUTH_CSV = DATA_DIR / "demo_truth.csv"
+ENV_FILE = BASE_DIR / ".env"
+
+
+def load_env(path: Path = ENV_FILE) -> None:
+    """Tiny .env loader (no extra deps). Existing environment variables win."""
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+load_env()
+
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+MODEL = os.environ.get("CLAUDE_MODEL", "").strip() or "claude-sonnet-5-5"
+AI_ENABLED = bool(ANTHROPIC_API_KEY)
+
+# --- Detection thresholds -------------------------------------------------
+WINDOW_DAYS = 30            # "price before discount" = min price of the previous 30 days
+MIN_WINDOW_COVERAGE = 7     # need at least this many observed days in the window to judge
+TOLERANCE = 0.01            # 1% slack for rounding when comparing prices
+NO_SAVING_PCT = 0.02        # real saving below 2% => "discount" gives no real saving
+PUMP_MIN_RAISE = 0.10       # price raised by >=10% before the promo => pump-and-dump candidate
+PUMP_SALE_VS_BASE = 0.97    # sale price >= 97% of pre-pump base => the cut just undoes the raise
+PUMP_MARKET_GAP = 0.05      # raise not explained by market: seller rose >=5% more than market
+ENDLESS_DAYS = 45           # promo running this many days => "endless sale"
+ENDLESS_MAX_OLD_DAYS = 3    # ...while the crossed-out price was actually charged <= 3 days
+LABEL_GAP = 0.03            # stated % differs from real % by >3 p.p. => mislabeled discount
+MARKET_PREMIUM = 0.05       # crossed-out price >=5% above market median => inflated reference
+
+# Risk score (0-100) -> level
+LEVELS = [
+    (70, "critical"),
+    (40, "serious"),
+    (20, "warning"),
+    (0, "ok"),
+]
+
+
+def risk_level(score: float) -> str:
+    for threshold, name in LEVELS:
+        if score >= threshold:
+            return name
+    return "ok"
+
+
+# Agricultural products are exempt from the 30-day lowest-price rule.
+AGRI_CATEGORIES = {"meva-sabzavot", "qishloq xo'jaligi", "фрукты и овощи", "agriculture"}
