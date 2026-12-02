@@ -39,9 +39,9 @@ Features per promotion: `old_vs_min30`, `sale_vs_min30`, `coverage_days`, `old_m
 | model `default` | 0.88 | 0.65 | 0.75 | 0.854 | 30 | 4 | 16 | 145 |
 | model `shallow` ← chosen | 0.91 | 0.65 | 0.76 | 0.831 | 30 | 3 | 16 | 146 |
 | model `balanced` | 0.81 | 0.65 | 0.72 | 0.859 | 30 | 7 | 16 | 142 |
-| rules only (incl. above_fair_price) | 0.56 | 0.87 | 0.68 | 0.895 | 40 | 32 | 6 | 117 |
-| combined, simple max(rule, 100·p) | 0.54 | 0.87 | 0.67 | 0.897 | 40 | 34 | 6 | 115 |
-| combined, soft-flag damping (clear_p 0.5, soft ≤ 5% excess) | 0.91 | 0.87 | 0.89 | 0.914 | 40 | 4 | 6 | 145 |
+| rules only (incl. above_fair_price) | 0.56 | 0.87 | 0.68 | 0.904 | 40 | 32 | 6 | 117 |
+| combined, simple max(rule, 100·p) | 0.54 | 0.87 | 0.67 | 0.906 | 40 | 34 | 6 | 115 |
+| combined, soft-flag damping (clear_p 0.5, soft ≤ 5% excess) | 0.91 | 0.87 | 0.89 | 0.915 | 40 | 4 | 6 | 145 |
 
 `clear_p` × `soft_max_excess` grid on TRAIN out-of-fold p (F1 of the combined decision; ties → smaller):
 
@@ -65,20 +65,20 @@ Labels as given (with ~3% noise):
 
 | | precision | recall | F1 | ROC-AUC | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|---|---|
-| rules only | 0.60 | 0.92 | 0.73 | 0.932 | 44 | 29 | 4 | 126 |
-| rules + above_fair_price | 0.56 | 0.92 | 0.70 | 0.930 | 44 | 34 | 4 | 121 |
+| rules only | 0.60 | 0.92 | 0.73 | 0.938 | 44 | 29 | 4 | 126 |
+| rules + above_fair_price | 0.56 | 0.92 | 0.70 | 0.936 | 44 | 34 | 4 | 121 |
 | model only (p ≥ 0.5) | 0.93 | 0.77 | 0.84 | 0.949 | 37 | 3 | 11 | 152 |
-| combined, simple max(rule, 100·p) | 0.55 | 0.94 | 0.69 | 0.945 | 45 | 37 | 3 | 118 |
-| **combined** (final risk ≥ 20) | 0.93 | 0.88 | 0.90 | 0.952 | 42 | 3 | 6 | 152 |
+| combined, simple max(rule, 100·p) | 0.55 | 0.94 | 0.69 | 0.949 | 45 | 37 | 3 | 118 |
+| **combined** (final risk ≥ 20) | 0.93 | 0.88 | 0.90 | 0.953 | 42 | 3 | 6 | 152 |
 
 Clean labels (noise removed; for reference only — real labels will be noisy too):
 
 | | precision | recall | F1 | ROC-AUC | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|---|---|
-| rules only | 0.58 | 1.00 | 0.73 | 0.983 | 42 | 31 | 0 | 130 |
-| rules + above_fair_price | 0.54 | 1.00 | 0.70 | 0.983 | 42 | 36 | 0 | 125 |
+| rules only | 0.58 | 1.00 | 0.73 | 0.990 | 42 | 31 | 0 | 130 |
+| rules + above_fair_price | 0.54 | 1.00 | 0.70 | 0.989 | 42 | 36 | 0 | 125 |
 | model only (p ≥ 0.5) | 0.90 | 0.86 | 0.88 | 0.982 | 36 | 4 | 6 | 157 |
-| combined, simple max(rule, 100·p) | 0.51 | 1.00 | 0.68 | 0.988 | 42 | 40 | 0 | 121 |
+| combined, simple max(rule, 100·p) | 0.51 | 1.00 | 0.68 | 0.992 | 42 | 40 | 0 | 121 |
 | **combined** (final risk ≥ 20) | 0.91 | 0.98 | 0.94 | 0.997 | 41 | 4 | 1 | 157 |
 
 ROC-AUC uses the rule score, model p, or final score as the ranking. Confusion matrix columns: TP, FP, FN, TN.
@@ -108,22 +108,22 @@ Several features measure the same thing (e.g. `old_vs_min30`, `old_vs_fair`, `ol
 
 | feature | mean | std |
 |---|---|---|
-| `label_gap` | 0.0578 | 0.0093 |
-| `old_vs_fair` | 0.0258 | 0.0133 |
-| `is_agri` | 0.0161 | 0.0040 |
+| `label_gap` | 0.0576 | 0.0071 |
+| `old_vs_fair` | 0.0253 | 0.0123 |
+| `is_agri` | 0.0163 | 0.0040 |
 | `cost_raise` | 0.0097 | 0.0056 |
-| `coverage_days` | 0.0066 | 0.0030 |
-| `old_charged_share90` | 0.0065 | 0.0044 |
-| `pump_excess` | 0.0060 | 0.0054 |
-| `days` | 0.0058 | 0.0071 |
-| `old_margin_ratio` | 0.0048 | 0.0072 |
+| `coverage_days` | 0.0067 | 0.0030 |
+| `old_charged_share90` | 0.0064 | 0.0042 |
+| `pump_excess` | 0.0061 | 0.0054 |
+| `days` | 0.0060 | 0.0073 |
+| `old_margin_ratio` | 0.0050 | 0.0072 |
 | `real_pct_vs_old` | 0.0043 | 0.0015 |
 | `sale_vs_min30` | 0.0027 | 0.0024 |
-| `sale_margin_ratio` | 0.0024 | 0.0085 |
-| `pump_ratio` | 0.0008 | 0.0041 |
+| `sale_margin_ratio` | 0.0023 | 0.0085 |
+| `pump_ratio` | 0.0008 | 0.0042 |
 | `market_raise` | 0.0000 | 0.0000 |
-| `old_vs_min30` | -0.0014 | 0.0017 |
-| `old_vs_market` | -0.0032 | 0.0051 |
+| `old_vs_min30` | -0.0015 | 0.0016 |
+| `old_vs_market` | -0.0032 | 0.0053 |
 
 ## 3. IsolationForest (unsupervised "unusual" score)
 

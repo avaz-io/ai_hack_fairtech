@@ -71,7 +71,7 @@ FLAG_WEIGHTS = {
     "impossible_markup": 25,
     "pump": 40,
     "endless": 35,
-    "label_gap": 35,          # base; plus min(LABEL_GAP_MAX_EXTRA, gap * LABEL_GAP_SCALE)
+    "label_gap": 40,          # base; plus min(LABEL_GAP_MAX_EXTRA, gap * LABEL_GAP_SCALE)
     "no_saving": 25,
     "above_fair_price": 25,   # model-based: old price above the predicted fair price
 }
@@ -90,7 +90,8 @@ ANOMALY_CONTAMINATION = 0.05
 # model confidence ("trust") levels for p
 CONFIDENCE_LEVELS = [(0.8, "high"), (0.5, "medium"), (0.0, "low")]
 
-# label_gap alone must reach "serious": 35 + min(15, gap * 50), gap as a fraction (0.25 = 25 p.p.)
+# label_gap alone must reach "serious": 40 + min(15, gap * 50), gap as a fraction (0.25 = 25 p.p.).
+# The base alone is the "serious" cut-off, so even a gap just over LABEL_GAP (3 p.p.) gives > 41.5.
 LABEL_GAP_SCALE = 50
 LABEL_GAP_MAX_EXTRA = 15
 
