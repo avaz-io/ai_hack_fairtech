@@ -1,0 +1,462 @@
+№,ID,Mahsulot nomi,Savdo nomlari,Ishlab chiqaruvchi,O‘tkazilgan nazorat xaridlari,Sinovga topshirilgan vaqti,Sinovning tugash vaqti,Sinov natijalari
+1,1,Ichimlik suvi,hidrolife,"""Hidrolife Botters"" Kompaniya",2025-02-24,2025-02-24,2025-03-27,Muvofiq 
+2,2,osh tuzi,“ARUXAN ” osh tuzi,"""Xojaboy-Hojaniyaz"" XK, ""Asetova Komuna"" XK",2025-03-24,2025-03-24,2025-03-27,Muvofiq emas
+3,3,sement,sement,-,2025-04-15,2025-04-15,2025-05-20,Muvofiq 
+4,4,"""Ko‘mir"" ","""Ko‘mir"" ",Angren,2025-06-04,2025-06-04,2025-06-04,Muvofiq 
+5,5,Osh tuzi,"""Premium"" ","""Numon Fayz Baraka"" MCHJ",2025-02-26,2025-02-26,2025-03-27,Muvofiq emas
+6,6,Ketchup,"""Chig‘atoy""","""Rasulov Abduzokir"" X/K",2025-02-26,2025-02-26,2025-03-27,Muvofiq emas
+7,7,Mayonez ,"""Chig‘atoy""","""Rasulov Abduzokir"" X/K",2025-02-26,2025-02-26,2025-03-27,Muvofiq emas
+8,8,Osh tuzi,“OKEAN”,“JAVOXIR SAMO” MChJ ,2025-02-26,2025-02-26,2025-02-26,Muvofiq emas
+9,9,Konditer mahsuloti,"""BEST"" pryaniklari",“QUYOSHLO KARVON” MChJ ,2025-02-26,2025-02-26,2025-02-26,Muvofiq 
+10,10,O'simlik yog'i,"""SILVERLIAFE"" pahta yo'g'i","""SILVERLIAFE"" MCHJ",2025-03-13,2025-03-13,2025-03-13,Muvofiq 
+11,11,UN mahsuloti,1-navli bug'doy uni,"""JAVHAR FLOUR TRADE"" MCHJ",2025-03-13,2025-03-13,2025-03-13,Muvofiq 
+12,12,Gigiyenik vositalar (xojatxona qog'ozi),"""SAMO"" xojatxona qog'ozi","""IKKILAMCHI XOM-ASHYO YIG'ISH"" MCHJ",2025-03-13,2025-03-13,2025-03-13,Muvofiq 
+13,13,Ketchup,“Alfinur” ketchup 900 gr ,"""Nur-Nurafshon"" MChJ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+14,14,Margarin,“Shedroye leto slivichniy vkus 72 % 200 gr ,"""Rusagro Saratov"" MChJ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+15,15,Yogurt,"“Yogurt tabiiy malina 2,5 % 330 gr ","“Puremilky works "" MChJ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+16,16,Osh tuzi,“Osh tuzi Tissot luks” oliy nav 900 gr ,Tissot luks ta’minot ishlab chiqarish korxonasi,2025-02-24,2025-02-24,2025-03-05,Muvofiq emas
+17,17,Osh tuzi,“Saodat osh tuzi” oliy nav 1000 gr ,Xonqa billur salt XK,2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+18,18,Un,“Turon bug’doy uni” oliy nav 1000 gr ,Diamante group MChJ,2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+19,19,Benzin ,AI-91,"""Spartak Navoiy"" XK",2024-01-23,2024-01-23,2025-01-31,Muvofiq 
+20,20,Benzin ,AI-95,"""S.Imkon"" MCHJ",2024-01-23,2024-01-23,2025-01-31,Muvofiq 
+21,21,Benzin ,AI-80,"""Zarafshon luks oil"" MCHJ",2025-02-14,2025-02-14,2025-02-20,Muvofiq 
+22,22,Tuz,Fayzli,“KARMANA KRYSTAL SALT” MChJ ,2025-02-17,2025-02-17,2025-02-24,Muvofiq emas
+23,23,Tuz,OZODA,“YUQSUN TUZ” ishlab chiqarish kichik korxonasi ,2025-02-17,2025-02-17,2025-02-24,Muvofiq emas
+24,24,Iste’mol sodasi,Iste’mol sodasi,“SADAF TEA” MChJ ,2025-02-17,2025-02-17,2025-02-24,Muvofiq emas
+25,25,Benzin ,AI-92,"""Yangirabod"" MFY",2025-03-06,2025-03-06,2025-03-11,Muvofiq 
+26,26,Benzin ,AI-92,"""O‘ktambek plus"" MCHJ",2025-03-06,2025-03-06,2025-03-11,Muvofiq 
+27,27,Benzin ,AI-80,"""Nur jahon nur 2020"" MCHJ",2025-03-06,2025-03-06,2025-03-11,Muvofiq 
+28,28,Benzin ,AI-92,"""Shaxzod Ne’matov"" MCHJ",2025-03-06,2025-03-06,2025-03-11,Muvofiq 
+29,29,Benzin ,AI-80,"""Narpay metan stroy"" MCHJ",2025-03-11,2025-03-11,2025-03-11,Muvofiq 
+30,30,Benzin ,AI-92,"""O‘GZ-307"" MCHJ",2025-03-11,2025-03-11,2025-03-11,Muvofiq 
+31,31,Benzin ,AI-95,"""Boskarlion"" MCHJ",2025-03-11,2025-03-11,2025-03-11,Muvofiq 
+32,32,Benzin ,AI-92,"""Diyorbek Karmana"" MCHJ",2025-03-11,2025-03-11,2025-03-11,Muvofiq 
+33,33,Qatiq,“Sherbuloq”,“Sadaf shirin maxsulotlari” xk,2025-01-29,2025-01-29,2025-02-11,Muvofiq emas
+34,34,Qaymoq,“Sherbuloq”,“Sadaf shirin maxsulotlari” xk,2025-01-29,2025-01-29,2025-02-11,Muvofiq emas
+35,35, (Sir) Pishloq,"""Mo'jiza"" ","Imron rever grup MCHJ (""Qualitative oil"" MCHJ)",2025-01-29,2025-01-29,2025-02-11,Muvofiq emas
+36,36,Shirinlik mahsuloti,"Chyorniy prits
+ Shirinlik",“Farangixz shirinliklari” o/k,2025-01-29,2025-01-29,2025-02-11,Muvofiq emas
+37,37,Shirinlik,“Munis sifatli shirinliklari”,"""Munis sifatli shirinliklari"" o/k",2025-01-29,2025-01-29,2025-02-11,Muvofiq emas
+38,38,"
+Shirinlik (tort)","Asmaxon bakeri
+Shirinlik (tort)","""Doniyor-96"" XK",2025-02-28,2025-02-28,2025-03-12,Muvofiq emas
+39,39, Lavash xamiri,Afsona Lavash xamiri,“Madad servis-HDD” MCHJ,2025-02-28,2025-02-28,2025-03-12,Muvofiq emas
+40,40,Sgushyonnoye moloko,Bon Debit,Al-Muin Barokat MCHJ,2025-01-10,2025-01-10,2025-01-25,Muvofiq 
+41,41,Nordon sut,BIOLAKT,Shaxruz gold milk MCHJ,2025-01-10,2025-01-10,2025-01-25,Muvofiq 
+42,42,Qaymoq,Smetana,"""Raximov K.Z"" XK ",2025-01-10,2025-01-10,2025-01-25,Muvofiq 
+43,43,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,"""Urgut tex servis""  MCHJ",2025-01-07,2025-01-07,2025-01-10,Muvofiq 
+44,44,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,"Ravot gaz soy"" MCHJ",2025-01-07,2025-01-07,2025-01-10,Muvofiq 
+45,45,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,"""Faridun sayqal savdo servis"" MCHJ",2025-01-07,2025-01-07,2025-01-10,Muvofiq 
+46,46,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,"""Urgut trans gaz"" MCHJ",2025-01-07,2025-01-07,2025-01-10,Muvofiq 
+47,47,Kolbasa,Kolbasa,Baxt MCHJ,2025-02-12,2025-02-12,2025-02-18,Muvofiq 
+48,48, Sasiska, Sasiska,Baxt MCHJ,2025-02-12,2025-02-12,2025-02-18,Muvofiq 
+49,49,Kolbasa kapchiyonni,Kolbasa kapchiyonni,Baxt MCHJ,2025-02-12,2025-02-12,2025-02-18,Muvofiq 
+50,50,Qandolat maxsulotlari (keks),Qandolat maxsulotlari (keks),Dalerjon non maxsulotlari MCHJ,2025-02-12,2025-02-12,2025-02-18,Muvofiq 
+51,51,Qandolat maxsulotlari ( Chokoo-pie),Qandolat maxsulotlari ( Chokoo-pie),O‘zbekistonda ishlab chiqarilgan,2025-02-12,2025-02-12,2025-02-18,Muvofiq 
+52,52,Qandolat maxsulotlari ( asila),Qandolat maxsulotlari ( asila),Yakka oylaviy tadbirkor,2025-02-12,2025-02-12,2025-02-18,Muvofiq 
+53,53,Tuz (Kristal),Tuz (Kristal),Kristal tuz MCHJ,2025-02-14,2025-02-14,2025-02-18,Muvofiq emas
+54,54,Makron,Makron,"""Baraka"" OK",2025-02-14,2025-02-14,2025-02-18,Muvofiq 
+55,55,Un,Un,Juma elvator MCHJ,2025-02-14,2025-02-14,2025-02-18,Muvofiq emas
+56,56,Bezin (Yoqilg‘i) 80-AI,Bezin (Yoqilg‘i) 80-AI,“Shelf Vostok AGNKS” UK,2025-02-13,2025-02-13,2025-02-18,Muvofiq 
+57,57,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,“Shelf Vostok AGNKS” UK,2025-02-13,2025-02-13,2025-02-18,Muvofiq 
+58,58,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,“Karvon Gaz oil invest” MCHJ,2025-02-13,2025-02-13,2025-02-18,Muvofiq 
+59,59,Bezin (Yoqilg‘i) 95-AI,Bezin (Yoqilg‘i) 95-AI,“Happy oil” MCHJ,2025-02-13,2025-02-13,2025-02-18,Muvofiq emas
+60,60,Bezin (Yoqilg‘i) 95-AI,Bezin (Yoqilg‘i) 95-AI,“Humo-oil-S” MCHJ,2025-02-13,2025-02-13,2025-02-18,Muvofiq 
+61,61,Bezin (Yoqilg‘i) 95-AI,Bezin (Yoqilg‘i) 95-AI,“Shelf Vostok AGNKS” UK,2025-02-13,2025-02-13,2025-02-18,Muvofiq 
+62,62,Yog‘,Kattaqo‘rg‘on paxta moyi,"""Narpay musaffo osmoni"" MCHJ",2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+63,63,Yog‘,Nejinskoy ,"""Agromir"" MCHJ (Rosiiya)",2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+64,64,Olma podlivasi,Yablochnoye Povidlo (konserva),"""AGRO GREEN FARM"" MCHJ ",2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+65,65,Lapsha,Zur Zur,"""Sabzavotnavurug‘lari"" MCHJ",2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+66,66,Gazlangan ichimlik suvi,Tarxun,Sam gold ledir MCHJ,2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+67,67,Energetik ichimlik ,Gorilla,"""AION BEVERAGES"" MCHJ",2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+68,68,Gazlangan ichimlik suvi,Apelsin ,"""MUJIZA-I.X.X"" MCHJ",2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+69,69,non maxsulot,Kukruz 222,Kattaqurg‘on shahar ,2025-02-18,2025-02-18,2025-02-24,Muvofiq 
+70,70,Geginik vostalar (xojotxona qog‘ozi),Xo‘jalik qog‘ozi,"""Asl gigenik vostalari"" MCHJ",2025-02-14,2025-02-14,2025-02-18,Muvofiq 
+71,71,Spertli ichimlik,Palament nomli arok,Xavrenko MCHJ,2025-02-28,2025-02-28,2025-02-18,Muvofiq 
+72,72,Spertli ichimlik,Bagizagan nomli vino,Bagizagan MCHJ,2025-02-28,2025-02-28,2025-02-18,Muvofiq 
+73,73,Armatura (metall),Armatura (metall),Platinium Metall Indistriya MCHJ,2025-03-07,2025-03-07,2025-04-18,Muvofiq emas
+74,74,Sement,Sement,China Yenergi international group Samarkand sement IP MCHJ,2025-03-07,2025-03-07,2025-04-18,Muvofiq 
+75,75,Kolbasa,“Andalus doktorskaya”,"""Salar meat Products"" MCHJ",2025-02-21,2025-02-21,2025-03-03,Muvofiq emas
+76,76,Sosiska,“Canada”,"""Salar meat Products"" MCHJ",2025-02-21,2025-02-21,2025-03-03,Muvofiq emas
+77,77,Coffe mate (Quruq sut),Coffe mate,"""Nestle food"" MCHJ x/k",2025-02-21,2025-02-21,2025-03-03,Muvofiq 
+78,78,Spagetti (lapsha),“SPAGETTI” ,"""Anglesey food"" MCHJ x/k",2025-02-21,2025-02-21,2025-03-03,Muvofiq emas
+79,79,maxalliy un,"""Xovos don""","""Xovos don mahsulotlari"" AJ",2025-02-27,2025-02-27,2025-03-27,Muvofiq 
+80,80,Sasiska,Sharshara,Gold Premuim Produktas,2025-03-06,2025-03-06,-,Muvofiq 
+81,81,Sasiska,Ziyonur,Ziyonur MCHJ,2025-03-06,2025-03-06,-,Muvofiq 
+82,82,Sement ,"""Shaffof sement""","""Shaffof Sement sanoat"" MCHJ QK",2025-05-08,2025-05-08,-,Muvofiq 
+83,83,Go‘sht mahsuloti,Kalbosa (Shirin) lubitelskaya osobaya kalbasa,"""SALAR MEAT PRODUCT"" x/k",2025-06-24,2025-06-24,2025-06-28,Muvofiq emas
+84,84,Go‘sht mahsuloti,Kalbosa (Shirin) FARAH ,"""SALAR MEAT PRODUCT"" x/k",2025-06-24,2025-06-24,2025-06-28,Muvofiq emas
+85,85,Go‘sht mahsuloti,Kalbosa (PARVOZ) Doktorskaya  ,"""BOWN MEAN"" x/k ",2025-06-24,2025-06-24,2025-06-28,Muvofiq emas
+86,86,Go‘sht mahsuloti,"""Rodiga"" sosiska ","""SALAR MEAT PRODUCT"" x/k",2025-06-24,2025-06-24,2025-06-28,Muvofiq emas
+87,87,Sut mahsuloti ,""" ALSAFI"" TOP (sir) pishloq","""BIO NATURAL FOOD"" MCHJ",2025-06-24,2025-06-24,2025-06-28,Muvofiq emas
+88,88,“Smetana” mahsuloti,"""ECO-SUT""",“NDA-EKO-FERMA” MCHJ,2025-02-07,2025-02-07,2025-02-12,Muvofiq emas
+89,89,"""Kolbasa""",“Shaxskaya”,“SALAR MEAT PRODUCT” XK,2025-02-07,2025-02-07,2025-02-12,Muvofiq 
+90,90,Gazli ichimlik,"""FLAVIS""","""Family Group"" MCHJ",2025-02-07,2025-02-07,2025-02-12,Muvofiq 
+91,91,"""Kolbasa""",“YANGILIK” ,“BEKZOD-BEK-FAYZ” MCHJ,2025-02-07,2025-02-07,2025-02-12,Muvofiq 
+92,92,Suzma,"""BEST""",-,2025-02-07,2025-02-07,2025-02-12,Muvofiq emas
+93,93,termostabilli toldirgich,"""Milter""",“TOP OIL” MCHJ QK,2025-02-21,2025-02-21,2025-02-27,Muvofiq emas
+94,94,Saqich,"""KANGO""","""ASIA KANDI"" MCHJ QK",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+95,95,"""Kolbasa""","""Hislat""","""TRENDMEAT"" MCHJ",2025-02-21,2025-02-21,2025-02-27,Muvofiq emas
+96,96,Kriyeshka,XRUSTOFF,"""PRO SNACK""MCHJ XK",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+97,97,Kriyeshka,XRUSTYASHKI,"""PRO SNACK""MCHJ XK",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+98,98,Osh tuzi,“Tuz safir 1-nav” 1 kg.,O'zbekiston respublikasi “Umida Trust Invest” MChJ,2025-02-06,2025-02-06,2025-02-10,Muvofiq 
+99,99,Osh tuzi,“Osh tuzi Saltan   oliy nav” 1 kg.,O'zbekiston respublikasi “PILAY SALT” MChJ,2025-02-06,2025-02-06,2025-02-10,Muvofiq 
+100,100,Moynez,"“Mayonez Monarx pishloqli” 0,5 kg",O'zbekiston respublikasi “MONA RX PRO DuctMCHJ,2025-02-06,2025-02-06,2025-02-10,Muvofiq 
+101,101,Ketchup,“Ketchup Monarx Italiyancha shirin”300 g,O'zbekiston respublikasi “MONA RX PRO DuctMCHJ,2025-02-06,2025-02-06,2025-02-10,Muvofiq 
+102,102,Ketchup,“Ketchup Pikanta pomidor d/p 480g.”,Rossiya davlatida “Vkusniy produkt” MChJ,2025-02-17,2025-02-17,2025-02-20,Muvofiq emas
+103,103,Kefir,Kefir Kafolat,“Anglesey Food” MCHJ XK,2025-02-17,2025-02-17,2025-02-20,Muvofiq 
+104,104,Bolalar ozukasi,"""CHEERS NACHOS 27 gr.""",“Berlin Profil” MCHJ ,2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+105,105,Bolalar ozukasi,"""Bondi begemotlik 180 gr.""",“Berlin Profil” MCHJ ,2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+106,106,”Solina” sof-tuz,”Solina” sof-tuz,Irisa Trade,2025-01-27,2025-01-27,2025-02-18,Muvofiq emas
+107,107,“Orzu” osh tuzi,“Orzu” osh tuzi,Orzu osh tuzi MCHJ,2025-01-27,2025-01-27,2025-02-18,Muvofiq emas
+108,108,“Madina” osh tuzi,“Madina” osh tuzi,Fermer XK,2025-01-27,2025-01-27,2025-02-18,Muvofiq emas
+109,109,“Saodat” osh tuzi,“Saodat” osh tuzi,Xonqa billur salt XK,2025-01-27,2025-01-27,2025-02-18,Muvofiq 
+110,110,Ko‘mir,Lignit yoki Qo‘ng‘ir ko‘mir ,Angren ko‘mir,2025-02-21,2025-02-21,jarayonda,Muvofiq 
+111,111,Armatura,Armatura 14 mm lik ,BAO XIN METALL MChJ ,2025-02-21,2025-02-21,jarayonda,Muvofiq emas
+112,112,Armatura,Armatura 14 mm lik ,"TTZ, Tashkent PiPe Plant ",2025-02-21,2025-02-21,jarayonda,jarayonda
+113,113,Armatura,Armatura 14 mm lik ,“O’zmetkombinat” AJ,2025-02-21,2025-02-21,jarayonda,Muvofiq emas
+114,114,Ketchup,“Maks Ketchup” sladkiy,IO Max Plus MChJ,2025-02-21,2025-02-21,jarayonda,jarayonda
+115,115,Mayonez,“Maks Mayonez” pishloqli,IO Max Plus MChJ,2025-02-21,2025-02-21,jarayonda,jarayonda
+116,116,tuzlama,SUM,"""Food city group"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+117,117,gazli ichimliklar,Mors,"""Niagara spring""MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+118,118,gazli ichimliklar,Limonad,"""Tinchlik biznes savdo"" XK",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+119,119,chuchvara,sitiy dom,"""Wellfedhouse"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+120,120,bolalar ozuqasi,moya ovsyanushka,"""Sayonar"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+121,121,"""Kolbasa""",ASL GO'SHT,-,2025-06-04,2025-06-04,2025-06-05,Muvofiq emas
+122,122,"""Kolbasa""",SHERIN,"""SALAR MEAT PRODUCT""XK",2025-06-04,2025-06-04,2025-06-05,Muvofiq emas
+123,123,Qandolat maxsuloti,Muborak,"Muborak-bakery""MChJ",2025-06-04,2025-06-04,2025-06-05,Muvofiq 
+124,124,Paxta yog'i,Lazzat,"""PET AGRO OIL"" MCHJ QK",2025-06-04,2025-06-04,2025-06-05,Muvofiq 
+125,125,Kremli bulochka,YJF BEST Judda mazzali,"""YJF BEST"" MCHJ XK",2025-06-04,2025-06-04,2025-06-05,Muvofiq 
+126,126,Quruq sut,"Form Cream ""Slivki""","""FENIKS-OIL"" XK",2025-06-04,2025-06-04,2025-06-05,Muvofiq 
+127,127,Yogurt,miro,"""RASHMILKY"" MCHJ",2025-06-04,2025-06-04,2025-06-05,Muvofiq 
+128,128,Mayonez,3 JELANIYA,"""EURASIAN FOODS"" MCHJ",2025-06-04,2025-06-04,2025-06-05,Muvofiq emas
+129,129,Sement,"conch SEM II /A-I 32,5N, 1/50kg",OHANGARONSEMENT,2025-06-05,2025-06-05,-,jarayonda
+130,130,Metal prokat,Armatura prokat -F14,Qo'qon erkin iqtisodiy sanoat zonasi,2025-06-05,2025-06-05,-,jarayonda
+131,131,Makaron,Oltin makon,-,2025-06-04,2025-06-04,-,jarayonda
+132,132,Pishloq,Alsafi,Alsafi MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+133,133,Pishloq,Mazzarella,Bahodirov MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+134,134,Pishloq,Akbel,Oq Suvi MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+135,135,lovash xamr,Torino,-,2025-01-30,2025-01-30,-,Muvofiq 
+136,136,lovash xamr,-,-,2025-01-30,2025-01-30,-,Muvofiq 
+137,137,lovash xamr,-,-,2025-01-30,2025-01-30,-,Muvofiq 
+138,138,Qadoqlangan Sut,Lactel,Lactalis agro MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+139,139,Qadoqlangan Sut,Puremilky,Puremilky Works MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+140,140,Qadoqlangan Sut,Kalleh,Salico Kalleh,2025-01-30,2025-01-30,-,Muvofiq 
+141,141,Qadoqlangan qatiq,Puremilky,Puremilky Works MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+142,142,Qadoqlangan qatiq,Musaffo,Mil House MCHJ,2025-01-30,2025-01-30,-,Muvofiq 
+143,143,Qadoqlangan qatiq,Essi,Milcolino Produkts,2025-01-30,2025-01-30,-,Muvofiq 
+144,144,Tuz,Melkaya,Tiger Trade Group,2025-03-06,2025-03-06,-,Muvofiq 
+145,145,Sut va sut mahsulotlari ,“Domashniy katik” 950 g ,“Asia milk bukhara” MChJ,2025-03-25,2025-03-25,2025-04-01,Muvofiq emas
+146,146,Sut va sut mahsulotlari ,Milk day “Smetana” 350 g,“Asia milk bukhara” MChJ,2025-03-25,2025-03-25,2025-04-01,Muvofiq emas
+147,147,Sut va sut mahsulotlari ,Fresh milk “Smetana” 350 g ,“Fresh milk buxara” MChJ ,2025-03-25,2025-03-25,2025-04-01,Muvofiq emas
+148,148,Sut va sut mahsulotlari ,Lattico “Kefir 3.2%” 1 l,“Bukhara agroklaster DZZ” MChJ,2025-03-25,2025-03-25,2025-04-02,Muvofiq 
+149,149,Sut va sut mahsulotlari ,Lattico “Masla slivochnoye 82.5%,“Bukhara agroklaster DZZ” MChJ,2025-03-25,2025-03-25,2025-04-02,Muvofiq 
+150,150,Sut va sut mahsulotlari ,“Yogurt pityevoy Malina 2.5%” 470g , “Kogon Sadaf Sut” MChJ,2025-03-25,2025-03-25,jarayonda,jarayonda
+151,151,Sut va sut mahsulotlari ,“Yogurt pityevoy Zelenoye yabloko 2.5%, “Kogon Sadaf Sut” MChJ,2025-03-25,2025-03-25,jarayonda,jarayonda
+152,152,Go’sht mahsulotlari ,Shaffof “Go‘sht pres”,“Kogon fer hilol” MChJ,2025-03-25,2025-03-25,jarayonda,jarayonda
+153,153,Go’sht mahsulotlari ,Shaffof “Kalbasa”,“Kogon fer hilol” MChJ,2025-03-25,2025-03-25,jarayonda,jarayonda
+154,154,Go’sht mahsulotlari ,Shaffof “Oxotichi kolbaski”,“Kogon fer hilol” MChJ,2025-03-25,2025-03-25,jarayonda,jarayonda
+155,155,Go’sht mahsulotlari ,“Stolichnaya kalbasa varenaya” ,“Kogon fer hilol” MChJ,2025-03-25,2025-03-25,jarayonda,jarayonda
+156,156,Chips ,Chips “Cheers” ,“East-West Invest” QR MChJ ,2025-03-25,2025-03-25,jarayonda,jarayonda
+157,157,Bolalar ozukasi,"""Altayskaya skazka"" 700 gramm mannaa krupa ""M""","""Altayskaya skazka"" MCHJ",2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+158,158,Yaxna ichimlik,"""Lipton"" 500 ml tabiiy yaxna choy","""Altayskaya skazka"" MCHJ",2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+159,159,Yaxna ichimlik,"""Pepsi"" 500 ml yaxna ichimlik","""Altayskaya skazka"" MCHJ",2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+160,160,Yaxna ichimlik,"""Pepsi ZERO SVGAR"" 250 ml yaxna ichimlik","""INTEKS TOSHKENT"" MCHJ",2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+161,161,Kandolat,"""ALPY karamel"" konfet 500 gr.","""INTEKS TOSHKENT"" MCHJ",2025-03-20,2025-03-20,2025-03-23,Muvofiq emas
+162,162,osh tuzi,-,"""Samandar Zulhumor hamkor"" OK",2025-03-18,2025-03-18,jarayonda,Muvofiq 
+163,163,Geginik vostalar (xojotxona qog‘ozi),xojotxona qog‘ozi,O‘ktam Karimov XK,2025-03-19,2025-03-19,2025-04-04,Muvofiq 
+164,164,Konditor mahsulotlari ,Sevinch,Sardoq sabina milliy shirinliklari OK,2025-03-19,2025-03-19,2025-03-26,Muvofiq 
+165,165,Konditor mahsulotlari ,medovik,Sardoq sabina milliy shirinliklari OK,2025-03-19,2025-03-19,2025-03-26,Muvofiq 
+166,166,Konditor mahsulotlari ,napoleon,Sardoq sabina milliy shirinliklari OK,2025-03-19,2025-03-19,2025-03-26,Muvofiq 
+167,167,Konditor mahsulotlari ,spartak,Sardoq sabina milliy shirinliklari OK,2025-03-19,2025-03-19,2025-03-26,Muvofiq 
+168,168,Lazat ,tamat pastasi,Tanasi-Sharbati MCHJ,2025-03-19,2025-03-19,2025-04-01,Muvofiq 
+169,169,Didin,makorni,Un produk OK,2025-03-19,2025-03-19,2025-03-28,Muvofiq 
+170,170,Kumir,Kumir,Khokh OK,2025-03-17,2025-03-17,2025-03-28,Muvofiq emas
+171,171,Zrovorlar ,Oregano,Ko‘xiston baland MCHJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+172,172,Zrovorlar ,Zira,Ko‘xiston baland MCHJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+173,173,Zrovorlar ,Priprava dlya 100-bluud,Ko‘xiston baland MCHJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+174,174,Zrovorlar ,Paprika,Ko‘xiston baland MCHJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+175,175,Zrovorlar ,Mantiuchun priprava,Ko‘xiston baland MCHJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+176,176,Gazlangan ichimlik suvi,Samarqand  ,Pulsar Group Breveri QK MCHJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+177,177,Sirka kislotasi,Sabina oziq-ovqat kislotasi ,Navoiy Azot OAJ,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+178,178,Bolalar butkasi,Kashkina-Minutka bolalar butqasi,-,2025-03-17,2025-03-17,2025-03-28,Muvofiq 
+179,179,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,“Farrux export lux” MCHJ,2025-04-10,2025-04-10,2025-05-12,Muvofiq 
+180,180,Bezin (Yoqilg‘i) 92-95-AI,Bezin (Yoqilg‘i) 92-95-AI,“SHerzot S” MCHJ,2025-04-10,2025-04-10,2025-05-12,Muvofiq 
+181,181,Paxta yog`i,"ARDOR 
+Paxta yog`i","""Sifat Savdo Grand"" MCHJ",2025-03-28,2025-03-28,2025-04-17,Muvofiq emas
+182,182,Sosiska,Delikate,Bek-Ota fermer xo‘jaligi,2025-03-28,2025-03-28,2025-04-17,Muvofiq emas
+183,183,Un oliy navli,NURLI NAN ,"""Golden grain business group"" MCHJ",2025-03-26,2025-03-26,2025-04-08,Muvofiq emas
+184,184,Un 1-navli,Navoiy 1-navli bug‘doy uni,"""Navoiydonmahsulotlari"" AJ",2025-03-26,2025-03-26,2025-04-08,Muvofiq emas
+185,185,Kalbasa,Doktorskaya,"""Baxt va omad gulshani"" MCHJ",2025-03-26,2025-03-26,2025-04-08,Muvofiq emas
+186,186,Kolbasa,"""Iftor""","""Blagorabbit"" MCHJ",2025-03-27,2025-03-27,2025-04-05,Muvofiq 
+187,187,Kolbasa,"""Rizq""","""Blagorabbit"" MCHJ",2025-03-27,2025-03-27,2025-04-05,Muvofiq 
+188,188,Indeyka ,"""Sevimli Indeyka""","""Sardor go‘sht mahsulotlari"" X/K",2025-03-27,2025-03-27,2025-04-05,Muvofiq 
+189,189,Metal prokat,almatura 18mm,"""Imomali qurilish stroy"" MCHJ",2025-04-24,2025-04-24,jarayonda,Muvofiq emas
+190,190,Metal prokat,almatura 18mm,"""O‘zmetkombinat"" AJ",2025-04-24,2025-04-24,jarayonda,Muvofiq emas
+191,191,sement,Karakalpak sement ultra 450,"""Karakalpak sement"" MCHJ QK",2025-04-24,2025-04-24,jarayonda,jarayonda
+192,192,Sement,"“Septem cement” Ekstra 550+, ",“Karakalpak sement” MChJ QK,2025-05-02,2025-05-02,jarayonda,jarayonda
+193,193,Sement,“Portland cement CONCH” ,“Toshkent conch cement” MChJ QK ,2025-05-02,2025-05-02,jarayonda,jarayonda
+194,194,“Flavis” lemonade,"“Flavis” lemonade 1,25 l",“Family Group” MChJ QK,2025-05-02,2025-05-02,jarayonda,jarayonda
+195,195,“Adrenalin rush” ,"“Adrenalin rush” 0,449 ",“International Beverages Tashkent” MChJ QK ,2025-05-02,2025-05-02,jarayonda,jarayonda
+196,196,“Anor” gazlangan ichimlik,“Anor” gazlangan ichimligi 2 l,“Maxi Original Group” MChJ ,2025-05-02,2025-05-02,jarayonda,jarayonda
+197,197,AI-92 avtobenzin,-,Moxsar gold MCHJ,-,-,Mos kelmaydi,Muvofiq emas
+198,198,AI-80 avtobenzin,-,Moxsar gold MCHJ,-,-,muvofiq,Muvofiq 
+199,199,AI-80 avtobenzin,-,"""Petrollers"" MCHJ",-,-,muvofiq,Muvofiq 
+200,200,AI-92 avtobenzin,-,"""Petrollers"" MCHJ",-,-,Mos kelmaydi,Muvofiq emas
+201,201,AI-95 avtobenzin,-,"""Petrollers"" MCHJ",-,-,Mos kelmaydi,Muvofiq emas
+202,202,sement,-,"""Nur qurilish savdo"" X/K",-,-,jarayonda,jarayonda
+203,203,Armatura,-,"""Technobusiness lux"" MCHJ",-,-,jarayonda,jarayonda
+204,204,Chips kartoshka kabob ta'mli,"""CHEEPS"" ","""EAST WEST IN VEST"" QK MCHJ",2025-04-30,2025-04-30,2025-05-12,Muvofiq 
+205,205,Ketchup mahsuloti,KETCHUP shashlichniy ostriy,"""IO MAX PLUS"" MCHJ",2025-04-30,2025-04-30,2025-05-12,Muvofiq 
+206,206,Mayonez mahsuloti,"""MILTER"" mayonez provansal","""TOP OIL"" MCHJ",2025-04-30,2025-04-30,2025-05-12,Muvofiq 
+207,207,Lapsha tez tayyorlanadigan yarim tayyor mahsulot,"""MAC CALDO"" lapsha","""BRADJUS"" MCHJ",2025-04-30,2025-04-30,2025-05-12,Muvofiq 
+208,208,Ekstrudisiya qilingan smetana ta'mli Suhariklar,"""XRUS Team"" suxariki smetan","""PEPSICO HOLDINGS TOSHKENT"" XK MCHJ",2025-04-30,2025-04-30,2025-05-12,Muvofiq 
+209,209,Quruq Sut,"""Krima""","""CETRAL ASIA DISTRIBUTION""",2025-04-29,2025-04-29,2025-04-05,Muvofiq 
+210,210,Lavash xamiri,"""Armiyanskiy Lavash""","""Media Lider XK""",2025-04-29,2025-04-29,2025-04-05,Muvofiq 
+211,211,Yogurt  ,"""Lakte Sof Yogurt""","""Loktalis Sentrol AZIYA""",2025-04-29,2025-04-29,2025-04-05,Muvofiq 
+212,212,Saryog‘,"""Laktel""","""Laktalis Agro MCHJ""",2025-04-29,2025-04-29,2025-04-05,Muvofiq 
+213,213,Chuchvara Yarim tayyor maxsuloti,"""Xonim onam""","""SHerotan OK""",2025-04-29,2025-04-29,2025-04-05,Muvofiq 
+214,214,Brinza Sut Maxsuloti,"""Sadaf sut smons""","""Sadf Sut OK""",2025-04-29,2025-04-29,2025-04-05,Muvofiq 
+215,215,Qandolat,FARTUS vafliklubnikaco slivnali,"""DREAM WORD PLATINUM""MCHJ",2025-04-15,2025-04-15,2025-04-18,Muvofiq emas
+216,216,Qandolat,"""ALPY karamel"" konfet 500 gr.","""DREAM WORD PLATINUM""MCHJ",2025-04-15,2025-04-15,2025-04-18,Muvofiq emas
+217,217,O‘simlik yog‘i,Rossiyskoye zoloto,"""PET AGRO OIL"" MCHJ",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+218,218,Mayonez,"""Milter""",“TOP OIL” MCHJ QK,2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+219,219,Ketchup,"""MOHAPX""","""MONARX PRODUCTS""MCHJ",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+220,220,Yogurt,BIO SUT,"""BIO SUT""MCHJ",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+221,221,chips,Toretto,"""Star Snack""MChJ",2025-02-21,2025-02-21,2025-02-27,Muvofiq 
+222,222,suli yormasi,kundalik ro'zg'or,"""Brand Factory"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+223,223,perlovka yormasi,kundalik ro'zg'or,"""Brand Factory"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+224,224,un,korona,-,2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+225,225,gazli ichimliklar,Fensi,"""Family Group"" MCHJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+226,226,xamir,Adnan,"""Frozen foods"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+227,227,chuchvara,derevenskiye pel’meni,"""Big go gold business"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+228,228,konserva,DSR,"""Matimeks Fin Group""MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+229,229,konserva,Samara Food,"""Samara max business""MChj",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+230,230,tuzlama,Samara Food,"""Samara max business""MChj",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+231,231,tuzlama,Yulduz,"""Gulbahor Yulduz omad""CHP",2025-03-27,2025-03-27,2025-04-01,Muvofiq 
+232,232,tuz,Kafolat,"""Toshkent Tuz"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq emas
+233,233,tuz,Pokiza tuz,"""Pokiza tuz"" MChJ",2025-03-27,2025-03-27,2025-04-01,Muvofiq emas
+234,234,Dori vositalari,Snup 90mkg 15ml №1,"Xemomont d.o.o, CHernogoriya",2025-05-19,2025-05-19,jarayonda,jarayonda
+235,235,Dori vositalari,Ximotripsin 10mg fl №10,"OOO «Samson-Med» Rossiya, g. Sank-Peterburg Moskovskoye shosse, d. 13.",2025-05-19,2025-05-19,jarayonda,jarayonda
+236,236,Dori vositalari,Nijagara 100mg tab №4,Combitic Global Caplet PVT. LTD India,2025-05-19,2025-05-19,jarayonda,jarayonda
+237,237,Dori vositalari,Ambrobene 2ml №5,"Merkle GmbH, Germaniya",2025-05-19,2025-05-19,jarayonda,jarayonda
+238,238,Dori vositalari,Fezam 400mg+25mg kapsul №60,Balkanfarma-Dupnitsa AD Bolgariya,2025-05-19,2025-05-19,jarayonda,jarayonda
+239,239,Dori vositalari,Diprosalik maz 30g №1,"Organon Xeyst bv, Industriyepark 30, Xeyst-op-den-Berg, 2220, Belgiya",2025-05-19,2025-05-19,jarayonda,jarayonda
+240,240,Dori vositalari,Elokom Krem 15g №1,"Organon Xeyst bv, Industriyepark 30, Xeyst-op-den-Berg, 2220, Belgiya",2025-05-19,2025-05-19,jarayonda,jarayonda
+241,241,Futsis 150 mg(dori),-,Kusum Healthcare LTD,2025-05-30,2025-05-30,jarayonda,jarayonda
+242,242,Neyromid 20 mg (dori),-,Olaynfarm MCHJ,2025-05-30,2025-05-30,jarayonda,jarayonda
+243,243,Noofen 250 mg (dori),-,Olaynfarm MCHJ,2025-05-30,2025-05-30,jarayonda,jarayonda
+244,244,Arbidol maksimum (dori),-,"""Farmstandart lekarstva"" MCHJ",2025-05-30,2025-05-30,jarayonda,jarayonda
+245,245,"Naftizin 0,1% 15 ml (dori)",-,"""Slavyanskaya apteka"" MCHJ",2025-05-30,2025-05-30,jarayonda,jarayonda
+246,246,Yarim tayor mahsulot “Manti”,“Manti Damashniye” ,Qo‘qon shahar Navbaxor ko‘chasi 53-uy,2025-04-09,2025-04-09,2025-04-09,Muvofiq 
+247,247,Konditer mahsulotlar,"Konditer mahsulotlari ""pechene"" ",“Fergana Istiqlol Group” MCHJ,2025-04-09,2025-04-09,2025-04-09,Muvofiq 
+248,248,Konditer mahsulotlar,"Konditer mahsulotlari ""Napalyon pirojniy"" ",“Fergana Istiqlol Group” MCHJ,2025-04-09,2025-04-09,2025-04-09,Muvofiq 
+249,249,Sement mahsuloti,"PROFI 450 SEM II/V-K(P-I) 32,5 H sement mahsulotini ","""Quvasoysement"" AJ",2025-05-02,2025-05-02,-,jarayonda
+250,250,Elektro texnika mahsulotlari (elektr choynak),(AYUBA Elektr choynak) ,"""MEGA GLOBAL"" MCHj",2025-05-08,2025-05-08,-,jarayonda
+251,251,Dori vositalari,Amoksil tabletka 500 mg,PAO Kiyevmedpreparat Ukraina,2025-05-19,2025-05-19,-,jarayonda
+252,252,Sistema infuzionnaya IS-Va-1 №1,Bir marotaba qoʻllanidigan infusion sistemasi,Zhejiang Huafu Medical Equipment (Xiitoy Xalq Respublikasi),2025-05-22,2025-05-22,-,jarayonda
+253,253,Eutiroks 100mkg 100 ta tabletki,Eutiroks 100 mkg tabletkasi,"“Merk Xelskea KGaA,”., Germaniya",2025-05-22,2025-05-22,-,jarayonda
+254,254,Foliyevaya kislota 1mg №50 tab,Foliyevaya kislota 1mg tabletkasi,"OAO “Borisovskiy zavod meditsinskix preparatov”, Belarusiya Respublikasi",2025-05-22,2025-05-22,-,jarayonda
+255,255,Nitroksolin 50mg №50 tab,Nitroksolin 50mg tabletkasi,"OAO ""Irbitskiy ximfarmzavod"" Rossiya federasiyasi",2025-05-22,2025-05-22,-,jarayonda
+256,256,Insufor 1000mg №30 tab,Insufor 1000mg tabletkasi,"“Insufar Laboratoris Ilachlaro` Limited Shirketi”
+Turkiya davlati",2025-05-22,2025-05-22,-,jarayonda
+257,257,Klodifen 5 % 45 g gel,Klodifen 5 % 45 gel,Uorld Meditsin Ilach San.Ve Tidj.A.Sh.Turkiya davlati,2025-05-22,2025-05-22,-,jarayonda
+258,258,Sinupret Forte tabletka 20 ta,Sinupret Forte  tabletkasi,Bionorika SE Germaniya federasiyasi,2025-05-22,2025-05-22,-,jarayonda
+259,259,"Varfarin Shtada 2,5 mg №100 ta tabletka","Varfarin Shtada 2,5 mg tabletkasi","Orifarm Manufekchuring Poland Sp.
+Z o.o., Polsha davlati",2025-05-22,2025-05-22,-,jarayonda
+260,260,Zilt 75 mg №28 tab,Zilt 75 mg  tabletkasi,"KRKA d.d. NOVO MESTO., Polsha davlati",2025-05-22,2025-05-22,-,jarayonda
+261,261,Ugol Aktivirovanniy 250 mg tabletki 10 ta,Aktivlashtirilgan ko‘mir   tabletkasi,OAO “BIOTERRA” Belorussiya Respublikasi,2025-05-22,2025-05-22,-,jarayonda
+262,262,Dori vositasi,Paratseiamol 500 mg tab №10,Irbitskiy Ximfarmzavod,2025-05-14,2025-05-14,jarayonda,jarayonda
+263,263,Dori vositasi,Piratsetam 200 mg kap № 60,Rivulet Vyetnam,2025-05-14,2025-05-14,jarayonda,jarayonda
+264,264,Dori vositasi,Ripronat 100 mg 5ml amp №10,Uorld Turkiya,2025-05-14,2025-05-14,jarayonda,jarayonda
+265,265,Dori vositasi,Omeprazol kap 20 mg № 10,Avantika Indiya,2025-05-14,2025-05-14,jarayonda,jarayonda
+266,266,Dori vositasi,Serukal tab 10 mg № 50,Teva Xarvatiya,2025-05-14,2025-05-14,jarayonda,jarayonda
+267,267,Dori vositasi,Nijagara long last tab №4,Kombitik Global Kaplet PVT LTD Indiya,2025-05-14,2025-05-14,jarayonda,jarayonda
+268,268,Dori vositasi,Fezam 400mg+25 mg kaap № 60,Teva Bolgariya,2025-05-14,2025-05-14,jarayonda,jarayonda
+269,269,Dori vositasi,Diprosalik maz 30 g № 1,Berlin Xemi Germaniya,2025-05-14,2025-05-14,jarayonda,jarayonda
+270,270,Dori vositasi,"Dermavayt 25g 0,05% №1",Dentafill plus O‘zbekiston,2025-05-14,2025-05-14,jarayonda,jarayonda
+271,271,Dori vositasi,"Vigantol-VFM 0,5mg 10 ml № 1",Offitsina Gruziya ,2025-05-14,2025-05-14,jarayonda,jarayonda
+272,272,Dori vositasi,Deksametazon 4mg 1 ml amp № 5,Krka Sloveniya,2025-05-14,2025-05-14,jarayonda,jarayonda
+273,273,Yaxna ichimlik,Xurust FEAM suxariki,"""DREAM WORD PLATINUM""MCHJ",2025-05-26,2025-05-26,2025-05-28,Muvofiq emas
+274,274,Go‘sht mahsuloti,Kolbosa Sarofros (Pokiza kolbosasi),"""DREAM WORD PLATINUM""MCHJ",2025-05-26,2025-05-26,2025-05-28,Muvofiq emas
+275,275,“Artel” mikrovolnovaya pech model 23MX39,ARTEL,"“ARTEL ELECTRONICS” MCHJ, ",2025-05-27,2025-05-27,2025-05-29,Muvofiq 
+276,276,“Samsung” mikrovolnovaya pech model ME88SUT,Samsung maishiy texnikasi import mahsulot,Samsung,2025-05-27,2025-05-27,2025-05-29,Muvofiq 
+277,277,“Panasonic” mikrovolnovaya pech model NN ST 342 MZPE ,“Panasonic” maishiy texnikasi import mahsulot,“Panasonic”,2025-05-27,2025-05-27,2025-05-29,Muvofiq 
+278,278,“Artel” elektr choynak model ART-KE-204,ARTEL,“ARTEL ELECTRONICS” MCHJ,2025-05-27,2025-05-27,2025-05-29,Muvofiq 
+279,279,Adresto elektr choynak model EKL-F340BG ,Adresto maishiy texnikasi import mahsulot,Adresto ,2025-05-27,2025-05-27,2025-05-29,Muvofiq 
+280,280,Adresto elektr choynak model EKL- F18B ,Adresto maishiy texnikasi import mahsulot,Adresto ,2025-05-27,2025-05-27,2025-05-29,Muvofiq 
+281,281,Bezin (Yoqilg‘i) 92-AI,Bezin (Yoqilg‘i) 92-AI,“Spitamin S” MCHJ,2025-04-10,2025-04-10,2025-05-12,Muvofiq 
+282,282,Bezin (Yoqilg‘i) 92-80-AI,Bezin (Yoqilg‘i) 92-80-AI,“Raximbobo” MCHJ,2025-04-08,2025-04-08,2025-05-12,Muvofiq 
+283,283,Bezin (Yoqilg‘i) 92-80-AI,Bezin (Yoqilg‘i) 92-80-AI,“Gulmira gaz oil” MCHJ,2025-04-08,2025-04-08,2025-05-12,Muvofiq 
+284,284,Bezin (Yoqilg‘i) 92-80-AI,Bezin (Yoqilg‘i) 92-80-AI,“Busines petrol” MCHJ,2025-04-08,2025-04-08,2025-05-12,Muvofiq 
+285,285,Bezin (Yoqilg‘i) 92-80-AI,Bezin (Yoqilg‘i) 92-80-AI,“Pirmamat bobo unversal” MCHJ,2025-04-09,2025-04-09,2025-05-12,Muvofiq 
+286,286,Bonu (konservalangan pomidor),konservalangan pomidor,Bonu konserva OK,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+287,287,"Puls (kuchli gazlangan, alkagolsiz ichimlik)","kuchli gazlangan, alkagolsiz ichimlik",Pulsar Group Breveri QK MCHJ,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+288,288,"Puls (kuchli gazlangan, alkagolsiz ichimlik)","kuchli gazlangan, alkagolsiz ichimlik",Pulsar Group Breveri QK MCHJ,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+289,289,Paxta yog‘i,Paxta yog‘i,Bobur Bexruz Omad savdo MCHJ,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+290,290,bolalar ozuqasi ,Nasha lubimaya kasha,Namagan Balajon savdo MCHJ,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+291,291,“Santal” , gazdanmaga suv ,Laktalos Agro MCHJ,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+292,292,“Spaysi” tomat ta’mi bilan javdar grenkilari,suxarit,SNACK LINE MCHJ,2025-04-17,2025-04-17,2025-05-10,Muvofiq 
+293,293,Zeleny chay,murakkab dog‘larga qarshi kir yuvush kukini,Yaks zilyoniy chay produkt MCHJ,2025-04-17,2025-04-17,2025-05-01,Muvofiq 
+294,294,Vikalina,Vikalina rusimli kiristl (kozoni),Diamond stel produkt MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+295,295,Burger,"""CHempinon- Sevinch""",-,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+296,296,Yog‘,Zig‘ir yog‘,Diyorbek Anvar omad OK ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+297,297,Vetchina ,kolbasa,Sifat Azizbek baraka MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+298,298,Armavirskaya,sasiska,Sotirov MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+299,299,Ot beka,Ot beka chuchvara,Frzen Feast MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+300,300,Un,Oltnin boshoq,Sam flour produkit MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+301,301,Molochniy-Den ,Kefir,-,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+302,302,Somsa.uz-testo,tayor xamir,Puf paster OK,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+303,303,Domashniy-pelmen ,Chuchvara,Solixa MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+304,304,Sir,pshloq,Maroqand MCHJ,2025-04-16,2025-04-16,2025-05-10,Muvofiq 
+305,305,kefir,katik,Perimulk vorks MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+306,306,smetana,smetana,Rahimov XK,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+307,307,yogurt,yogurt,Perimulk vorks MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+308,308, tvorog , tvorog ,Agro bravo MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+309,309, lavash ,yarim tayor maxsulot,Gold lavsh MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+310,310,Bon debut,saryog‘,Agro bravo MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+311,311, tvorog , tvorog ,Perimulk vorks MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+312,312, tvorog , tvorog ,Rahimov XK,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+313,313,Gold premum ,saryog‘,Muzmas savdo MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+314,314,yogurt,yogurt,Mirzo Mirfayz MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+315,315,kefir,katik,Agro bravo MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+316,316,smetana,smetana,Agro bravo MCHJ,2025-05-12,2025-05-12,2025-05-23,Muvofiq 
+317,317,Bolalar ozukkasi,UVELKA “Dobroye utro ovsyanaya kasha s malinoy” va UVELKA “Dobroye utro s klubnikoy i slivkami”,"""Resurs"" MChJ importer SAYoNAR MChJ                  ",2025-03-26,2025-03-26,2025-04-01,Muvofiq 
+318,318,Chips,“Lays smetana i zelen” 37 g ,"""Frito Ley Manifakturing"" MChJ                ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+319,319,Suxari,“Suxariki Flint pishloq ta’mi bilan” 60 g ,"""Snak Line "" MChJ                ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+320,320,Chips,“Pringles HOT & SPICY” 40 g ,"""Al Rimah Food Importation Co",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+321,321,Sososka,"Sosiska “SHERIN DELIKATESNIYE S SIROM” 0,842 kg ","""Salar meat product"" MCHJ",2025-02-24,2025-02-24,2025-03-05,Muvofiq emas
+322,322,Kolbasa,"Kolbasa “BEK CHESNOCHNAYA” 0,725 kg ","""Salar meat product"" MCHJ                ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+323,323,tuzlama,DEDOV OGOROD ogursi soleniye bochkoviye 680 gr ,"""Vkusniy produkt"" MChJ importer Balton trading (AZIA) MChJ XK         ",2025-02-24,2025-02-24,2025-03-05,Muvofiq 
+324,324,Energetik," FLASh UP ENERGY 0,33 l Pivovarenaya",Baltika MChJ importer Inter Food MChJ                  ,2025-03-26,2025-03-26,2025-04-01,Muvofiq 
+325,325,Suv,Santal artesian water gazlangan 1 l,"LACTALUS AGRO"" MChJ",2025-03-26,2025-03-26,2025-04-01,Muvofiq 
+326,326,Sement,CONCH sement,“QARSHI CONCH SEMENT” MCHJ,2025-03-26,2025-03-26,2025-04-01,Muvofiq 
+327,327,Dori,valsakor 160 mg tab №28 ,"Sloveniya, KRKA ",2025-03-26,2025-03-26,2025-04-01,Muvofiq 
+328,328,Dori,Sitramon tab,"Rossiya, OAO Irbitskiy ximfarmzavod ",2025-03-26,2025-03-26,2025-04-01,Muvofiq 
+329,329,Dori,Biseptol 480 5 ml №10 ,"Polsha , Polfarma AO  ",2025-03-26,2025-03-26,2025-04-01,Muvofiq emas
+330,330,Dori,Biseptol 980 mg tab №10 ,"Polsha , Polfarma AO  ",2025-04-30,2025-04-30,2025-05-05,Muvofiq 
+331,331,Dori,paratsetamol 500 mg tab №10 ,"Rossiya, Uralbiofarm OAO ",2025-04-30,2025-04-30,2025-05-05,Muvofiq 
+332,332,Dori,Dyufaston 10 mg tab №20 ,"Niderlandiya, Ebbot Biolodjikalz",2025-04-30,2025-04-30,2025-05-05,Muvofiq emas
+333,333,Dori,Nifedipin 10 mg tab №50 ,"Texnolog XAJ Ukraina, 20300, CHerkasskaya",2025-05-08,2025-05-08,2025-05-05,Muvofiq 
+334,334,Benzin,AI-92,-,2025-05-14,2025-05-14,-,jarayonda
+335,335,Tuz,Salina,Mezon tuzi XK,2025-03-06,2025-03-06,2025-03-16,Muvofiq 
+336,336,Tuz,Apaltuz,Araltuz AJ,2025-03-06,2025-03-06,2025-03-17,Muvofiq 
+337,337,Un,Altin Dan,Timur Savdo Invest MCHJ,2025-03-06,2025-03-06,2025-03-18,Muvofiq 
+338,338,Un,Turon,Diamante Group MCHJ,2025-03-06,2025-03-06,2025-03-19,Muvofiq 
+339,339,Un,Muka,Diamante Group MCHJ,2025-03-06,2025-03-06,2025-03-20,Muvofiq 
+340,340,Kolbasa,Rozmetov,Rozmetov ZM MCHJ,2025-03-06,2025-03-06,2025-03-21,Muvofiq 
+341,341,Kolbasa,Toxtaniyoz Ota,Toxtaniyoz Ota MCHJ,2025-03-06,2025-03-06,2025-03-22,Muvofiq 
+342,342,Kolbasa,Sherin ,Salar Mest Produktas,2025-03-06,2025-03-06,2025-03-23,Muvofiq 
+343,343,Non,TTZ daxasi,-,2025-03-06,2025-03-06,2025-03-24,Muvofiq 
+344,344,Non,Temir yol,Baxt XK,2025-03-06,2025-03-06,2025-03-25,Muvofiq 
+345,345,Non,Sergeli mavzesi,-,2025-03-06,2025-03-06,2025-03-26,Muvofiq 
+346,346,Sasiska,Baxt,Baxt XK,2025-03-06,2025-03-06,2025-03-27,Muvofiq 
+347,347,Portland sement,Bonus,“Namangan sement” MChJ,2025-04-23,2025-04-23,jarayonda,jarayonda
+348,348,Aroq,MAESTRO,QK “Navigul” MCHJ,2025-04-23,2025-04-23,jarayonda,jarayonda
+349,349,QORA MARVARID qizil uzum vino,QORA MARVARID,“Mehnat groop”MChJ,2025-04-23,2025-04-23,jarayonda,jarayonda
+350,350,Dori vositasi ,"Valskar 160 mg №28 tabletkasi,","«KRKA, Novo mesto»d.d Sloveniyada ishlab chiqarilgan",2025-05-16,2025-05-16,jarayonda,jarayonda
+351,351,Dori vositasi ,NOVO PASSIT 100 ml ichish uchun eritma,“Teva Czech industtrius” SIO Cheshskaya Respublika,2025-05-16,2025-05-16,jarayonda,jarayonda
+352,352,Dori vositasi ,"Noofenn 250 mg, 20 kapsulasi, ",«OLAYNFARM»AO Latviya,2025-05-16,2025-05-16,jarayonda,jarayonda
+353,353,armatura,armatura,-,2025-04-15,2025-04-15,2025-05-20,Muvofiq 
+354,354,"un ""MUKA""","un ""MUKA""",Kazakstan,2025-04-15,2025-04-15,2025-05-20,Muvofiq 
+355,355,"un ""Makiz""","un ""Makiz""",Kazakstan,2025-04-15,2025-04-15,2025-05-20,Muvofiq 
+356,356,Kolbasa,Kolbasa,-,2025-04-15,2025-04-15,2025-05-20,Muvofiq 
+357,357,Kolbasa,Kolbasa,-,2025-04-15,2025-04-15,2025-05-20,Muvofiq 
+358,358,Kefir,Kefir,Panamilk MCHJ,2025-05-14,2025-05-14,-,jarayonda
+359,359,Kaymak,Kaymak,Panamilk MCHJ,2025-05-14,2025-05-14,-,jarayonda
+360,360,Sut,Sut,Panamilk MCHJ,2025-05-14,2025-05-14,-,jarayonda
+361,361,Tan Ayran,Tan Ayran,Panamilk MCHJ,2025-05-14,2025-05-14,-,jarayonda
+362,362,Ursasan 250mg kapsula №10,Ursasan 250mg kapsula №11,-,2025-05-14,2025-05-14,-,jarayonda
+363,363,"Neyromidin 20 mg, №10 tabletki","Neyromidin 20 mg, №10 tabletki",-,2025-05-14,2025-05-14,-,jarayonda
+364,364,"Deksametazon rastvor dlya inyeksiy 4 mg/1 ml, №5 ampul","Deksametazon rastvor dlya inyeksiy 4 mg/1 ml, №5 ampul",-,2025-05-14,2025-05-14,-,jarayonda
+365,365,"Noofen 250 mg, №20 kapsul","Noofen 250 mg, №20 kapsul",-,2025-05-14,2025-05-14,-,jarayonda
+366,366,"Futsis 150 mg, №4 tabletki","Futsis 150 mg, №4 tabletki",-,2025-05-14,2025-05-14,-,jarayonda
+367,367,Arbidol maksimum №10 kapsul,Arbidol maksimum №10 kapsul,-,2025-05-14,2025-05-14,-,jarayonda
+368,368,"Piratsetam r-r 5 ml
+","Piratsetam r-r 5 ml
+",-,2025-05-14,2025-05-14,-,jarayonda
+369,369,Blender,ARTEL,ARTEL ELECTRONICS MChJ,2025-03-01,2025-03-01,2025-03-07,Muvofiq 
+370,370,Sharbat siqqich,ARTEL,ARTEL ELECTRONICS MChJ,2025-03-01,2025-03-01,2025-03-07,Muvofiq 
+371,371,Aralashtirgich,ARTEL,ARTEL ELECTRONICS MChJ,2025-03-01,2025-03-01,2025-03-07,Muvofiq 
+372,372,Chopper,ARTEL,ARTEL ELECTRONICS MChJ,2025-03-01,2025-03-01,2025-03-07,Muvofiq 
+373,373,Barbekan alkogolsiz ichimlik ,Coca-Cola,Coca-Cola Dubay,2025-05-01,2025-05-01,2025-05-05,Muvofiq emas
+374,374,Sement,Sement,RECO BREAD SEMENT MCHJ ,2025-05-12,2025-05-12,-,jarayonda
+375,375,Sement,Sement,RECO BREAD SEMENT MCHJ ,2025-05-12,2025-05-12,-,jarayonda
+376,376,Sement,Sement,ANDIJON WCC SEMENT MCHJ,2025-05-12,2025-05-12,-,jarayonda
+377,377,Dori vositasi,Dori vositasi (ASSIMIL rastvor  infuziy 250ml ),"“Wuhang Fuxing Biological Pharmaceutical Co., Ltd” ",2025-05-12,2025-05-12,-,jarayonda
+378,378,Dori vositasi,"Dori vositasi (Elsim 5ml №10 amp, infuzion eritma)",“BAYAN MEDICAL” MCHJ,2025-05-12,2025-05-12,-,jarayonda
+379,379,Dori vositasi,Dori vositasi (Ursosan kapsula 250 mg ),“Pro Med Cs Praga A.J” ,2025-05-12,2025-05-12,-,jarayonda
+380,380,Dori vositasi,Dori vositasi (Deksametazon 4mg 1ml r-r ineksiya ),“KRKA Sloveniya” ,2025-05-12,2025-05-12,-,jarayonda
+381,381,Dori vositasi,"Dori vositasi (Noofen kapsula, 250mg )",“Olayn farm Latviya” ,2025-05-12,2025-05-12,-,jarayonda
+382,382,Dori vositasi ,URSOSAN 250 mg,«Pro.MED.SS Praga» Chexiya Respublika,2025-05-16,2025-05-16,jarayonda,jarayonda
+383,383,Dori vositasi ,"SNUP 45 mkg doza sprey, 15 ml dori vositasi","«Xemomont»d.o.o Chernogoriya, Germaniya Shtadashtrasse-2-18",2025-05-16,2025-05-16,jarayonda,jarayonda
+384,384,Dori vositasi ," Aktovegin rastvor 40 mg/ml, 5 ampula po 5 ml",«Takeda Farmasyutikals»MChJ Rossiya,2025-05-16,2025-05-16,jarayonda,jarayonda
+385,385,Dori vositasi ,URSOSAN 250 mg №50 tabletkasi,"«Pro.MED.SS Praga» Cheshskaya Respublika, Chexiya",2025-05-16,2025-05-16,jarayonda,jarayonda
+386,386,Dori vositasi ,"SNUP 90 mkg doza sprey, 15 ml","«Xemomont»d.o.o Chernogoriya, Germaniya Shtadashtrasse-2-18da ishlab chiqarilgan ",2025-05-16,2025-05-16,jarayonda,jarayonda
+387,387,Dori vositasi ,Neyromidin 20 mg tabletkasi,«OLAYNFARM»AO Latviya,2025-05-16,2025-05-16,jarayonda,jarayonda
+388,388,Dori vositasi ,"Nazivin 10 ml 0,05% Sprey dori",«Sofarimeks-Industriya Kimika Farmasuetika» SA Portugaliya,2025-05-16,2025-05-16,jarayonda,jarayonda
+389,389,Makaron,Oltin makon,-,2025-06-04,2025-06-04,-,jarayonda
+390,390,Sement,"conch SEM II /A-I 42,5N, 1/50kg",OHANGARONSEMENT,2025-06-05,2025-06-05,2025-06-05,Muvofiq emas
+391,391,Sement,"conch SEM II /A-I 32,5N, 1/50kg",OHANGARONSEMENT,2025-06-05,2025-06-05,-,jarayonda
+392,392,Metal prokat,Armatura prokat -F14,Qo'qon erkin iqtisodiy sanoat zonasi,2025-06-05,2025-06-05,-,jarayonda
+393,393,Chips mahsuloti,Chips mahsuloti,EAST-WEST INVEST MCHJ,2025-06-18,2025-06-18,-,jarayonda
+394,394,Dori vositalari,Gidrokarbonat natriy 4%,OOO Yuriya-Farm Ukraina,2025-05-19,2025-05-19,-,jarayonda
+395,395,Dori vositalari,Parasetamol 500 mg tabletka,OAO UralBioFarm Rossiya,2025-05-19,2025-05-19,-,jarayonda
+396,396,Dori vositalari,Piratsetam Ampula 5 ml,OOO Deko Kompaniya Rossiyskaya Federatsiya,2025-05-19,2025-05-19,-,jarayonda
+397,397,Dori vositalari,Omez 40 mg kapsula,Pvt. Ltd. Combitic Global Caplet Indiya,2025-05-19,2025-05-19,-,jarayonda
+398,398,Spirtli ichimliklar,Kristal ICE nomli aroq,"""Mastona"" AJ",2025-06-12,2025-06-12,-,jarayonda
+399,399,Spirtli ichimliklar,WINE GARDEN oq yarimshirin vino ,"""Fergana Frenche"" MCHj",2025-06-12,2025-06-12,-,jarayonda
+400,400,Tamaki mahsulotlari,KENT mix,"""UZBAT"" AJ",2025-06-12,2025-06-12,-,jarayonda
+401,401,Dori vositasi,Adaptol  kaps 300 mg,-,2025-05-14,2025-05-14,-,jarayonda
+402,402,Dori vositasi,Siprolet tabletka  500 mg,-,2025-05-14,2025-05-14,-,jarayonda
+403,403,Dori vositasi,Valsakor tabletka 160 mg,-,2025-05-14,2025-05-14,-,jarayonda
+404,404,Dori vositasi,Kalsiy Giletserofosfat tabletka  200mg,-,2025-05-14,2025-05-14,-,jarayonda
+405,405,Dori vositasi,Neyromidin tabletka 20mg,-,2025-05-14,2025-05-14,-,jarayonda
+406,406,Dori vositasi,Pirasetam tabletka 200mg   ,-,2025-05-14,2025-05-14,-,jarayonda
+407,407,Dori vositasi,Aktovegin  5 ml ampula,-,2025-05-14,2025-05-14,-,jarayonda
+408,408,Dori vositasi,Aktovegin  tabletka,-,2025-05-14,2025-05-14,-,jarayonda
+409,409,Dori vositasi,Siprolet tabletka  500 mg,-,2025-05-14,2025-05-14,-,jarayonda
+410,410,Dori vositasi,Karinfor tabletka 10 mg,-,2025-05-14,2025-05-14,-,jarayonda
+411,411,Yogurt,Danone,Danone MCHJ,2025-01-30,2025-01-30,-,Muvofiq
+412,412,Кондитер маҳсулоти,"Tap-Tatti""","YTT “Tanirbergenova Janar Abiljanovna""",2025-01-31,2025-01-31,2025-02-17,Muvofiq emas
+413,413,“Mayonez” mahsuloti,“Milter”,“ТOP OIL” MCHJ ,2025-02-21,2025-02-21,2025-02-03,Muvofiq
+414,414,“Ketchup” mahsuloti,"""Ketchup"" ",“ТOP OIL” MCHJ ,2025-02-21,2025-02-21,2025-02-03,Muvofiq
+415,415,Минерал ичимлик суви ,(Nestle),"""Hidrolife Bottlers"" komponiya",2025-06-10,2025-06-10,2025-06-13,Muvofiq
+416,416,Энергетик ичимлик,"Garell, FLASH","""PIG"" MCHJ",2025-06-10,2025-06-10,2025-06-13,Muvofiq
+417,417,Osh tuzi,“FAYZ”,“Marg'ilon Elit Tuz” MChJ ,2025-01-28,2025-01-28,2025-02-03,Muvofiq
+418,418,“Smetana” mahsuloti,“VODIY SOF SUT”,“VODIY SOF SUT” OK,2025-01-31,2025-01-31,2025-02-03,Muvofiq emas
+419,419,“Smetana” mahsuloti,“Toshkent” Smetana,“QUBBO MILK KREAM” MCHJ,2025-01-31,2025-01-31,2025-02-03,Muvofiq emas
+420,420,"""Qatiq""  mahsuloti",“Toshkent” Qatiq,“QUBBO MILK KREAM” MCHJ,2025-01-31,2025-01-31,2025-02-03,Muvofiq emas
+421,421,"""Kolbasa""","""ALOHIDA""","""ALOHIDA GО‘SHT MAHSULOT"" MCHJ ",2025-02-12,2025-02-12,2025-03-11,Muvofiq emas
+422,422,"
+""Tomat pastasi""","""DIRAN""","""BUILDER TRADE"" XK",2025-02-12,2025-02-12,2025-03-11,Muvofiq emas
+423,423," ""Бензин"" "," ""Бензин"" АИ 80",“OLOVIDDIN AYOQSH-5”MCHJ,2025-02-18,2025-02-18,2025-02-19,Muvofiq
+424,424," ""Бензин"" "," ""Бензин"" АИ 92",“OLOVIDDIN AYOQSH-5”MCHJ,2025-02-18,2025-02-18,2025-02-19,Muvofiq
+425,425,"""Kо‘mir"" import","""Kо‘mir"" BCSH","""BLECK GOLD VALLY""",2025-02-28,2025-02-28,2025-02-28,Muvofiq
+426,426,"""Metal prokat""",Armatura,"""Namangan metolurgiya zovodi""",2025-03-24,2025-03-24,2025-05-05,Muvofiq
+427,427,Kireshka maxsuloti,"""Klass"" nomli kireshka maxsuloti","""Fayz Don"" O/K",2025-04-09,2025-04-09,2025-04-09,Muvofiq
+428,428,Chips maxsuloti,“Pikachu” nomli chips mahsuloti,Toshloq tumani Furqat MFY,2025-04-09,2025-04-09,2025-04-09,Muvofiq
+429,429,Osh tuzi,"""Roxat""osh tuzi","""Salt Rohat Bags"" MCHJ",2025-04-09,2025-04-09,2025-04-09,Muvofiq emas
+430,430,Yarim tayor mahsulot “Chuchvara”,“Shams” nomli chuchvara mahsuloti,“Shams” MCHJ,2025-04-09,2025-04-09,2025-04-09,Muvofiq
+431,431,Osh tuzi,“Gurlan tuz”,“SIFAT ISHONCH GAROVI” MChJ ,2025-02-11,2025-02-11,2025-02-17,Muvofiq emas
+432,432,Osh tuzi,“Voha”,“Voha sulfat biznes” MChJ ,2025-02-11,2025-02-11,2025-02-17,Muvofiq emas
+433,433,Osh tuzi ,Saodat osh tuzi 1 navli,"""Xonqa billur salt"" xk",2025-03-28,2025-03-28,2025-04-02,Muvofiq emas
+434,434,Osh tuzi ,Saodat osh tuzi extra navli,"""Xonqa billur salt"" xk",2025-03-28,2025-03-28,2025-04-02,Muvofiq emas
+435,435,Konserva ,objarennaya kilka,Galreya vkus mchj,2025-03-28,2025-03-28,2025-04-02,muvofiq
+436,436,energetik,Ginseng energy,"Afghan ed Pomegranate, Afghanistan",2025-03-28,2025-03-28,2025-04-02,muvofiq
+437,437,Sement,Qoraqalpaq sement,Qoraqalpaq sment + 550,2025-05-12,2025-05-12,2025-05-12,muvofiq
+438,438,Dori vositasi,Voltaren 75 mg/3ml,Novartis farma AG Shveysariya,2025-05-27,2025-05-27,2025-05-27,Muvofiq emas
+439,439,Dori vositasi,"Diazolin 0,1 №10 ",Farmak AJ Ukraina Kiev sh. Kirilovskaya 74,2025-05-27,2025-05-27,2025-05-27,muvofiq
+440,440,Dori vositasi,Shprits 5ml/ss,Health line MCHJ QK ,2025-05-27,2025-05-27,2025-05-27,muvofiq
+441,441,Dori vositasi,sistema,Optima Sobirjon MChJ ,2025-05-27,2025-05-27,2025-05-27,muvofiq
+442,442,Dori vositasi,Tagista 24 mg ,Nijfarm Rossiya Nijniy Novgorod Salganskaya ,2025-05-27,2025-05-27,2025-05-27,muvofiq
+443,443,Dori vositasi,"Spazmalgon 500 mg/2 mg/0,02 mg/ml 5 ml ",AO Sofarma Bolgariya Sofiya Ul Iliyenskoye,2025-05-27,2025-05-27,2025-05-27,muvofiq
+444,444,Dori vositasi,Bepanthen dekspantenol 30 g ,GP Grenzach Produktions GmbH,2025-05-27,2025-05-27,2025-05-27,muvofiq
+445,445,Dori vositasi,Nifedipin 10 mg № 50 ,Ozon Farm Rossiya Samarskaya obl Jigulevsk,2025-05-27,2025-05-27,2025-05-27,Muvofiq emas
+446,446,Dori vositasi,Sistema 25 ,Anhui Kngda Medical Products ColTD China,2025-05-27,2025-05-27,2025-05-27,muvofiq
+447,447,Yarim tayyor mahsulot,Chuchvara,Xilola chuchvaralari,2025-06-30,2025-06-30,2025-06-30,jarayonda
+448,448,kandolat mahsulotlari,pryanik,Nafis dunyo to‘rtlari ok,2025-06-30,2025-06-30,2025-06-30,jarayonda
+449,449,sut va sut mahsulotlari,yogurt,milk xous mchj,2025-06-30,2025-06-30,2025-06-30,jarayonda
+450,450,krlishka,suxarik,Sanck line mchj,2025-06-30,2025-06-30,2025-06-30,jarayonda
+451,451,bolalar uchun ozuqa,tvorog,Detskoye ptaniye mchj,2025-06-30,2025-06-30,2025-06-30,jarayonda
+452,452,gazli salqin ichimliklar,onora suv,imir trade group mchj,2025-06-30,2025-06-30,2025-06-30,jarayonda

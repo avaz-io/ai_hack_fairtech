@@ -33,3 +33,6 @@ prices like "2 450 000" or "2,450,000", dates ISO or dd.mm.yyyy.
 - Wording: "signs of a violation", never "proven".
 
 - Commit messages: plain message only. Do NOT add "Co-Authored-By: Claude" or "Generated with Claude Code" lines.
+- Commit locally after each step, but NEVER run `git push` unless I explicitly say "push now".
+- Commit messages: plain message only, no "Co-Authored-By: Claude" or "Generated with Claude Code" lines.
+- Open data from raqobat.gov.uz (data.egov.uz) lives in data/open/. Simulated shops are only for demonstrating detection.
