@@ -127,6 +127,18 @@ TEXTS: dict[str, dict[str, str]] = {
               "ko'rib chiqing.",
         "ru": "Серьёзный случай: рейтинг доверия {score}/100 — ниже {threshold}. Рассмотрите возбуждение дела.",
         "en": "Serious case: the trust score is {score}/100, below {threshold}. Consider opening a case."},
+    "alert.response_due": {"uz": "Javob muddati: {due} gacha", "ru": "Срок ответа: до {due}",
+                           "en": "Response due by {due}"},
+    "alert.deadline_passed": {"uz": "Muddat o'tdi: {due} gacha javob berilmadi",
+                              "ru": "Срок истёк: ответа не было до {due}",
+                              "en": "Deadline passed: no response by {due}"},
+    "alert.error.deadline_not_passed": {
+        "uz": "{id}: korxonaning javob muddati hali tugamagan ({due} gacha). Keyingi bosqichga javobdan keyin yoki "
+              "muddat o'tgach o'tkazish mumkin.",
+        "ru": "{id}: срок ответа организации ещё не истёк (до {due}). Передать на следующий этап можно после ответа "
+              "или по истечении срока.",
+        "en": "{id}: the business's response deadline has not passed yet (due by {due}). Escalate after it responds "
+              "or after the deadline."},
     "alert.error.unknown_id": {"uz": "{id} ogohlantirishi topilmadi.", "ru": "Уведомление {id} не найдено.",
                                "en": "Alert {id} not found."},
     "alert.error.bad_status": {

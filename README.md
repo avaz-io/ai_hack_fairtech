@@ -40,7 +40,8 @@ python train.py                   # generates data/train + data/test, trains loc
 - `trust.py` — per-business trust score (0–100) from the final combined risk (rules + model) of its promotions,
   with time decay (full weight for 30 days, then down to 25% at 180 days)
 - `alerts.py` — `data/alerts.json`: one alert per rule-backed promotion (Committee + business), trust-threshold
-  alerts and model-only review items (Committee only); status workflow with checks
+  alerts and model-only review items (Committee only); status workflow with checks; an alert unanswered
+  `BUSINESS_RESPONSE_DAYS` (10) days after sending shows "deadline passed" and may be escalated
 - `ml.py`, `train.py` — local scikit-learn models (fair price, fake-discount classifier, IsolationForest);
   metrics in `models/report.md` (simulated data)
 - `evaluate.py` — comparison with `demo_truth.csv`

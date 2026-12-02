@@ -9,7 +9,8 @@
 Three kinds:
 - promotion  one per promotion that counts toward the trust score (signs of a violation and a rule fired).
              For the Committee and, once sent, the business:
-             new -> sent_to_business -> business_responded -> closed | escalated
+             new -> sent_to_business -> business_responded -> closed | escalated; left unanswered past its
+             response deadline (C.BUSINESS_RESPONSE_DAYS after sending) it may also go sent_to_business -> escalated
 - review     the model alone flagged a promotion (no rule fired): nothing goes to the business and its trust
              score does not change; a Committee officer decides: new -> closed | escalated
 - trust      Committee only: the business's trust score (with time decay) is below a C.TRUST_THRESHOLDS threshold
@@ -24,7 +25,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -44,7 +45,8 @@ TRANSITIONS = {
     "send_to_business": {"promotion": ("new",)},
     "respond": {"promotion": ("sent_to_business",)},
     "close": {"promotion": ("business_responded",), "review": ("new",), "trust": ("new",)},
-    "escalate": {"promotion": ("business_responded",), "review": ("new",), "trust": ("new",)},
+    # from sent_to_business only once the response deadline has passed (checked in _act)
+    "escalate": {"promotion": ("business_responded", "sent_to_business"), "review": ("new",), "trust": ("new",)},
 }
 RESULT = {"send_to_business": "sent_to_business", "respond": "business_responded", "close": "closed",
           "escalate": "escalated"}
@@ -206,6 +208,22 @@ def build(data_dir=None, path=None) -> tuple[dict, dict, pd.DataFrame]:
 
 
 # ---------------------------------------------------------------- actions (with status checks)
+def response_due(a: dict) -> date | None:
+    """Last day the business may answer a sent promotion alert: stored when sent (else derived from the history)."""
+    if a.get("response_due"):
+        return date.fromisoformat(a["response_due"])
+    sent = [h["at"] for h in a.get("history", []) if h["status"] == "sent_to_business"]
+    return datetime.fromisoformat(sent[-1]).date() + timedelta(days=C.BUSINESS_RESPONSE_DAYS) if sent else None
+
+
+def deadline_passed(a: dict, today: date | None = None) -> bool:
+    """Sent to the business and still unanswered after its response deadline (the due day itself still counts)."""
+    due = response_due(a)
+    if a.get("status") != "sent_to_business" or due is None:
+        return False
+    return (today or datetime.now().astimezone().date()) > due
+
+
 def _act(action: str, alert_id: str, path=None, text: str | None = None) -> dict:
     path = Path(path) if path else C.ALERTS_JSON
     doc = load_alerts(path)
@@ -217,16 +235,25 @@ def _act(action: str, alert_id: str, path=None, text: str | None = None) -> dict
         raise AlertError("committee_only", id=alert_id)
     if a["status"] not in allowed:
         raise AlertError("bad_status", id=alert_id, status=a["status"], allowed=allowed)
+    if action == "escalate" and a["status"] == "sent_to_business" and not deadline_passed(a):
+        due = response_due(a)
+        raise AlertError("deadline_not_passed", id=alert_id, due=due.isoformat() if due else "-")
     text = (text or "").strip()
     if action == "respond" and not text:
         raise AlertError("empty_response", id=alert_id)
-    now = _now()
-    if action == "respond":
+    now, extra = _now(), {}
+    if action == "send_to_business":
+        due = datetime.fromisoformat(now).date() + timedelta(days=C.BUSINESS_RESPONSE_DAYS)
+        a["response_due"] = due.isoformat()       # fixed when sent: a later config change does not move it
+    elif action == "respond":
         a["business_response"] = text
     elif action in ("close", "escalate"):
         a["committee_note"] = text
+        if a["status"] == "sent_to_business":     # only escalate gets here: no answer by the deadline
+            extra["reason"] = "no_response_by_deadline"
     a.update(status=RESULT[action], updated_at=now)
-    a["history"].append({"at": now, "status": a["status"], "by": ACTOR[action], **({"text": text} if text else {})})
+    a["history"].append({"at": now, "status": a["status"], "by": ACTOR[action], **extra,
+                         **({"text": text} if text else {})})
     save_alerts(doc, path)
     return a
 
@@ -247,7 +274,7 @@ def close(alert_id: str, note: str, path=None) -> dict:
 
 
 def escalate(alert_id: str, note: str, path=None) -> dict:
-    """Committee escalates; allowed from the same statuses as close."""
+    """Committee escalates: as close, plus a promotion alert left unanswered past its response deadline."""
     return _act("escalate", alert_id, path, note)
 
 
@@ -268,6 +295,10 @@ def _money(v) -> str:
 
 def print_alert(a: dict, lang: str = "en") -> None:
     kind, status = i18n.t(f"alert.kind.{a['kind']}", lang), i18n.t(f"alert.status.{a['status']}", lang)
+    due = response_due(a) if a["status"] == "sent_to_business" else None
+    if due:
+        status += " | " + i18n.t("alert.deadline_passed" if deadline_passed(a) else "alert.response_due", lang,
+                                 due=due.isoformat())
     if a["kind"] == "trust":
         print(f"  {a['id']}  [{kind} | {status}]  "
               + i18n.t(f"threshold.{a['band']}", lang, score=a["trust_score"], threshold=a["threshold"])
@@ -311,6 +342,11 @@ def report(doc: dict, stats: dict, tr: pd.DataFrame, path: Path, focus: str | No
     per_status["total"] = per_status.sum(axis=1)
     print("\nalerts per status:")
     print(per_status.to_string())
+    sent = [a for a in alerts if a["status"] == "sent_to_business"]
+    if sent:
+        late = [a["id"] for a in sent if deadline_passed(a)]
+        print(f"sent to the business: {len(sent)}; no answer within {C.BUSINESS_RESPONSE_DAYS} days "
+              f"(deadline passed, may be escalated): {', '.join(late) or '-'}")
 
     stir = focus or tr.stir.iloc[0]
     row = tr[tr.stir == stir].iloc[0]

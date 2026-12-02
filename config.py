@@ -127,6 +127,8 @@ TRUST_DECAY_MIN_WEIGHT = 0.25
 
 # --- Alerts (alerts.py) ---------------------------------------------------------
 ALERTS_JSON = DATA_DIR / "alerts.json"
+BUSINESS_RESPONSE_DAYS = 10    # calendar days the business has to answer a sent promotion alert (the due day
+                               # included); after that the Committee may escalate it without an answer
 # Committee alert when a business's trust score (with decay) is below a threshold; most severe first
 TRUST_THRESHOLDS = [(30, "serious_case"), (50, "inspection"), (70, "warning")]
 
