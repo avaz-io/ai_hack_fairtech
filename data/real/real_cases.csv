@@ -1,0 +1,12 @@
+shop,sku_id,name,date,price,old_price,claimed_pct,min30_observed,min30_date,obs_in_window,url,old_above_min30_pct,real_change_vs_min30_pct
+openshop,openshop-25324,"Беспроводные наушники Blackview AirBuds 1, Черный",2026-12-03,149000.0,200000.0,25.5,149000.0,2026-11-11,1,https://openshop.uz/shop/product/25324-simsiz-quloqchin-blackview-airbuds-1-qora?lang=ru,34.2,0.0
+openshop,openshop-14203,Aqlli soat Blackview X5 47mm 6931548307167,2026-03-10,299000.0,391000.0,23.5,299000.0,2026-02-11,1,https://openshop.uz/shop/product/14203-aqlli-soat-huawei-fit-3-black,30.8,0.0
+openshop,openshop-54618,"Наушник Sony WI - C310, Черный",2026-01-24,428000.0,487000.0,12.1,428000.0,2026-01-23,1,https://openshop.uz/shop/product/54618-quloqchin-sony-wi-c310-qora?lang=ru,13.8,0.0
+openshop,openshop-54618,"Quloqchin Sony WI - C310, Qora",2026-02-06,428000.0,487000.0,12.1,428000.0,2026-01-23,2,https://openshop.uz/shop/product/54618-naushnik-sony-wi-c310-chernyy,13.8,0.0
+openshop,openshop-54278,"Earphone Sony WI - C100, White",2025-10-12,348000.0,373000.0,6.7,348000.0,2025-10-07,1,https://openshop.uz/shop/product/54278-quloqchin-sony-wi-c100-oq?lang=en,7.2,0.0
+openshop,openshop-54275,"Quloqchin Sony WI - C100, Qora",2026-04-13,348000.0,373000.0,6.7,348000.0,2026-04-11,1,https://openshop.uz/shop/product/54275-quloqchin-sony-wi-c100-qora,7.2,0.0
+openshop,openshop-54278,"Quloqchin Sony WI - C100, Oq",2025-12-11,348000.0,373000.0,6.7,348000.0,2025-11-19,1,https://openshop.uz/shop/product/54278-naushnik-sony-wi-c100-belyy?lang=uz,7.2,0.0
+openshop,openshop-47967,"Sovutgich LG GL-G372RQBB, Oq",2026-01-25,6476000.0,6845000.0,5.4,6476000.0,2026-01-14,1,https://openshop.uz/shop/product/47967-muzlatgich-lg-gl-g372rqbb-oq?lang=uz,5.7,0.0
+openshop,openshop-47080,Холодильник LG GC-F689BLCM,2026-01-25,10750000.0,11365000.0,5.4,10750000.0,2026-01-23,1,https://openshop.uz/shop/product/47080-muzlatgich-lg-gc-f689blcm?lang=ru,5.7,0.0
+openshop,openshop-49460,Fridge LG GC-B414ELFM Silver,2026-05-11,11825000.0,12075000.0,2.1,11825000.0,2026-04-12,1,https://openshop.uz/shop/product/49460-muzlatgich-lg-gc-b414elfm-kumush?lang=en,2.1,0.0
+openshop,openshop-25324,Quloqchinlar Blackview TWS BT AirBuds 1 Qora (6931548306887),2025-12-11,139000.0,198000.0,29.8,198000.0,2025-11-17,1,https://openshop.uz/shop/product/25324-simsiz-naushnik-blackview-airbuds-1-black?lang=uz,0.0,-29.8
