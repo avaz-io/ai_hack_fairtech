@@ -1,0 +1,383 @@
+promo_id,retailer_stir,mxik,start,end,promo_start,scenario,label_class,underlying_class,legal_basis,gappy,is_fake,is_fake_clean
+P-000001,925978122,99982681882854025,2026-05-20,2026-06-03,2026-05-20,honest_discount,clean,clean,,False,False,False
+P-000002,925978122,99927932346678405,2026-03-16,2026-04-02,2026-03-16,honest_discount,clean,clean,,False,False,False
+P-000003,925978122,99953812016183739,2026-10-18,2026-10-31,2026-10-18,honest_small_saving,clean,clean,,False,False,False
+P-000004,925978122,99967809139772205,2026-05-09,2026-06-26,2026-06-18,honest_after_raise,clean,clean,,False,False,False
+P-000005,925978122,99915399920357863,2026-11-22,2026-11-28,2026-11-22,honest_discount,clean,clean,,False,False,False
+P-000006,925978122,99938979839901875,2026-04-10,2026-05-09,2026-04-10,honest_long,clean,clean,,False,False,False
+P-000007,925978122,99901140151359427,2026-06-09,2026-06-25,2026-06-09,honest_discount,clean,clean,,False,False,False
+P-000008,925978122,99910864752763134,2026-06-28,2026-07-12,2026-06-28,honest_discount,clean,clean,,False,True,False
+P-000009,996515381,99946866938077497,2026-03-23,2026-04-08,2026-03-23,honest_discount,clean,clean,,False,False,False
+P-000010,996515381,99904319455512877,2026-07-12,2026-07-30,2026-07-12,honest_small_saving,clean,clean,,False,False,False
+P-000011,996515381,99929092560335726,2026-05-07,2026-06-20,2026-06-11,cost_justified_raise,clean,clean,,False,False,False
+P-000012,996515381,99903438969528147,2026-03-11,2026-03-27,2026-03-11,honest_discount,clean,clean,,False,False,False
+P-000013,996515381,99929092560335726,2026-08-17,2026-08-21,2026-08-17,honest_discount,clean,clean,,False,False,False
+P-000014,996515381,99975028650264118,2026-05-15,2026-06-28,2026-06-22,cost_justified_raise,clean,clean,,False,False,False
+P-000015,996515381,99965328489725555,2026-08-24,2026-09-28,2026-08-24,honest_long,clean,clean,,False,False,False
+P-000016,996515381,99983518119898585,2026-08-12,2026-08-17,2026-08-12,honest_small_saving,clean,clean,,False,False,False
+P-000017,996515381,99976917094421051,2026-09-23,2026-10-03,2026-09-23,agri_exempt,clean,clean,VM-75 187-22 (2nd para): agricultural products exempt,False,False,False
+P-000018,996515381,99923562238895225,2026-08-05,2026-08-23,2026-08-05,honest_small_saving,clean,clean,,False,False,False
+P-000019,996515381,99955169941186044,2026-05-27,2026-06-06,2026-05-27,honest_discount,clean,clean,,False,False,False
+P-000020,996515381,99979097657554007,2026-06-11,2026-06-12,2026-06-11,expiring_clearance,clean,clean,,False,False,False
+P-000021,996515381,99993211321378331,2026-05-12,2026-05-16,2026-05-12,honest_discount,insufficient_data,clean,,True,False,False
+P-000022,996515381,99976359603851481,2026-08-31,2026-09-06,2026-08-31,honest_discount,clean,clean,,False,False,False
+P-000023,996515381,99941694959951597,2026-08-29,2026-09-03,2026-08-29,honest_discount,clean,clean,,False,False,False
+P-000024,996515381,99965542618555830,2026-06-09,2026-07-20,2026-07-14,honest_after_raise,clean,clean,,False,False,False
+P-000025,996515381,99996238651607861,2026-04-02,2026-05-23,2026-05-15,honest_after_raise,clean,clean,,False,False,False
+P-000026,982101791,99983518119898585,2026-05-30,2026-06-18,2026-05-30,honest_discount,clean,clean,,False,False,False
+P-000027,982101791,99975028650264118,2026-08-11,2026-08-27,2026-08-11,honest_small_saving,clean,clean,,False,False,False
+P-000028,987784155,99928447740260645,2026-03-19,2026-03-21,2026-03-19,expiring_clearance,clean,clean,,False,False,False
+P-000029,987784155,99942473956018662,2026-04-02,2026-04-11,2026-04-02,honest_label_rounding,clean,clean,,False,False,False
+P-000030,987784155,99929092560335726,2026-09-14,2026-09-25,2026-09-14,honest_discount,clean,clean,,False,False,False
+P-000031,987784155,99980366557973228,2026-03-10,2026-03-19,2026-03-10,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,True,True
+P-000032,987784155,99903801281424595,2026-04-22,2026-05-01,2026-04-22,honest_discount,clean,clean,,False,False,False
+P-000033,987784155,99912981734271055,2026-04-16,2026-04-27,2026-04-16,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,True,True
+P-000034,987784155,99965328489725555,2026-07-11,2026-07-19,2026-07-11,honest_discount,clean,clean,,False,False,False
+P-000035,987784155,99981940302303918,2026-09-12,2026-09-24,2026-09-12,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,False,True
+P-000036,987784155,99942473956018662,2026-07-24,2026-07-25,2026-07-24,expiring_clearance,clean,clean,,False,False,False
+P-000037,987784155,99975431735278417,2026-04-14,2026-04-14,2026-04-14,expiring_clearance,clean,clean,,False,False,False
+P-000038,987784155,99980366557973228,2026-08-14,2026-08-23,2026-08-14,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,True,True
+P-000039,987784155,99903438969528147,2026-08-18,2026-08-25,2026-08-18,honest_discount,clean,clean,,False,False,False
+P-000040,987784155,99946662105336684,2026-07-22,2026-07-24,2026-07-22,expiring_clearance,clean,clean,,False,False,False
+P-000041,981041883,99993211321378331,2026-02-26,2026-06-06,2026-02-26,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000042,981041883,99903438969528147,2026-03-31,2026-06-12,2026-03-31,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000043,981041883,99983518119898585,2026-04-03,2026-04-12,2026-04-03,honest_discount,clean,clean,,False,False,False
+P-000044,981041883,99955169941186044,2026-11-25,2026-11-29,2026-11-25,honest_discount,clean,clean,,False,False,False
+P-000045,981041883,99923562238895225,2026-02-01,2026-05-06,2026-02-01,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000046,981041883,99975028650264118,2026-10-08,2026-10-09,2026-10-08,expiring_clearance,clean,clean,,False,False,False
+P-000047,981041883,99946866938077497,2026-04-05,2026-07-01,2026-04-05,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000048,981041883,99993211321378331,2026-09-02,2026-11-25,2026-09-02,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000049,981041883,99933803251132223,2026-10-31,2026-11-02,2026-10-31,expiring_clearance,clean,clean,,False,False,False
+P-000050,981041883,99965328489725555,2026-06-13,2026-06-20,2026-06-13,honest_label_rounding,clean,clean,,False,False,False
+P-000051,981041883,99904319455512877,2026-07-17,2026-11-03,2026-07-17,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000052,981041883,99988094841403253,2026-09-11,2026-09-28,2026-09-11,honest_small_saving,clean,clean,,False,True,False
+P-000053,981041883,99939608255722576,2026-02-02,2026-03-18,2026-03-12,cost_justified_raise,clean,clean,,False,False,False
+P-000054,981041883,99976121957927996,2026-02-25,2026-04-17,2026-04-11,cost_justified_raise,clean,clean,,False,False,False
+P-000055,981041883,99975431735278417,2026-06-27,2026-06-29,2026-06-27,expiring_clearance,clean,clean,,False,False,False
+P-000056,981041883,99928447740260645,2026-09-09,2026-09-26,2026-09-09,honest_discount,clean,clean,,False,False,False
+P-000057,981041883,99941694959951597,2026-07-28,2026-08-09,2026-07-28,honest_discount,clean,clean,,False,False,False
+P-000058,940227291,99980704539315201,2026-09-08,2026-09-19,2026-09-08,honest_discount,clean,clean,,False,False,False
+P-000059,940227291,99908883826138037,2026-09-16,2026-10-01,2026-09-16,honest_discount,clean,clean,,False,False,False
+P-000060,940227291,99938222068211901,2026-11-04,2026-11-22,2026-11-04,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000061,940227291,99920903719330704,2026-03-23,2026-04-05,2026-03-23,honest_small_saving,clean,clean,,False,False,False
+P-000062,940227291,99943349083283331,2026-09-01,2026-10-20,2026-10-13,honest_after_raise,clean,clean,,False,False,False
+P-000063,940227291,99915759629923810,2026-07-21,2026-07-25,2026-07-21,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000064,940227291,99974429206750258,2026-04-22,2026-05-03,2026-04-22,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000065,940227291,99970284111822120,2026-08-01,2026-08-12,2026-08-01,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000066,940227291,99915513005395542,2026-09-22,2026-11-02,2026-10-25,honest_after_raise,insufficient_data,clean,,True,False,False
+P-000067,940227291,99901543246945452,2026-09-18,2026-09-25,2026-09-18,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000068,940227291,99901140151359427,2026-06-14,2026-06-30,2026-06-14,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000069,940227291,99910864752763134,2026-06-24,2026-07-26,2026-06-24,honest_long,insufficient_data,clean,,True,False,False
+P-000070,940227291,99993324729199106,2026-04-22,2026-05-09,2026-04-22,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000071,937406707,99945388296381568,2026-06-29,2026-07-18,2026-06-29,inflated_old_price,violation,violation,"VM-75 187-22 (2nd para), 187-25",False,True,True
+P-000072,937406707,99923562238895225,2026-06-18,2026-06-23,2026-06-18,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000073,937406707,99979097657554007,2026-06-03,2026-06-04,2026-06-03,expiring_clearance,clean,clean,,False,False,False
+P-000074,937406707,99903801281424595,2026-04-02,2026-04-06,2026-04-02,honest_discount,clean,clean,,False,False,False
+P-000075,907384811,99975431735278417,2026-06-17,2026-07-06,2026-06-17,honest_small_saving,clean,clean,,False,False,False
+P-000076,907384811,99975028650264118,2026-09-28,2026-09-28,2026-09-28,expiring_clearance,clean,clean,,False,False,False
+P-000077,907384811,99923562238895225,2026-09-04,2026-09-14,2026-09-04,honest_discount,clean,clean,,False,False,False
+P-000078,907384811,99946662105336684,2026-11-05,2026-11-18,2026-11-05,honest_discount,clean,clean,,False,False,False
+P-000079,907384811,99993211321378331,2026-06-26,2026-07-12,2026-06-26,honest_label_rounding,clean,clean,,False,False,False
+P-000080,983113617,99915759629923810,2026-04-27,2026-05-01,2026-04-27,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000081,983113617,99992287930114357,2026-06-16,2026-06-29,2026-06-16,honest_small_saving,clean,clean,,False,False,False
+P-000082,983113617,99959322803617128,2026-05-26,2026-05-31,2026-05-26,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000083,983113617,99951446564937741,2026-08-12,2026-08-19,2026-08-12,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000084,983113617,99915759629923810,2026-10-15,2026-10-25,2026-10-15,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000085,983113617,99915759629923810,2026-08-10,2026-08-25,2026-08-10,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000086,983113617,99910864752763134,2026-09-28,2026-10-16,2026-09-28,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000087,951816079,99917044628943411,2026-04-29,2026-05-18,2026-04-29,honest_small_saving,clean,clean,,False,False,False
+P-000088,951816079,99938979839901875,2026-10-07,2026-11-28,2026-11-19,raise_31_60_loophole,insufficient_data,suspected,VM-75 187-22 (3rd para),True,True,True
+P-000089,951816079,99908475782847990,2026-07-08,2026-08-29,2026-08-22,honest_after_raise,clean,clean,,False,False,False
+P-000090,951816079,99974304243639823,2026-07-25,2026-09-18,2026-09-06,raise_31_60_loophole,suspected,suspected,VM-75 187-22 (3rd para),False,True,True
+P-000091,951816079,99915399920357863,2026-04-05,2026-04-20,2026-04-12,pump_then_discount,violation,violation,"VM-75 187-22 (2nd, 3rd para)",False,True,True
+P-000092,951816079,99980704539315201,2026-08-14,2026-10-28,2026-10-10,raise_31_60_loophole,suspected,suspected,VM-75 187-22 (3rd para),False,True,True
+P-000093,951816079,99947523802441332,2026-03-30,2026-04-07,2026-03-30,honest_small_saving,clean,clean,,False,False,False
+P-000094,951816079,99956279143144011,2026-06-08,2026-07-26,2026-07-17,raise_31_60_loophole,suspected,suspected,VM-75 187-22 (3rd para),False,True,True
+P-000095,951816079,99970284111822120,2026-04-23,2026-06-27,2026-06-21,raise_31_60_loophole,suspected,suspected,VM-75 187-22 (3rd para),False,True,True
+P-000096,951816079,99955810827217616,2026-05-22,2026-07-25,2026-07-09,raise_31_60_loophole,suspected,suspected,VM-75 187-22 (3rd para),False,True,True
+P-000097,933684731,99955074659680462,2026-04-02,2026-04-07,2026-04-02,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000098,933684731,99932416570853492,2026-10-07,2026-10-14,2026-10-07,agri_exempt,clean,clean,VM-75 187-22 (2nd para): agricultural products exempt,False,False,False
+P-000099,933684731,99955169941186044,2026-10-09,2026-10-25,2026-10-09,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000100,933684731,99976121957927996,2026-03-22,2026-03-27,2026-03-22,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000101,933684731,99928447740260645,2026-11-14,2026-11-14,2026-11-14,expiring_clearance,clean,clean,,False,False,False
+P-000102,933684731,99976917094421051,2026-07-21,2026-08-01,2026-07-21,agri_exempt,clean,clean,VM-75 187-22 (2nd para): agricultural products exempt,False,False,False
+P-000103,933684731,99904319455512877,2026-08-22,2026-09-05,2026-08-22,stale_old_price,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000104,933684731,99903438969528147,2026-04-11,2026-04-24,2026-04-11,stale_old_price,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000105,933684731,99993211321378331,2026-04-22,2026-04-26,2026-04-22,honest_label_rounding,clean,clean,,False,False,False
+P-000106,933684731,99936681269724126,2026-06-09,2026-06-24,2026-06-09,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000107,933684731,99903438969528147,2026-09-16,2026-09-16,2026-09-16,expiring_clearance,clean,clean,,False,False,False
+P-000108,933684731,99965328489725555,2026-04-17,2026-05-06,2026-04-17,inflated_old_price,violation,violation,"VM-75 187-22 (2nd para), 187-25",False,True,True
+P-000109,933684731,99923562238895225,2026-06-04,2026-06-12,2026-06-04,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000110,933684731,99975431735278417,2026-06-02,2026-06-10,2026-06-02,honest_discount,clean,clean,,False,False,False
+P-000111,933684731,99965542618555830,2026-09-03,2026-09-21,2026-09-03,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000112,933684731,99983505439767331,2026-04-07,2026-05-26,2026-05-15,honest_after_raise,clean,clean,,False,False,False
+P-000113,933684731,99946662105336684,2026-08-06,2026-08-20,2026-08-06,honest_discount,clean,clean,,False,False,False
+P-000114,933684731,99975431735278417,2026-07-30,2026-08-03,2026-07-30,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000115,933684731,99976121957927996,2026-10-07,2026-10-22,2026-10-07,inflated_old_price,violation,violation,"VM-75 187-22 (2nd para), 187-25",False,True,True
+P-000116,933684731,99939608255722576,2026-06-09,2026-06-27,2026-06-09,stale_old_price,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000117,933684731,99904319455512877,2026-04-24,2026-04-28,2026-04-24,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000118,933684731,99993211321378331,2026-09-01,2026-09-11,2026-09-01,stale_old_price,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000119,933684731,99923562238895225,2026-03-30,2026-04-08,2026-03-30,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000120,933684731,99965328489725555,2026-10-04,2026-10-13,2026-10-04,honest_discount,insufficient_data,clean,,True,False,False
+P-000121,933684731,99941694959951597,2026-05-13,2026-05-30,2026-05-13,stale_old_price,insufficient_data,violation,VM-75 187-22 (2nd para),True,True,True
+P-000122,933684731,99976359603851481,2026-03-28,2026-04-06,2026-03-28,honest_label_rounding,clean,clean,,False,False,False
+P-000123,933684731,99985926391395518,2026-05-21,2026-05-26,2026-05-21,honest_discount,clean,clean,,False,False,False
+P-000124,933684731,99945388296381568,2026-10-26,2026-10-30,2026-10-26,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000125,933684731,99983518119898585,2026-05-06,2026-05-18,2026-05-06,honest_small_saving,clean,clean,,False,False,False
+P-000126,933684731,99946662105336684,2026-04-13,2026-04-28,2026-04-13,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000127,933684731,99955169941186044,2026-07-22,2026-08-04,2026-07-22,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,False,True
+P-000128,924709928,99915513005395542,2026-03-13,2026-03-24,2026-03-13,honest_discount,clean,clean,,False,False,False
+P-000129,924709928,99980704539315201,2026-04-28,2026-05-10,2026-04-28,honest_discount,clean,clean,,False,False,False
+P-000130,924709928,99941508796611925,2026-09-23,2026-10-25,2026-09-23,honest_long,clean,clean,,False,False,False
+P-000131,924709928,99980179564437621,2026-09-19,2026-11-11,2026-11-01,cost_justified_raise,clean,clean,,False,False,False
+P-000132,924709928,99919554906141722,2026-08-10,2026-08-28,2026-08-10,honest_discount,clean,clean,,False,False,False
+P-000133,924709928,99900225151147144,2026-09-24,2026-10-08,2026-09-24,honest_label_rounding,clean,clean,,False,False,False
+P-000134,924709928,99908475782847990,2026-06-06,2026-06-11,2026-06-06,honest_discount,clean,clean,,False,False,False
+P-000135,924709928,99970731504767691,2026-09-13,2026-10-26,2026-10-15,cost_justified_raise,clean,clean,,False,True,False
+P-000136,924709928,99959664199069249,2026-04-09,2026-04-25,2026-04-09,honest_discount,clean,clean,,False,False,False
+P-000137,924709928,99907210192383492,2026-03-20,2026-03-28,2026-03-20,honest_label_rounding,clean,clean,,False,False,False
+P-000138,969831284,99933507566953356,2026-06-09,2026-06-19,2026-06-09,honest_discount,clean,clean,,False,False,False
+P-000139,969831284,99919784200165047,2026-05-19,2026-07-13,2026-07-09,cost_justified_raise,clean,clean,,False,False,False
+P-000140,916004359,99975431735278417,2026-10-02,2026-10-17,2026-10-02,honest_discount,clean,clean,,False,False,False
+P-000141,916004359,99923562238895225,2026-05-25,2026-06-08,2026-05-25,wrong_percent,violation,violation,VM-75 187-25,False,False,True
+P-000142,916004359,99945388296381568,2026-06-07,2026-06-25,2026-06-07,honest_discount,clean,clean,,False,False,False
+P-000143,916004359,99933803251132223,2026-08-15,2026-08-29,2026-08-15,agri_exempt,clean,clean,VM-75 187-22 (2nd para): agricultural products exempt,False,False,False
+P-000144,916004359,99939608255722576,2026-06-30,2026-07-12,2026-06-30,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000145,916004359,99936681269724126,2026-09-14,2026-09-23,2026-09-14,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000146,916004359,99945388296381568,2026-04-03,2026-04-12,2026-04-03,wrong_percent,violation,violation,VM-75 187-25,False,True,True
+P-000147,981074617,99901140151359427,2026-03-16,2026-05-03,2026-03-16,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000148,981074617,99906184293489247,2026-06-19,2026-09-27,2026-06-19,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000149,981074617,99989659371331170,2026-08-29,2026-11-15,2026-08-29,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000150,981074617,99970284111822120,2026-06-29,2026-07-12,2026-06-29,honest_discount,clean,clean,,False,False,False
+P-000151,981074617,99938043006013469,2026-05-05,2026-08-26,2026-05-05,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000152,981074617,99973623735802662,2026-08-22,2026-11-23,2026-08-22,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000153,981074617,99980704539315201,2026-03-29,2026-05-29,2026-03-29,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000154,981074617,99953812016183739,2026-06-09,2026-08-31,2026-06-09,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000155,981074617,99907210192383492,2026-02-19,2026-05-06,2026-02-19,endless_sale,violation,violation,VM-75 187-22 (2nd para),False,True,True
+P-000156,985684626,99904319455512877,2026-06-28,2026-07-12,2026-06-28,honest_discount,clean,clean,,False,False,False
+P-000157,985684626,99975431735278417,2026-05-22,2026-07-08,2026-06-24,honest_after_raise,clean,clean,,False,False,False
+P-000158,985684626,99983518119898585,2026-08-14,2026-10-06,2026-09-25,cost_justified_raise,clean,clean,,False,False,False
+P-000159,985684626,99955169941186044,2026-07-28,2026-08-13,2026-07-28,honest_discount,clean,clean,,False,False,False
+P-000160,913950773,99959262951893490,2026-11-17,2026-11-29,2026-11-17,honest_small_saving,insufficient_data,clean,,True,False,False
+P-000161,913950773,99964182814276579,2026-08-06,2026-08-18,2026-08-06,honest_discount,clean,clean,,False,False,False
+P-000162,913950773,99915759629923810,2026-09-10,2026-09-29,2026-09-10,honest_discount,clean,clean,,False,False,False
+P-000163,913950773,99959322803617128,2026-04-04,2026-04-21,2026-04-04,honest_discount,clean,clean,,False,False,False
+P-000164,913950773,99989659371331170,2026-04-05,2026-04-23,2026-04-05,honest_discount,clean,clean,,False,False,False
+P-000165,913950773,99992287930114357,2026-05-26,2026-06-08,2026-05-26,honest_small_saving,clean,clean,,False,False,False
+P-000166,913950773,99992287930114357,2026-04-01,2026-04-12,2026-04-01,honest_discount,clean,clean,,False,False,False
+P-000167,975276851,99908883826138037,2026-05-27,2026-06-30,2026-05-27,honest_long,clean,clean,,False,False,False
+P-000168,975276851,99992287930114357,2026-07-20,2026-09-22,2026-09-13,cost_justified_raise,clean,clean,,False,False,False
+P-000169,975276851,99971289090496874,2026-10-27,2026-11-14,2026-10-27,honest_discount,clean,clean,,False,False,False
+P-000170,975276851,99936681269724126,2026-05-26,2026-05-28,2026-05-26,expiring_clearance,clean,clean,,False,False,False
+P-000171,975276851,99975545693045149,2026-05-15,2026-06-26,2026-05-15,honest_long,clean,clean,,False,False,False
+P-000172,975276851,99955169941186044,2026-07-06,2026-07-15,2026-07-06,honest_discount,clean,clean,,False,False,False
+P-000173,975276851,99975431735278417,2026-08-14,2026-08-20,2026-08-14,honest_discount,clean,clean,,False,False,False
+P-000174,975276851,99946866938077497,2026-02-08,2026-04-11,2026-04-07,cost_justified_raise,clean,clean,,False,False,False
+P-000175,975276851,99952329843406312,2026-05-14,2026-05-29,2026-05-14,honest_discount,clean,clean,,False,False,False
+P-000176,975276851,99989659371331170,2026-08-15,2026-09-02,2026-08-15,honest_discount,clean,clean,,False,False,False
+P-000177,975276851,99928447740260645,2026-11-15,2026-11-17,2026-11-15,expiring_clearance,clean,clean,,False,False,False
+P-000178,975276851,99989659371331170,2026-05-11,2026-05-25,2026-05-11,honest_small_saving,clean,clean,,False,False,False
+P-000179,975276851,99939608255722576,2026-07-14,2026-07-23,2026-07-14,honest_discount,clean,clean,,False,False,False
+P-000180,975276851,99929397511956950,2026-05-15,2026-06-02,2026-05-15,honest_discount,clean,clean,,False,False,False
+P-000181,975276851,99995056170816845,2026-06-18,2026-07-05,2026-06-18,honest_discount,clean,clean,,False,False,False
+P-000182,975276851,99970549046665985,2026-05-10,2026-07-04,2026-06-28,cost_justified_raise,clean,clean,,False,False,False
+P-000183,975276851,99938096254231979,2026-03-20,2026-04-18,2026-03-20,honest_long,clean,clean,,False,False,False
+P-000184,975276851,99941694959951597,2026-07-06,2026-07-24,2026-07-06,honest_discount,clean,clean,,False,False,False
+P-000185,975276851,99942473956018662,2026-08-28,2026-08-28,2026-08-28,expiring_clearance,clean,clean,,False,False,False
+P-000186,975276851,99993664185400537,2026-08-14,2026-08-30,2026-08-14,honest_discount,clean,clean,,False,False,False
+P-000187,949697807,99983505439767331,2026-03-30,2026-05-14,2026-05-03,honest_after_raise,clean,clean,,False,False,False
+P-000188,949697807,99904319455512877,2026-08-12,2026-10-02,2026-09-25,cost_justified_raise,clean,clean,,False,False,False
+P-000189,949697807,99946866938077497,2026-03-20,2026-03-20,2026-03-20,expiring_clearance,clean,clean,,False,False,False
+P-000190,995203511,99983505439767331,2026-08-24,2026-09-06,2026-08-24,honest_label_rounding,clean,clean,,False,False,False
+P-000191,995203511,99976917094421051,2026-07-19,2026-08-01,2026-07-19,agri_exempt,clean,clean,VM-75 187-22 (2nd para): agricultural products exempt,False,False,False
+P-000192,995203511,99983518119898585,2026-09-08,2026-09-22,2026-09-08,honest_discount,clean,clean,,False,False,False
+P-000193,995203511,99903438969528147,2026-06-07,2026-08-15,2026-08-04,cost_justified_raise,clean,clean,,False,False,False
+P-000194,995203511,99936681269724126,2026-08-27,2026-10-05,2026-08-27,honest_long,clean,clean,,False,False,False
+P-000195,985892010,99981891632213831,2026-03-23,2026-04-26,2026-03-23,honest_long,clean,clean,,False,False,False
+P-000196,985892010,99903666814570148,2026-06-19,2026-07-22,2026-06-19,honest_long,clean,clean,,False,False,False
+P-000197,984503775,99993211321378331,2026-09-16,2026-10-03,2026-09-16,inflated_old_price,violation,violation,"VM-75 187-22 (2nd para), 187-25",False,True,True
+P-000198,984503775,99904319455512877,2026-10-23,2026-11-07,2026-10-23,old_not_lowest,violation,violation,VM-75 187-22 (2nd para),False,False,True
+P-000199,984503775,99965328489725555,2026-08-15,2026-09-26,2026-08-15,honest_long,clean,clean,,False,False,False
+P-000200,984503775,99939608255722576,2026-09-08,2026-09-18,2026-09-08,inflated_old_price,violation,violation,"VM-75 187-22 (2nd para), 187-25",False,True,True
+P-000201,910133347,99946866938077497,2026-08-18,2026-09-21,2026-09-07,pump_then_discount,violation,violation,"VM-75 187-22 (2nd, 3rd para)",False,False,True
+P-000202,910133347,99975028650264118,2026-08-10,2026-10-13,2026-10-02,raise_31_60_loophole,suspected,suspected,VM-75 187-22 (3rd para),False,True,True
+P-000203,910133347,99939608255722576,2026-07-28,2026-08-07,2026-07-28,honest_discount,clean,clean,,False,False,False
+P-000204,910133347,99965328489725555,2026-06-21,2026-07-06,2026-06-21,honest_discount,clean,clean,,False,False,False
+P-000205,910133347,99946662105336684,2026-09-22,2026-09-22,2026-09-22,expiring_clearance,clean,clean,,False,False,False
+P-000206,972837846,99981891632213831,2026-09-18,2026-09-29,2026-09-18,honest_discount,clean,clean,,False,False,False
+P-000207,972837846,99901140151359427,2026-03-23,2026-04-01,2026-03-23,honest_small_saving,clean,clean,,False,False,False
+P-000208,972837846,99908883826138037,2026-04-05,2026-04-12,2026-04-05,honest_discount,clean,clean,,False,False,False
+P-000209,972837846,99974304243639823,2026-05-01,2026-05-20,2026-05-01,honest_discount,clean,clean,,False,False,False
+P-000210,972837846,99956279143144011,2026-03-28,2026-06-01,2026-05-18,cost_justified_raise,clean,clean,,False,False,False
+P-000211,972837846,99906184293489247,2026-09-17,2026-09-24,2026-09-17,honest_discount,clean,clean,,False,False,False
+P-000212,972837846,99989659371331170,2026-04-25,2026-05-13,2026-04-25,honest_small_saving,clean,clean,,False,False,False
+P-000213,936267046,99985926391395518,2026-10-12,2026-10-30,2026-10-12,honest_discount,clean,clean,,False,False,False
+P-000214,936267046,99912981734271055,2026-10-06,2026-10-24,2026-10-06,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,True,True
+P-000215,936267046,99903438969528147,2026-09-19,2026-11-13,2026-11-03,honest_after_raise,clean,clean,,False,False,False
+P-000216,936267046,99966965635184272,2026-07-13,2026-08-01,2026-07-13,restricted_goods_promo,insufficient_data,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",True,True,True
+P-000217,936267046,99912981734271055,2026-03-20,2026-03-26,2026-03-20,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,True,True
+P-000218,936267046,99988094841403253,2026-05-21,2026-06-08,2026-05-21,honest_small_saving,clean,clean,,False,False,False
+P-000219,936267046,99985926391395518,2026-08-24,2026-08-29,2026-08-24,honest_discount,clean,clean,,False,False,False
+P-000220,936267046,99966965635184272,2026-03-15,2026-04-02,2026-03-15,restricted_goods_promo,violation,violation,"VM-75 187-22 (1st para), 60-3 / 60-4 / 20-6",False,True,True
+P-000221,936267046,99903438969528147,2026-07-15,2026-07-17,2026-07-15,expiring_clearance,clean,clean,,False,False,False
+P-000222,965227223,99967809139772205,2026-09-20,2026-10-02,2026-09-20,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000223,965227223,99906184293489247,2026-06-28,2026-07-13,2026-06-28,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000224,965227223,99984405092173721,2026-03-11,2026-03-25,2026-03-11,honest_small_saving,clean,clean,,False,False,False
+P-000225,965227223,99996542644162922,2026-03-04,2026-05-13,2026-05-01,cost_justified_raise,clean,clean,,False,False,False
+P-000226,965227223,99958449465915094,2026-08-22,2026-10-03,2026-08-22,honest_long,clean,clean,,False,False,False
+P-000227,965227223,99975545693045149,2026-06-07,2026-06-15,2026-06-07,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000228,965227223,99975545693045149,2026-04-12,2026-04-28,2026-04-12,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000229,965227223,99978524033867079,2026-05-21,2026-06-09,2026-05-21,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000230,965227223,99900225151147144,2026-11-02,2026-11-14,2026-11-02,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000231,965227223,99938222068211901,2026-11-10,2026-11-27,2026-11-10,honest_discount,clean,clean,,False,False,False
+P-000232,965227223,99938222068211901,2026-08-09,2026-08-13,2026-08-09,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000233,965227223,99929397511956950,2026-08-19,2026-08-26,2026-08-19,usd_price,violation,violation,Advertising Law OʻRQ-776 art. 16,False,True,True
+P-000234,981996878,99943881729470594,2026-07-24,2026-07-31,2026-07-24,honest_discount,clean,clean,,False,False,False
+P-000235,981996878,99974304243639823,2026-05-28,2026-06-15,2026-05-28,honest_discount,clean,clean,,False,False,False
+P-000236,981996878,99919784200165047,2026-11-01,2026-11-18,2026-11-01,honest_discount,clean,clean,,False,False,False
+P-000237,981996878,99908883826138037,2026-07-12,2026-07-30,2026-07-12,honest_discount,clean,clean,,False,False,False
+P-000238,981996878,99955810827217616,2026-10-28,2026-11-15,2026-10-28,honest_discount,clean,clean,,False,False,False
+P-000239,972871024,99959664199069249,2026-07-20,2026-08-04,2026-07-20,honest_discount,clean,clean,,False,False,False
+P-000240,972871024,99978524033867079,2026-06-21,2026-07-18,2026-07-04,pump_then_discount,violation,violation,"VM-75 187-22 (2nd, 3rd para)",False,True,True
+P-000241,972871024,99944728879586464,2026-05-05,2026-05-22,2026-05-05,honest_discount,clean,clean,,False,False,False
+P-000242,972871024,99995169927763337,2026-08-21,2026-09-21,2026-09-04,pump_then_discount,violation,violation,"VM-75 187-22 (2nd, 3rd para)",False,True,True
+P-000243,972871024,99903666814570148,2026-08-15,2026-08-21,2026-08-15,honest_discount,clean,clean,,False,False,False
+P-000244,972871024,99962038518668321,2026-07-31,2026-09-03,2026-08-25,pump_then_discount,violation,violation,"VM-75 187-22 (2nd, 3rd para)",False,True,True
+P-000245,972871024,99927932346678405,2026-07-02,2026-07-08,2026-07-02,honest_discount,clean,clean,,False,False,False
+P-000246,958863370,99904319455512877,2026-03-23,2026-04-06,2026-03-23,honest_small_saving,clean,clean,,False,False,False
+P-000247,958863370,99946153277458173,2026-04-06,2026-04-16,2026-04-06,honest_label_rounding,clean,clean,,False,False,False
+P-000248,958863370,99946662105336684,2026-04-21,2026-04-21,2026-04-21,expiring_clearance,clean,clean,,False,False,False
+P-000249,958863370,99933803251132223,2026-10-20,2026-10-21,2026-10-20,expiring_clearance,clean,clean,,False,False,False
+P-000250,958863370,99974429206750258,2026-10-01,2026-10-12,2026-10-01,honest_label_rounding,clean,clean,,False,False,False
+P-000251,958863370,99975028650264118,2026-04-21,2026-04-21,2026-04-21,expiring_clearance,clean,clean,,False,False,False
+P-000252,958863370,99993211321378331,2026-08-23,2026-09-04,2026-08-23,honest_label_rounding,clean,clean,,False,False,False
+P-000253,958863370,99976121957927996,2026-03-21,2026-03-22,2026-03-21,expiring_clearance,clean,clean,,False,False,False
+P-000254,958863370,99903666814570148,2026-04-07,2026-05-31,2026-05-26,cost_justified_raise,clean,clean,,False,False,False
+P-000255,958863370,99984472900952422,2026-03-04,2026-04-28,2026-04-16,cost_justified_raise,clean,clean,,False,False,False
+P-000256,958863370,99976121957927996,2026-07-11,2026-07-25,2026-07-11,honest_label_rounding,clean,clean,,False,False,False
+P-000257,958863370,99985926391395518,2026-07-21,2026-07-30,2026-07-21,honest_discount,clean,clean,,False,False,False
+P-000258,958863370,99907416105132483,2026-04-20,2026-05-25,2026-04-20,honest_long,clean,clean,,False,False,False
+P-000259,958863370,99917044628943411,2026-07-18,2026-07-26,2026-07-18,honest_discount,clean,clean,,False,False,False
+P-000260,958863370,99907210192383492,2026-09-23,2026-11-15,2026-11-03,cost_justified_raise,clean,clean,,False,False,False
+P-000261,958863370,99973623735802662,2026-06-11,2026-06-25,2026-06-11,honest_discount,clean,clean,,False,False,False
+P-000262,958863370,99965328489725555,2026-03-26,2026-04-30,2026-03-26,honest_long,clean,clean,,False,False,False
+P-000263,958863370,99945388296381568,2026-05-02,2026-05-10,2026-05-02,honest_discount,clean,clean,,False,False,False
+P-000264,958863370,99942473956018662,2026-08-12,2026-08-12,2026-08-12,expiring_clearance,clean,clean,,False,False,False
+P-000265,958863370,99975028650264118,2026-07-29,2026-07-31,2026-07-29,expiring_clearance,clean,clean,,False,False,False
+P-000266,958863370,99938043006013469,2026-06-25,2026-07-13,2026-06-25,honest_discount,clean,clean,,False,False,False
+P-000267,958863370,99992287930114357,2026-05-28,2026-06-08,2026-05-28,honest_discount,clean,clean,,False,False,False
+P-000268,958863370,99932416570853492,2026-11-04,2026-11-14,2026-11-04,agri_exempt,clean,clean,VM-75 187-22 (2nd para): agricultural products exempt,False,False,False
+P-000269,957372413,99910864752763134,2026-03-21,2026-04-02,2026-03-21,honest_discount,clean,clean,,False,False,False
+P-000270,957372413,99919784200165047,2026-07-10,2026-07-27,2026-07-10,honest_discount,clean,clean,,False,False,False
+P-000271,957372413,99972784137049447,2026-07-03,2026-07-11,2026-07-03,honest_discount,clean,clean,,False,False,False
+P-000272,957372413,99952329843406312,2026-07-26,2026-08-29,2026-07-26,honest_long,clean,clean,,False,False,False
+P-000273,957372413,99906884650026692,2026-07-04,2026-07-23,2026-07-04,honest_discount,clean,clean,,False,False,False
+,925978122,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,925978122,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,925978122,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,925978122,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,925978122,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,925978122,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,996515381,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,996515381,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,996515381,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,996515381,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,982101791,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,982101791,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,982101791,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,987784155,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,987784155,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,987784155,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,987784155,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981041883,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981041883,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981041883,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981041883,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,940227291,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,940227291,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,940227291,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,937406707,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,937406707,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,937406707,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,937406707,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,907384811,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,907384811,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,907384811,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,907384811,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,983113617,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,983113617,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,983113617,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,951816079,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,951816079,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,951816079,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,933684731,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,933684731,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,933684731,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,933684731,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,924709928,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,969831284,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,969831284,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,916004359,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,916004359,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981074617,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,985684626,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,985684626,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,913950773,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,913950773,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,913950773,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,975276851,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,949697807,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,949697807,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,949697807,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,995203511,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,995203511,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,985892010,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,984503775,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,984503775,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,984503775,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,910133347,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,910133347,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,910133347,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972837846,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972837846,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972837846,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972837846,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,965227223,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,965227223,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981996878,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981996878,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,981996878,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972871024,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972871024,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972871024,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972871024,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,972871024,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99903801281424595,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99955074659680462,2026-06-28,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99983518119898585,2026-07-08,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99908475782847990,2026-09-01,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99959262951893490,2026-05-24,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99941713259184067,2026-06-29,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99995056170816845,2026-06-15,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,958863370,99945388296381568,2026-07-10,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,957372413,99919784200165047,2026-06-25,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,957372413,99915759629923810,2026-06-26,2026-12-01,,market_cost_increase,clean,clean,,False,False,False
+,957372413,99984472900952422,2026-01-31,2026-12-01,,market_cost_increase,clean,clean,,False,False,False

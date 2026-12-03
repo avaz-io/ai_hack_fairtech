@@ -6,3 +6,7 @@ __pycache__/
 # generated, reproducible: python generate_demo_data.py --seed 1|2 --scale 5 --out data/train|test
 data/train/
 data/test/
+
+# local only
+backup/
+logs/

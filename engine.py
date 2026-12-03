@@ -29,15 +29,45 @@ DAY = pd.Timedelta(days=1)
 
 
 # ---------------------------------------------------------------- loading
+ID_COLS = {"retailer_stir": str, "seller_stir": str, "buyer_stir": str, "mxik": str, "stir": str}
+
+
+def table_path(d: Path, csv_name: str) -> Path | None:
+    """<name>.parquet if present (large generated sets), else <name>.csv; None if neither exists."""
+    for p in (d / Path(csv_name).with_suffix(".parquet").name, d / csv_name):
+        if p.is_file():
+            return p
+    return None
+
+
+def read_table(d: Path, csv_name: str, dates: tuple[str, ...] = ()) -> pd.DataFrame:
+    p = table_path(d, csv_name)
+    if p is None:
+        raise FileNotFoundError(d / csv_name)
+    if p.suffix == ".parquet":
+        df = pd.read_parquet(p)
+        for c in df.columns[df.dtypes.astype(str) == "category"]:     # generator stores text as categories
+            df[c] = df[c].astype(object).where(df[c].notna(), None)
+        for c, t in ID_COLS.items():
+            if c in df.columns:
+                df[c] = df[c].astype(t)
+        for c in dates:
+            df[c] = pd.to_datetime(df[c])
+        return df
+    return pd.read_csv(p, dtype=ID_COLS, parse_dates=list(dates))
+
+
 def load(data_dir: Path | str | None = None) -> dict[str, pd.DataFrame]:
     d = Path(data_dir) if data_dir else C.DATA_DIR
-    ids = {"retailer_stir": str, "seller_stir": str, "buyer_stir": str, "mxik": str, "stir": str}
-    return {
-        "receipts": pd.read_csv(d / C.RECEIPTS_CSV.name, dtype=ids, parse_dates=["date"]),
-        "einvoices": pd.read_csv(d / C.EINVOICES_CSV.name, dtype=ids, parse_dates=["date"]),
-        "products": pd.read_csv(d / C.PRODUCTS_CSV.name, dtype=ids),
-        "businesses": pd.read_csv(d / C.BUSINESSES_CSV.name, dtype=ids),
+    data = {
+        "receipts": read_table(d, C.RECEIPTS_CSV.name, ("date",)),
+        "einvoices": read_table(d, C.EINVOICES_CSV.name, ("date",)),
+        "products": read_table(d, C.PRODUCTS_CSV.name),
+        "businesses": read_table(d, C.BUSINESSES_CSV.name),
     }
+    if table_path(d, "promotions.csv") is not None:      # discount announcements (optional)
+        data["promotions"] = read_table(d, "promotions.csv", ("start", "end"))
+    return data
 
 
 # ---------------------------------------------------------------- chain
@@ -65,26 +95,36 @@ def normal_markups(chain: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     return base.groupby("retailer_stir").markup.median(), base.groupby("category").markup.median()
 
 
+def _nanmedian_rows(V: np.ndarray) -> np.ndarray:
+    """np.nanmedian(V, axis=1), NaN for all-NaN rows, without its slow masked-array path for short rows."""
+    S = np.sort(V, axis=1)                      # NaNs sort last
+    n = (~np.isnan(V)).sum(axis=1)
+    i = np.arange(len(V))
+    lo, hi = np.maximum(n - 1, 0) // 2, n // 2
+    return np.where(n > 0, (S[i, lo] + S[i, np.minimum(hi, V.shape[1] - 1)]) / 2, np.nan)
+
+
 class Market:
     """Other retailers' regular (non-promo) price per product and day, last known value carried forward."""
 
     def __init__(self, chain: pd.DataFrame):
         self.dates = pd.date_range(chain.date.min(), chain.date.max())
         self.panels = {}
+        self._arrays = {}       # mxik -> (retailer columns, days x retailers array)
         for m, g in chain[~chain.is_promo].groupby("mxik"):
             piv = g.pivot_table(index="date", columns="retailer_stir", values="price_paid", aggfunc="median")
-            self.panels[m] = piv.reindex(self.dates).ffill()
+            self.panels[m] = piv = piv.reindex(self.dates).ffill()
+            self._arrays[m] = (list(piv.columns), piv.to_numpy())
 
     def others(self, m: str, r: str) -> np.ndarray:
-        piv = self.panels.get(m)
-        if piv is None:
+        if m not in self._arrays:
             return np.full(len(self.dates), np.nan)
-        V = piv.drop(columns=[r], errors="ignore").to_numpy()
+        cols, V = self._arrays[m]
+        if r in cols:
+            V = np.delete(V, cols.index(r), axis=1)
         if V.shape[1] == 0:
             return np.full(len(self.dates), np.nan)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", category=RuntimeWarning)
-            return np.nanmedian(V, axis=1)
+        return _nanmedian_rows(V)
 
     def idx(self, ts) -> int:
         return int((pd.Timestamp(ts) - self.dates[0]).days)
@@ -95,9 +135,11 @@ def price_features(chain: pd.DataFrame, market: Market) -> pd.DataFrame:
     f = pd.DataFrame(index=chain.index)
     f["category"] = chain.category
     f["log_cost"] = np.log(chain.cost)
+    # group positions instead of sub-frames: chain has a RangeIndex, so positions are index labels
     mk = np.full(len(chain), np.nan)
-    for (m, r), g in chain.groupby(["mxik", "retailer_stir"]):
-        mk[g.index.to_numpy()] = market.others(m, r)[(g.date - market.dates[0]).dt.days.to_numpy()]
+    day = (chain.date - market.dates[0]).dt.days.to_numpy()
+    for (m, r), pos in chain.groupby(["mxik", "retailer_stir"]).indices.items():
+        mk[pos] = market.others(m, r)[day[pos]]
     f["market_ref"] = mk
     f["log_market_vs_cost"] = np.log(mk / (1 + C.VAT_RATE) / chain.cost)
     base = chain[~chain.is_promo & chain.cost.notna()]
@@ -106,16 +148,18 @@ def price_features(chain: pd.DataFrame, market: Market) -> pd.DataFrame:
     # does not leak into it); NaN for the first month of history
     own = np.full(len(chain), np.nan)
     lag = pd.Timedelta(days=C.WINDOW_DAYS + 1)
-    base_by_pair = {k: g for k, g in base.groupby(["retailer_stir", "mxik"])}
-    for key, g in chain.groupby(["retailer_stir", "mxik"]):
-        b = base_by_pair.get(key)
-        if b is None or b.empty:
+    base_pos = base.groupby(["retailer_stir", "mxik"]).indices
+    base_markup = pd.Series(base.markup.to_numpy(), index=base.date.to_numpy())
+    lagged = (chain.date - lag).to_numpy()
+    for key, rows in chain.groupby(["retailer_stir", "mxik"]).indices.items():
+        b = base_pos.get(key)
+        if b is None or not len(b):
             continue
-        s = b.set_index("date").markup.sort_index()
+        s = base_markup.iloc[b].sort_index()
         rm = s.rolling(f"{C.PUMP_BASE_FROM - C.WINDOW_DAYS}D").median()
-        pos = np.searchsorted(rm.index.values, (g.date - lag).values, side="right") - 1
+        pos = np.searchsorted(rm.index.values, lagged[rows], side="right") - 1
         vals = np.where(pos >= 0, rm.to_numpy()[np.clip(pos, 0, None)], np.nan)
-        own[g.index.to_numpy()] = vals
+        own[rows] = vals
     f["own_past_markup"] = own
     f["days_since_cost_change"] = chain.days_since_cost_change
     f["y_log_markup"] = np.log(chain.markup)
@@ -124,26 +168,30 @@ def price_features(chain: pd.DataFrame, market: Market) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- episodes
 def find_episodes(chain: pd.DataFrame) -> list[dict]:
+    """Runs of promo days per retailer x product (chain is sorted by retailer, mxik, date). A non-promo day
+    ends a run; so does a gap of more than EPISODE_MAX_GAP_DAYS between promo days."""
+    same_pair = (chain.retailer_stir.eq(chain.retailer_stir.shift()) & chain.mxik.eq(chain.mxik.shift())).to_numpy()
+    prev_promo = chain.is_promo.shift(fill_value=False).to_numpy(dtype=bool)
+    gap_ok = (chain.date.diff().dt.days <= C.EPISODE_MAX_GAP_DAYS).to_numpy()
+    promo = chain.is_promo.to_numpy(dtype=bool)
+    new_ep = promo & ~(same_pair & prev_promo & gap_ok)
+    rows = chain[promo].assign(ep=np.cumsum(new_ep)[promo])
+    if rows.empty:
+        return []
+    g = rows.groupby("ep", sort=True)
+    agg = g.agg(retailer_stir=("retailer_stir", "first"), mxik=("mxik", "first"), start=("date", "first"),
+                end=("date", "last"), sale_days=("date", "size"), old_price=("old_price_shown", "median"),
+                sale_price=("price_paid", "median"))
+    agg["first_index"] = rows.index.to_series().groupby(rows.ep.to_numpy()).first().to_numpy()
+    labels = rows.discount_label.dropna()
+    agg["label"] = labels.groupby(rows.ep[labels.index]).agg(lambda s: s.mode().iloc[0])
+    agg["label"] = agg.label.fillna("")
     episodes = []
-    for (r, m), g in chain.groupby(["retailer_stir", "mxik"], sort=True):
-        cur, prev = None, None
-        for row in g.itertuples():
-            if not row.is_promo:
-                cur = None
-                continue
-            if cur is None or (row.date - prev).days > C.EPISODE_MAX_GAP_DAYS:
-                cur = []
-                episodes.append({"retailer_stir": r, "mxik": m, "rows": cur})
-            cur.append(row)
-            prev = row.date
-    for ep in episodes:
-        rows = ep.pop("rows")
-        labels = pd.Series([x.discount_label for x in rows]).dropna()
-        ep.update(start=rows[0].date, end=rows[-1].date, sale_days=len(rows), first_index=rows[0].Index,
-                  old_price=float(np.median([x.old_price_shown for x in rows])),
-                  sale_price=float(np.median([x.price_paid for x in rows])),
-                  label=labels.mode().iloc[0] if not labels.empty else "")
-        ep["days"] = (ep["end"] - ep["start"]).days + 1
+    for x in agg.itertuples(index=False):
+        episodes.append({"retailer_stir": x.retailer_stir, "mxik": x.mxik, "start": x.start, "end": x.end,
+                         "sale_days": int(x.sale_days), "first_index": int(x.first_index),
+                         "old_price": float(x.old_price), "sale_price": float(x.sale_price), "label": x.label,
+                         "days": (x.end - x.start).days + 1})
     return episodes
 
 
@@ -177,24 +225,34 @@ def _median(s) -> float:
 
 # ---------------------------------------------------------------- analysis
 def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | None = "auto",
-            data_dir: Path | str | None = None) -> pd.DataFrame:
-    """models: "auto" = load models/ if present, None = rules only, or a dict (train.py passes partial ones)."""
+            data_dir: Path | str | None = None, return_chain: bool = False):
+    """models: "auto" = load models/ if present, None = rules only, or a dict (train.py passes partial ones).
+    return_chain=True returns (res, chain) so callers (manip.features) reuse the chain instead of rebuilding it."""
     data = data or load(data_dir)
     if models == "auto":
         models = ml.load_models()
     models = models or {}
     products, biz, einv = data["products"], data["businesses"], data["einvoices"]
     chain = build_chain(data["receipts"], einv, products)
+    if return_chain:
+        data["receipts"] = None                       # the chain holds everything needed: free the raw table
     norm_biz, norm_cat = normal_markups(chain)
     market = Market(chain)
     pf = price_features(chain, market) if "fair" in models else None
     fair_x = models.get("fair_threshold") if "fair" in models else None
     agri = {c.lower() for c in C.AGRI_CATEGORIES}
+    restricted = {k.lower(): v for k, v in C.RESTRICTED_CATEGORIES.items()}
+    ann = data.get("promotions")
+    ann_by_pair = {k: g for k, g in ann.groupby(["retailer_stir", "mxik"])} if ann is not None and len(ann) else {}
     pname = dict(zip(products.mxik, products.name))
     bname = dict(zip(biz.stir, biz.name))
     data_end = chain.date.max()
-    by_pair = {k: g for k, g in chain.groupby(["retailer_stir", "mxik"])}
-    inv_by_pair = {k: g.sort_values("date") for k, g in einv.groupby(["buyer_stir", "mxik"])}
+    # rows per retailer x product, sliced only for pairs that have an episode (same rows and order as groupby)
+    pair_pos = chain.groupby(["retailer_stir", "mxik"]).indices
+    inv_pos = einv.groupby(["buyer_stir", "mxik"]).indices
+
+    def inv_by_pair(key):
+        return einv.iloc[inv_pos[key]].sort_values("date") if key in inv_pos else None
     others_cache: dict[tuple, np.ndarray] = {}
 
     def others(m, r):
@@ -212,7 +270,7 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
 
     for ep in episodes:
         r, m, start, old, paid = ep["retailer_stir"], ep["mxik"], ep["start"], ep["old_price"], ep["sale_price"]
-        g = by_pair[r, m]
+        g = chain.iloc[pair_pos[r, m]]
         cat = g.category.iloc[0]
         is_agri = str(cat).lower() in agri
         before = g[g.date < start]
@@ -222,6 +280,15 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
         min30_date = w30.loc[w30.price_paid.idxmin(), "date"] if coverage else None
         checkable = coverage >= C.MIN_WINDOW_COVERAGE
         stated = parse_pct(ep["label"])
+        # announcements of this promotion (website, Telegram, price tag, pre-registration)
+        anns = ann_by_pair.get((r, m))
+        if anns is not None:
+            slack = C.ANNOUNCE_MATCH_DAYS * DAY
+            anns = anns[(anns.start <= ep["end"] + slack) & (anns.end >= start - slack)]
+            if anns.empty:
+                anns = None
+        if stated is None and anns is not None and anns.claimed_pct.notna().any():
+            stated = float(anns.claimed_pct.dropna().iloc[0])
         real_old = (old - paid) / old * 100
         real_min30 = (min30 - paid) / min30 * 100 if coverage else np.nan
         feat = {"old_vs_min30": old / min30 if coverage else np.nan,
@@ -242,7 +309,7 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
         charged90 = w90[(w90.price_paid - old).abs() <= old * C.TOLERANCE]
         n90 = w90.date.nunique()
         feat["old_charged_share90"] = charged90.date.nunique() / n90 if n90 else np.nan
-        if n90 >= C.MIN_WINDOW_COVERAGE and charged90.empty:
+        if n90 >= C.MIN_WINDOW_COVERAGE and charged90.empty and not is_agri:   # agri: seasonal old prices are legal
             flags.append(_flag("old_never_charged",
                                {"old_price": old, "max_paid_90d": float(w90.price_paid.max()),
                                 "days_checked": int(n90), "from": _d(w90.date.min()), "to": _d(w90.date.max())},
@@ -252,7 +319,7 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
         nb, nc = norm_biz.get(r, np.nan), norm_cat.get(cat, np.nan)
         normal = np.nanmax([nb, nc, 1.0])
         feat["old_margin_ratio"] = feat["sale_margin_ratio"] = np.nan
-        inv = inv_by_pair.get((r, m))
+        inv = inv_by_pair((r, m))
         if inv is not None:
             inv_win = inv[(inv.date <= start) & (inv.date >= start - C.NEVER_CHARGED_DAYS * DAY)]
             if inv_win.empty:
@@ -331,6 +398,22 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
                                              "real_saving_pct": real_min30, "coverage_days": coverage},
                                receipt_dates=[min30_date, start]))
 
+        # 9. discount on alcohol / tobacco (promotions there are prohibited outright)
+        kind_r = restricted.get(str(cat).lower())
+        if kind_r:
+            flags.append(_flag("restricted_goods", {"goods": kind_r, "label": ep["label"] or "", "sale_price": paid,
+                                                    "old_price": old}, receipt_dates=[start]))
+
+        # 10. announcement / price tag in a foreign currency (prices must be in so'm)
+        if anns is not None:
+            fx = anns[anns.currency.fillna(C.NATIONAL_CURRENCY).str.upper() != C.NATIONAL_CURRENCY]
+            if len(fx):
+                a = fx.iloc[0]
+                flags.append(_flag("foreign_currency",
+                                   {"currency": a.currency, "channel": a.channel, "claimed_old": a.claimed_old_price,
+                                    "claimed_new": a.claimed_new_price, "announcement": str(a.promo_id)},
+                                   receipt_dates=[a.start]))
+
         # 8. (model) old price above the predicted fair price
         fair_price = np.nan
         if ep["first_index"] in fair_markups:
@@ -348,7 +431,21 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
 
         for f in flags:
             f["points"] = flag_points(f)
+            f["legal_role"], _cites, f["legal_basis"] = C.FLAG_LEGAL[f["kind"]]
         score = int(round(min(100, sum(f["points"] for f in flags))))
+        kinds = {f["kind"] for f in flags}
+        legal_kinds = [f for f in flags if f["legal_role"] == "violation"]
+        if legal_kinds and all(f["kind"] == "old_above_min30"
+                               and f["numbers"]["excess_pct"] <= C.SOFT_MAX_EXCESS * 100 for f in legal_kinds):
+            legal_status = "minor_deviation"    # old price <= 5% above the 30-day minimum: usually a short price dip
+        elif legal_kinds:
+            legal_status = "violation"
+        elif "pump" in kinds:
+            legal_status = "suspected"          # 187-22 3rd para: artificial raise is for the inspector to judge
+        elif not checkable and not is_agri:
+            legal_status = "insufficient_data"  # ask for the 30-day price record (187-23)
+        else:
+            legal_status = "no_violation_found"
         out.append({
             "promotion_id": f"{r}-{m}-{start:%Y%m%d}",    # seller-mxik-start: unique and stable across runs
             "retailer_stir": r, "retailer_name": bname.get(r, ""), "mxik": m, "product_name": pname.get(m, ""),
@@ -358,12 +455,14 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
             "real_pct_vs_min30": round(real_min30, 1) if coverage else np.nan, "coverage_days": coverage,
             "checkable_30d": checkable, "agri_exempt": is_agri, "fair_price": fair_price,
             "flag_kinds": ",".join(f["kind"] for f in flags), "flags": flags,
-            "rule_score": score, "rule_level": C.risk_level(score),
+            "rule_score": score, "rule_level": C.risk_level(score), "legal_status": legal_status,
+            "legal_basis": "; ".join(dict.fromkeys(f["legal_basis"] for f in flags if f["legal_role"] == "violation")),
+            "announcements": ",".join(anns.promo_id.astype(str)) if anns is not None else "",
             **{f"f_{k}": v for k, v in feat.items()},
         })
     res = pd.DataFrame(out)
     if res.empty:
-        return res
+        return (res, chain) if return_chain else res
     feats = res[[f"f_{k}" for k in ml.EP_FEATURES]].rename(columns=lambda c: c[2:])
     if "clf" in models:
         res["model_p"] = ml.predict_proba(models, feats).round(3)
@@ -379,7 +478,8 @@ def analyze(data: dict[str, pd.DataFrame] | None = None, models: dict | str | No
     res["score"] = [ml.combine(rs, p, u, fl, clear_p, sme)
                     for rs, p, u, fl in zip(res.rule_score, res.model_p, res.unusual, res["flags"])]
     res["level"] = res.score.map(C.risk_level)
-    return res.sort_values(["score", "rule_score"], ascending=False).reset_index(drop=True)
+    res = res.sort_values(["score", "rule_score"], ascending=False).reset_index(drop=True)
+    return (res, chain) if return_chain else res
 
 
 def main() -> None:

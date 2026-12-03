@@ -7,8 +7,8 @@ All sources are public. Collectors obey robots.txt, send `User-Agent: research-c
 
 | shop     |   rows |   products |   with_old | first      | last       |
 |:---------|-------:|-----------:|-----------:|:-----------|:-----------|
-| alifshop |   1005 |       1003 |        391 | 2026-12-03 | 2026-12-03 |
-| openshop |   1015 |       1015 |         37 | 2026-12-03 | 2026-12-03 |
+| alifshop |   1205 |       1203 |        488 | 2026-12-03 | 2026-12-03 |
+| openshop |   1215 |       1215 |         43 | 2026-12-03 | 2026-12-03 |
 
 Products observed on 2+ dates: 0; 5+ dates: 0
 
@@ -22,9 +22,10 @@ Products observed on 2+ dates: 0; 5+ dates: 0
 
 | shop     |   rows |   products |   with_old | first      | last       |
 |:---------|-------:|-----------:|-----------:|:-----------|:-----------|
-| openshop |    388 |         43 |         29 | 2022-05-22 | 2026-11-11 |
+| alifshop |     17 |          2 |         11 | 2025-03-20 | 2026-06-08 |
+| openshop |    581 |         68 |         42 | 2022-05-19 | 2026-11-11 |
 
-Products observed on 2+ dates: 42; 5+ dates: 42
+Products observed on 2+ dates: 70; 5+ dates: 69
 
 ## 3. Telegram shop channels — `data/raw/telegram_shops/`
 `python collect/telegram_shops.py` — public web preview `t.me/s/<channel>`, text only, up to 300 recent posts per channel, phones scrubbed; promo posts flagged by regex (chegirma, aksiya, скидк, -NN%, ...) with a first-pass list of money amounts. `examples_for_labeling.jsonl`: 30 posts labelled by hand (`python collect/label_examples.py`) — the seed TEST set for the discount-claim reader.
@@ -57,6 +58,7 @@ Total: 3431 posts, 844 promo posts. Excluded after checking: `alifshop` (Alif Sh
 |:---------------------------|:-------------|:-----------|:-------|---------:|
 | admin_code_excerpts        | MJtK         | 1994-09-22 | ru     |        4 |
 | advertising_law            | OʻRQ-776     | 2022-06-07 | uz     |       53 |
+| ai_amendments_zru1115      | OʻRQ-1115    | 2026-01-21 | ru     |        5 |
 | competition_law            | OʻRQ-850     | 2023-07-03 | uz     |       52 |
 | consumer_rights_law        | 221-I        | 1996-04-26 | uz     |       30 |
 | res662_discount_amendments | VMQ-662      | 2025-10-21 | uz     |      142 |

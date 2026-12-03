@@ -74,7 +74,31 @@ FLAG_WEIGHTS = {
     "label_gap": 40,          # base; plus min(LABEL_GAP_MAX_EXTRA, gap * LABEL_GAP_SCALE)
     "no_saving": 25,
     "above_fair_price": 25,   # model-based: old price above the predicted fair price
+    "foreign_currency": 40,   # announcement / price tag in a foreign currency
+    "restricted_goods": 50,   # discount or promotion on alcohol / tobacco
 }
+
+# Legal role of each flag. "violation": the flag itself breaks a cited rule. "evidence": supports a case
+# (e.g. 187-22 3rd para, artificial raise) but is not a violation by itself; the inspector decides.
+# Citations are (doc_slug, unit_id) in data/raw/laws/chunks.jsonl, so the text can be quoted verbatim.
+FLAG_LEGAL = {
+    "old_above_min30": ("violation", [("retail_rules_res75", "187-22")], "VM-75 187-22 (2nd para)"),
+    "endless": ("violation", [("retail_rules_res75", "187-22")], "VM-75 187-22 (2nd para)"),
+    "label_gap": ("violation", [("retail_rules_res75", "187-25")], "VM-75 187-25"),
+    "foreign_currency": ("violation", [("advertising_law", "16")], "Advertising Law OʻRQ-776 art. 16"),
+    "restricted_goods": ("violation", [("retail_rules_res75", "187-22"), ("retail_rules_res75", "60-3"),
+                                       ("retail_rules_res75", "60-4")], "VM-75 187-22 (1st para), 60-3, 60-4"),
+    "pump": ("evidence", [("retail_rules_res75", "187-22")], "VM-75 187-22 (3rd para)"),
+    "old_never_charged": ("evidence", [("retail_rules_res75", "187-22")], "VM-75 187-22 (2nd, 3rd para)"),
+    "impossible_markup": ("evidence", [], "purchase cost (e-invoices): supporting evidence"),
+    "no_saving": ("evidence", [("retail_rules_res75", "187-22")], "VM-75 187-22 (3rd para)"),
+    "above_fair_price": ("evidence", [], "model estimate: supporting evidence"),
+}
+# insufficient history -> the seller must show its 30-day price record (187-23) on request
+RECORDS_REQUEST_BASIS = [("retail_rules_res75", "187-23")]
+RESTRICTED_CATEGORIES = {"alkogol": "alcohol", "tamaki": "tobacco", "алкоголь": "alcohol", "табак": "tobacco"}
+NATIONAL_CURRENCY = "UZS"
+ANNOUNCE_MATCH_DAYS = 3     # an announcement belongs to a promotion if its period overlaps (± this many days)
 
 # --- Local models (train.py) ------------------------------------------------
 FAIR_PRICE_X_DEFAULT = 0.25   # above_fair_price threshold if models/meta.json has none (tuned on TRAIN)
@@ -142,3 +166,18 @@ def trust_level(trust: float | None) -> str:
 
 # Agricultural products are exempt from the 30-day lowest-price rule.
 AGRI_CATEGORIES = {"meva-sabzavot", "qishloq xo'jaligi", "фрукты и овощи", "agriculture"}
+
+# --- Platform app (platform_app.py) ------------------------------------------------
+import os as _os
+# the app's data: a 60-shop demo world by default (py generate_platform_data.py --retailers 60 --seed 11
+# --out data/platform_demo); set CHEGIRMA_PLATFORM_DATA=data/platform for the full 150-shop world (needs ~3 GB RAM)
+PLATFORM_DATA_DIR = Path(_os.environ.get("CHEGIRMA_PLATFORM_DATA", DATA_DIR / "platform_demo"))
+# company colour rating: confirmed violations per 100 promotions over the last 12 months
+RATING_WINDOW_DAYS = 365
+RATING_MIN_PROMOS = 5                       # fewer promotions -> "grey" (not enough data)
+RATING_RATE_BANDS = [(2.0, "green"), (8.0, "yellow"), (float("inf"), "red")]     # rate per 100 promotions
+RATING_COUNT_BANDS = [(5, "green"), (9, "yellow"), (float("inf"), "red")]      # draft rule by plain count
+REPEAT_WINDOW_DAYS = 365                    # 2+ confirmed cases in this window = repeat offender
+PRIORITY_BANDS = [(70, "high"), (40, "medium"), (0, "low")]                     # queue score -> priority
+PREREGISTER_DAYS_AHEAD = 10                 # promotions are reported to the tax authority 10 days ahead
+CASE_STATUSES = ("detected", "rejected", "warning_sent", "responded", "corrected", "escalated", "closed", "records_requested")

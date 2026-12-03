@@ -1,0 +1,13 @@
+{
+ "product": 0.167,
+ "old_price": 0.8,
+ "new_price": 0.667,
+ "discount_pct": 0.867,
+ "discount_upto": 0.867,
+ "discount_amount": 0.933,
+ "currency": 1.0,
+ "start_date": 0.667,
+ "end_date": 0.733,
+ "all_fields_exact": 0.1,
+ "mean_field_accuracy": 0.745
+}

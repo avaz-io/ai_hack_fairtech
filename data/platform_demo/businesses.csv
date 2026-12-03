@@ -1,0 +1,104 @@
+stir,name,role,region,size,shop_type,branches,has_business_account
+935355336,Kamalak Ishlab Chiqarish 01 (demo),manufacturer,Toshkent shahri,,,1,False
+967161070,Nur Ishlab Chiqarish 02 (demo),manufacturer,Samarqand viloyati,,,1,False
+955865219,Durdona Ishlab Chiqarish 03 (demo),manufacturer,Farg'ona viloyati,,,1,False
+923387476,Tulpor Ishlab Chiqarish 04 (demo),manufacturer,Buxoro viloyati,,,1,False
+964897168,Bahor Ishlab Chiqarish 05 (demo),manufacturer,Andijon viloyati,,,1,False
+973175917,Zumrad Ishlab Chiqarish 06 (demo),manufacturer,Namangan viloyati,,,1,False
+991693513,Mezon Ishlab Chiqarish 07 (demo),manufacturer,Qashqadaryo viloyati,,,1,False
+965369138,Chinor Ishlab Chiqarish 08 (demo),manufacturer,Xorazm viloyati,,,1,False
+902504501,Olma Ishlab Chiqarish 09 (demo),manufacturer,Toshkent shahri,,,1,False
+928722821,Quyosh Ishlab Chiqarish 10 (demo),manufacturer,Samarqand viloyati,,,1,False
+985841764,Oydin Ishlab Chiqarish 11 (demo),manufacturer,Farg'ona viloyati,,,1,False
+952663483,Anor Ishlab Chiqarish 12 (demo),manufacturer,Buxoro viloyati,,,1,False
+900307026,Sarvar Ishlab Chiqarish 13 (demo),manufacturer,Andijon viloyati,,,1,False
+998238797,Sadaf Ishlab Chiqarish 14 (demo),manufacturer,Namangan viloyati,,,1,False
+931941626,Yashil Ishlab Chiqarish 15 (demo),manufacturer,Qashqadaryo viloyati,,,1,False
+922226588,Shams Ishlab Chiqarish 16 (demo),manufacturer,Xorazm viloyati,,,1,False
+972807949,Lochin Ishlab Chiqarish 17 (demo),manufacturer,Toshkent shahri,,,1,False
+981291170,Lola Ishlab Chiqarish 18 (demo),manufacturer,Samarqand viloyati,,,1,False
+938014205,Ulgurji Markaz 01 (demo),wholesaler,Buxoro viloyati,,,1,False
+936016272,Ulgurji Markaz 02 (demo),wholesaler,Andijon viloyati,,,1,False
+911446698,Ulgurji Markaz 03 (demo),wholesaler,Namangan viloyati,,,1,False
+940022893,Ulgurji Markaz 04 (demo),wholesaler,Qashqadaryo viloyati,,,1,False
+938914914,Ulgurji Markaz 05 (demo),wholesaler,Xorazm viloyati,,,1,False
+954042428,Ulgurji Markaz 06 (demo),wholesaler,Toshkent shahri,,,1,False
+949292892,Ulgurji Markaz 07 (demo),wholesaler,Samarqand viloyati,,,1,False
+917957758,Ulgurji Markaz 08 (demo),wholesaler,Farg'ona viloyati,,,1,False
+920481262,Ulgurji Markaz 09 (demo),wholesaler,Buxoro viloyati,,,1,False
+945653314,Ulgurji Markaz 10 (demo),wholesaler,Andijon viloyati,,,1,False
+923301117,Ulgurji Markaz 11 (demo),wholesaler,Namangan viloyati,,,1,False
+945094659,Ulgurji Markaz 12 (demo),wholesaler,Qashqadaryo viloyati,,,1,False
+905240289,Ulgurji Markaz 13 (demo),wholesaler,Xorazm viloyati,,,1,False
+947779886,Ulgurji Markaz 14 (demo),wholesaler,Toshkent shahri,,,1,False
+954398146,Ulgurji Markaz 15 (demo),wholesaler,Samarqand viloyati,,,1,False
+966625932,Ulgurji Markaz 16 (demo),wholesaler,Farg'ona viloyati,,,1,False
+971494019,Ulgurji Markaz 17 (demo),wholesaler,Buxoro viloyati,,,1,False
+934800405,Ulgurji Markaz 18 (demo),wholesaler,Andijon viloyati,,,1,False
+929805026,Ulgurji Markaz 19 (demo),wholesaler,Namangan viloyati,,,1,False
+958301018,Ulgurji Markaz 20 (demo),wholesaler,Qashqadaryo viloyati,,,1,False
+981044055,Ulgurji Markaz 21 (demo),wholesaler,Xorazm viloyati,,,1,False
+903215878,Ulgurji Markaz 22 (demo),wholesaler,Toshkent shahri,,,1,False
+918826750,Ulgurji Markaz 23 (demo),wholesaler,Samarqand viloyati,,,1,False
+907143774,Ulgurji Markaz 24 (demo),wholesaler,Farg'ona viloyati,,,1,False
+985892729,Ulgurji Markaz 25 (demo),wholesaler,Buxoro viloyati,,,1,False
+947474161,Gulshan Savdo Tarmog'i 001 (demo),retailer,Toshkent shahri,chain,electronics,37,True
+903933762,Olma Savdo Uyi 002 (demo),retailer,Samarqand viloyati,small,grocery,1,True
+902286751,Tulpor Minimarket 003 (demo),retailer,Toshkent shahri,medium,electronics,2,True
+944363385,Lola Bozorcha 004 (demo),retailer,Samarqand viloyati,small,grocery,1,False
+998977199,Kamalak Supermarket 005 (demo),retailer,Xorazm viloyati,small,electronics,1,True
+957786216,Anor Market 006 (demo),retailer,Xorazm viloyati,medium,electronics,4,True
+919082023,Bodom Minimarket 007 (demo),retailer,Buxoro viloyati,small,electronics,1,False
+918962633,Marvarid Savdo Tarmog'i 008 (demo),retailer,Xorazm viloyati,chain,electronics,38,False
+991588313,Chinor Bozorcha 009 (demo),retailer,Samarqand viloyati,small,electronics,1,True
+982418430,Tulpor Market 010 (demo),retailer,Namangan viloyati,medium,grocery,3,False
+907122565,Shams Savdo Tarmog'i 011 (demo),retailer,Samarqand viloyati,chain,hyper,27,False
+984712509,Kamalak Savdo Uyi 012 (demo),retailer,Namangan viloyati,medium,grocery,3,False
+960323953,Kamalak Savdo Tarmog'i 013 (demo),retailer,Qashqadaryo viloyati,chain,hyper,39,False
+906867277,Bahor Savdo 014 (demo),retailer,Buxoro viloyati,medium,grocery,2,True
+998809069,Lola Market 015 (demo),retailer,Farg'ona viloyati,medium,electronics,3,False
+951508001,Anor Market 016 (demo),retailer,Samarqand viloyati,small,grocery,1,True
+962138852,Zumrad Bozorcha 017 (demo),retailer,Xorazm viloyati,small,grocery,1,True
+998557191,Shams Savdo Tarmog'i 018 (demo),retailer,Xorazm viloyati,chain,grocery,34,False
+956931213,Bodom Savdo Uyi 019 (demo),retailer,Andijon viloyati,small,electronics,1,False
+902856271,Bodom Supermarket 020 (demo),retailer,Qashqadaryo viloyati,medium,grocery,2,True
+950719367,Zumrad Bozorcha 021 (demo),retailer,Farg'ona viloyati,small,grocery,1,False
+903237265,Lochin Supermarket 022 (demo),retailer,Farg'ona viloyati,medium,electronics,2,False
+969228520,Zumrad Supermarket 023 (demo),retailer,Namangan viloyati,medium,electronics,3,False
+971297749,Quyosh Market 024 (demo),retailer,Farg'ona viloyati,small,grocery,1,False
+971754561,Shams Savdo Uyi 025 (demo),retailer,Qashqadaryo viloyati,small,electronics,1,False
+996745634,Nur Savdo Tarmog'i 026 (demo),retailer,Farg'ona viloyati,chain,electronics,28,False
+996511687,Bodom Minimarket 027 (demo),retailer,Namangan viloyati,small,electronics,1,False
+951393617,Quyosh Bozorcha 028 (demo),retailer,Farg'ona viloyati,medium,grocery,4,True
+999165834,Shams Supermarket 029 (demo),retailer,Buxoro viloyati,medium,grocery,4,False
+973284688,Tulpor Do'koni 030 (demo),retailer,Toshkent shahri,small,grocery,1,False
+912091622,Marvarid Savdo Uyi 031 (demo),retailer,Samarqand viloyati,small,electronics,1,False
+977520605,Sadaf Bozorcha 032 (demo),retailer,Samarqand viloyati,small,grocery,1,False
+941269878,Sarvar Market 033 (demo),retailer,Samarqand viloyati,medium,electronics,4,False
+906473960,Olma Savdo 034 (demo),retailer,Qashqadaryo viloyati,small,electronics,1,True
+944748433,Oydin Minimarket 035 (demo),retailer,Farg'ona viloyati,small,grocery,1,True
+981092013,Marvarid Savdo Uyi 036 (demo),retailer,Buxoro viloyati,medium,grocery,3,False
+930815396,Sarvar Savdo Tarmog'i 037 (demo),retailer,Farg'ona viloyati,chain,hyper,10,False
+936012195,Marvarid Savdo 038 (demo),retailer,Buxoro viloyati,small,electronics,1,False
+930150746,Anor Market 039 (demo),retailer,Toshkent shahri,medium,electronics,3,False
+957503433,Nilufar Do'koni 040 (demo),retailer,Xorazm viloyati,small,grocery,1,False
+964313310,Chinor Do'koni 041 (demo),retailer,Toshkent shahri,small,electronics,1,True
+975732382,Anor Bozorcha 042 (demo),retailer,Toshkent shahri,medium,grocery,3,False
+993318304,Marvarid Supermarket 043 (demo),retailer,Farg'ona viloyati,medium,grocery,2,False
+950546869,Quyosh Savdo 044 (demo),retailer,Namangan viloyati,small,grocery,1,False
+927016147,Mezon Minimarket 045 (demo),retailer,Farg'ona viloyati,small,grocery,1,False
+941238027,Kamalak Savdo Tarmog'i 046 (demo),retailer,Toshkent shahri,chain,hyper,25,True
+956509290,Durdona Savdo Uyi 047 (demo),retailer,Qashqadaryo viloyati,small,electronics,1,False
+929363278,Shams Bozorcha 048 (demo),retailer,Xorazm viloyati,small,grocery,1,False
+908699565,Lochin Supermarket 049 (demo),retailer,Andijon viloyati,small,grocery,1,False
+984719324,Lola Market 050 (demo),retailer,Buxoro viloyati,medium,electronics,2,False
+928882617,Chinor Supermarket 051 (demo),retailer,Samarqand viloyati,small,electronics,1,True
+904261544,Yashil Minimarket 052 (demo),retailer,Samarqand viloyati,medium,grocery,2,False
+933349637,Lola Market 053 (demo),retailer,Andijon viloyati,small,grocery,1,True
+983067855,Sadaf Supermarket 054 (demo),retailer,Samarqand viloyati,small,electronics,1,False
+936305902,Nur Supermarket 055 (demo),retailer,Farg'ona viloyati,small,grocery,1,False
+990299229,Zumrad Savdo Uyi 056 (demo),retailer,Qashqadaryo viloyati,small,electronics,1,False
+956657121,Chinor Savdo Tarmog'i 057 (demo),retailer,Toshkent shahri,chain,hyper,32,False
+922829134,Quyosh Savdo Tarmog'i 058 (demo),retailer,Namangan viloyati,chain,grocery,13,False
+993021654,Sadaf Savdo Uyi 059 (demo),retailer,Toshkent shahri,small,electronics,1,False
+984931510,Oydin Supermarket 060 (demo),retailer,Toshkent shahri,small,grocery,1,False

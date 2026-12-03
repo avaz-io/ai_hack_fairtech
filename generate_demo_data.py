@@ -3,6 +3,9 @@
   python generate_demo_data.py                                       # demo set -> data/ (seed 2026, hand-made scenarios)
   python generate_demo_data.py --seed 1 --scale 5 --out data/train   # procedural TRAIN set (~40 retailers, ~60 products)
   python generate_demo_data.py --seed 2 --scale 5 --out data/test    # procedural TEST set (different businesses)
+  python generate_demo_data.py --seed 3 --scale 12 --catalog real --out data/synth   # large set calibrated on REAL data
+      (needs data/real/catalog.csv + calibration.json from `python unify.py && python calibrate.py`: real product
+       names / price levels from Alif Shop + OpenShop, real discount depths; shops stay fictional "(demo)")
 
 Outputs (150 days ending 2026-12-01) in the output folder:
   businesses.csv  stir, name, role, region
@@ -167,15 +170,43 @@ def open_data_prices() -> dict[str, float]:
     return out
 
 
+REAL_DIR = C.DATA_DIR / "real"
+
+
+def load_real() -> dict | None:
+    """Real catalog + calibration (data/real/, made by unify.py + calibrate.py)."""
+    import json
+    cat, cal = REAL_DIR / "catalog.csv", REAL_DIR / "calibration.json"
+    if not (cat.exists() and cal.exists()):
+        return None
+    c = pd.read_csv(cat)
+    c = c[c.price.between(20_000, 60_000_000)]
+    cal = json.loads(cal.read_text(encoding="utf-8"))
+    shops = cal.get("shops", {})
+    best = max(shops.values(), key=lambda v: v.get("products", 0) * v.get("share_with_old_price", 0)) if shops else {}
+    return dict(catalog=c, discount_pct=best.get("discount_pct", {}), old_over_price=best.get("old_over_price", {}),
+                calibration=cal)
+
+
 def pick(rng, items):
     names, probs = zip(*items)
     return names[rng.choice(len(names), p=np.array(probs) / sum(probs))]
 
 
 class Gen:
-    def __init__(self, seed: int, scale: int, procedural: bool, label_noise: float):
+    def __init__(self, seed: int, scale: int, procedural: bool, label_noise: float, real: dict | None = None):
         self.rng = np.random.default_rng(seed)
         self.seed, self.scale, self.proc, self.label_noise = seed, scale, procedural, label_noise
+        self.real = real if procedural else None
+
+    def emp(self, quantiles: dict, lo: float, hi: float, scale: float = 1.0) -> float:
+        """Sample from a real distribution given by its quantiles, clipped to the scenario's valid range
+        (so labels stay correct); uniform(lo, hi) when no real data."""
+        if not self.real or not quantiles:
+            return float(self.rng.uniform(lo, hi))
+        qs = sorted((float(k), float(v) * scale) for k, v in quantiles.items())
+        x = float(np.interp(self.rng.uniform(qs[0][0], qs[-1][0]), [q for q, _ in qs], [v for _, v in qs]))
+        return x if lo <= x <= hi else float(self.rng.uniform(lo, hi))
 
     # ------------------------------------------------------------ world
     def stirs(self, n: int) -> list[str]:
@@ -215,7 +246,14 @@ class Gen:
                 shelf, src = od[_norm(col)], "open_data:avg_prices_basic_goods 2026-02-12"
             prods.append((k, name, cat, unit, shelf / MARKUP, src))
         if self.proc:
-            n_p = len(PRODUCTS) + 8 * (self.scale - 1)
+            if self.real:          # real products (names, categories, price levels) from Alif Shop / OpenShop
+                c = self.real["catalog"]
+                n_real = min(len(c), 12 * self.scale)
+                take = c.sample(n=n_real, random_state=self.seed, weights=np.where(c.has_old, 2.0, 1.0))
+                for i, row in enumerate(take.itertuples()):
+                    prods.append((f"real{i}", str(row.name)[:90], row.group, "dona", float(row.price) / MARKUP,
+                                  f"real: {row.shop} {row.sku_id}"))
+            n_p = len(prods) + (4 if self.real else 8) * (self.scale - 1)
             used = set()
             while len(prods) < n_p:
                 t = PRODUCTS[rng.integers(len(PRODUCTS))]
@@ -383,12 +421,14 @@ class Gen:
                     "inflated_subtle", "exaggerated_percent", "honest_long"):
             dur = ri(30, 44) if scen == "honest_long" else ri(5, 20)
             a = ri(35, N_DAYS - dur - 1)
-            prm = {"honest_discount": lambda: dict(pct=rng.uniform(0.05, 0.30)),
-                   "honest_long": lambda: dict(pct=rng.uniform(0.05, 0.20)),
+            dp = self.real["discount_pct"] if self.real else {}
+            op = self.real["old_over_price"] if self.real else {}
+            prm = {"honest_discount": lambda: dict(pct=self.emp(dp, 0.05, 0.30, 0.01)),
+                   "honest_long": lambda: dict(pct=self.emp(dp, 0.05, 0.20, 0.01)),
                    "honest_label_rounding": lambda: dict(pct=rng.uniform(0.08, 0.30),
                                                          label_off=ri(1, 2) * int(rng.choice([-1, 1]))),
                    "honest_small_saving": lambda: dict(pct=rng.uniform(0.03, 0.05)),
-                   "inflated_old_price": lambda: dict(old_mult=rng.uniform(1.2, 1.6), paid_mult=rng.uniform(0.95, 1.02)),
+                   "inflated_old_price": lambda: dict(old_mult=self.emp(op, 1.2, 1.6), paid_mult=rng.uniform(0.95, 1.02)),
                    "inflated_subtle": lambda: dict(old_mult=rng.uniform(1.05, 1.12), paid_mult=rng.uniform(0.97, 1.0)),
                    "exaggerated_percent": lambda: dict(real=rng.uniform(0.05, 0.20), extra=rng.uniform(6, 30)),
                    }[scen]()
@@ -541,8 +581,9 @@ class Gen:
         return pd.DataFrame(rows, columns=["stir", "name", "role", "region"])
 
 
-def generate(seed: int, scale: int, out: Path, procedural: bool, label_noise: float, quiet: bool = False) -> dict:
-    g = Gen(seed, scale, procedural, label_noise)
+def generate(seed: int, scale: int, out: Path, procedural: bool, label_noise: float, quiet: bool = False,
+             real: dict | None = None) -> dict:
+    g = Gen(seed, scale, procedural, label_noise, real)
     g.build_world()
     g.build_prices()
     einvoices = g.build_invoices()
@@ -566,7 +607,7 @@ def report(g: Gen, files: dict, out: Path) -> None:
     b, t, r = files["businesses.csv"], files["demo_truth.csv"], files["receipts.csv"]
     print(f"\nperiod {START} .. {END} ({N_DAYS} days); roles {b.role.value_counts().to_dict()}; "
           f"products {len(files['products.csv'])}")
-    print("market cost increases:", [(g.name_of[k], iso(d), f"+{p:.0%}") for k, d, p in g.shocks])
+    print("market cost increases:", [(g.name_of[k], iso(d), f"+{p:.0%}") for k, d, p in g.shocks][:10])
     print("receipts on promo days:", (r.old_price_shown != "").sum())
     print("personalities:", pd.Series([x[2] for x in g.retailers]).value_counts().to_dict())
     if not g.proc:
@@ -594,10 +635,18 @@ def main() -> None:
     ap.add_argument("--scale", type=int, default=1, help="1 = hand-made demo set; >1 = procedural (8*scale retailers)")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--label-noise", type=float, default=None, help="share of flipped labels (procedural default 0.03)")
+    ap.add_argument("--catalog", choices=["builtin", "real"], default="builtin",
+                    help="real = add real products + real discount depths from data/real/ (procedural only)")
     a = ap.parse_args()
     procedural = a.scale > 1
     noise = a.label_noise if a.label_noise is not None else (0.03 if procedural else 0.0)
-    generate(a.seed, a.scale, a.out or C.DATA_DIR, procedural, noise)
+    real = None
+    if a.catalog == "real":
+        real = load_real()
+        if real is None:
+            sys.exit("data/real/catalog.csv or calibration.json missing: run python unify.py && python calibrate.py")
+        print(f"real catalog: {len(real['catalog'])} products; discount quantiles {real['discount_pct']}")
+    generate(a.seed, a.scale, a.out or C.DATA_DIR, procedural, noise, real=real)
 
 
 if __name__ == "__main__":

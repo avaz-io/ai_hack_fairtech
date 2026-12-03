@@ -208,3 +208,21 @@ without a login: `/api/receipt/R-917954603-20261013-99973006443474239`.
 | _[Name]_ | _[role]_ | _[contact]_ |
 | _[Name]_ | _[role]_ | _[contact]_ |
 | _[Name]_ | _[role]_ | _[contact]_ |
+
+## Platform (v2): full workflow app
+
+`platform_app.py` + `static/platform.html` — the whole platform on SIMULATED tax data (fictional "(demo)" shops):
+mock soliq.uz connector, mock OneID login (inspector / supervisor / business / consumer), deterministic legal
+rules with lex.uz citations, LightGBM manipulation model with SHAP reasons, inspector approval workflow
+(approve / reject → training labels, warning letter with verbatim citations, deadline, correction, escalation),
+notifications (in-app + mock e-mail/SMS), company colour rating (confirmed violations per 100 promotions over 12
+months, plus the count rule), price monitoring charts, announcement reader, consumer receipt check and moderated
+reports, business pre-registration check, 30-day price-record upload, read-only API connection. uz / ru / en.
+
+```
+py generate_platform_data.py --retailers 60 --seed 11 --out data/platform_demo   # demo world (app default)
+py train_manip.py                                                                 # model -> models/v2
+py -m uvicorn platform_app:app --port 8010                                        # http://127.0.0.1:8010
+py test_platform_app.py ; py test_platform.py                                     # 10 + 11 checks
+```
+Click path: `DEMO_PLATFORM.md`. Data schema: `data/SCHEMA.md`. Test results and limitations: `TESTING.md`.

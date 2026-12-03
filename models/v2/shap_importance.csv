@@ -1,0 +1,30 @@
+feature,mean_abs_shap,text
+old_vs_min30,0.8029,old price vs 30-day lowest
+base_excess150,0.3744,price rise above cost rise (61-150 d)
+old_margin_ratio,0.3321,old price margin vs normal
+old_vs_base150,0.1955,old price vs price 61-150 days before
+is_agri,0.1703,agricultural product
+sale_vs_base150,0.1385,sale price vs price 61-150 days before
+sale_vs_min30,0.1222,sale price vs 30-day lowest
+old_vs_max90,0.0693,old price vs highest price (90 d)
+sale_margin_ratio,0.0549,sale price margin vs normal
+cost_raise,0.0517,purchase cost change
+cost_ratio150,0.0494,purchase cost vs 61-150 days before
+sale_vs_market,0.0472,sale price vs other shops
+label_gap,0.0463,stated vs real %
+pump_excess,0.0461,rise not explained by cost/market
+margin_jump,0.0453,margin jump before the promotion
+real_pct_vs_old,0.0399,discount vs old price
+market_raise,0.0359,market price change
+old_units90,0.0337,units sold at the old price (90 d)
+old_charged_share90,0.0264,share of 90 days at the old price
+days,0.0219,promotion length
+old_vs_market,0.0205,old price vs other shops
+rise_31_60,0.0162,price rise 31-60 days before
+promos_per_year_shop,0.0156,shop's promotions per year
+coverage_days,0.0145,days with receipts in the 30 days
+old_charged_days90,0.0097,days the old price was charged (90 d)
+pump_ratio,0.007,price rise in the 14 days before
+history_days150,0.0047,days with receipts (150 d)
+promos_pair,0.0,promotions on this product
+days_since_prev_promo_pair,0.0,days since previous promotion

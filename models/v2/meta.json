@@ -1,0 +1,129 @@
+{
+ "features": [
+  "old_vs_min30",
+  "sale_vs_min30",
+  "coverage_days",
+  "days",
+  "real_pct_vs_old",
+  "label_gap",
+  "old_charged_share90",
+  "old_margin_ratio",
+  "sale_margin_ratio",
+  "old_vs_market",
+  "pump_ratio",
+  "pump_excess",
+  "market_raise",
+  "cost_raise",
+  "is_agri",
+  "old_charged_days90",
+  "old_units90",
+  "old_vs_max90",
+  "old_vs_base150",
+  "sale_vs_base150",
+  "cost_ratio150",
+  "base_excess150",
+  "rise_31_60",
+  "margin_jump",
+  "sale_vs_market",
+  "history_days150",
+  "promos_per_year_shop",
+  "promos_pair",
+  "days_since_prev_promo_pair"
+ ],
+ "threshold": 0.46,
+ "rounds": 105,
+ "params": {
+  "objective": "binary",
+  "learning_rate": 0.03,
+  "num_leaves": 15,
+  "min_data_in_leaf": 20,
+  "feature_fraction": 0.8,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "lambda_l2": 1.0,
+  "verbose": -1,
+  "seed": 7
+ },
+ "trained": "2026-12-03",
+ "train": "C:\\Users\\acer\\Desktop\\ai_hack_fairtech_copy\\data\\platform",
+ "test": {
+  "model, full history": {
+   "auc": 0.997,
+   "avg_precision": 0.997,
+   "precision": 0.996,
+   "recall": 0.996,
+   "f1": 0.996,
+   "flagged": 225,
+   "positives": 225,
+   "precision@50": 1.0
+  },
+  "rules only (score >= 40), full history": {
+   "auc": 0.955,
+   "avg_precision": 0.862,
+   "precision": 0.444,
+   "recall": 0.964,
+   "f1": 0.608,
+   "flagged": 489,
+   "positives": 225,
+   "precision@50": 1.0
+  },
+  "model, degraded history": {
+   "auc": 0.992,
+   "avg_precision": 0.987,
+   "precision": 0.991,
+   "recall": 0.978,
+   "f1": 0.985,
+   "flagged": 228,
+   "positives": 231,
+   "precision@50": 1.0
+  },
+  "rules only (score >= 40), degraded history": {
+   "auc": 0.941,
+   "avg_precision": 0.851,
+   "precision": 0.48,
+   "recall": 0.922,
+   "f1": 0.631,
+   "flagged": 444,
+   "positives": 231,
+   "precision@50": 0.98
+  }
+ },
+ "degraded_copies": 2,
+ "train_rows": 3682,
+ "cv": {
+  "model (OOF, clean labels, full history)": {
+   "auc": 0.994,
+   "avg_precision": 0.992,
+   "precision": 0.978,
+   "recall": 0.978,
+   "f1": 0.978,
+   "flagged": 226,
+   "positives": 226
+  },
+  "model (OOF, degraded copies)": {
+   "auc": 0.984,
+   "avg_precision": 0.982,
+   "precision": 0.978,
+   "recall": 0.965,
+   "f1": 0.971,
+   "flagged": 448,
+   "positives": 454
+  },
+  "rules only: rule_score >= 40 (full history)": {
+   "auc": 0.962,
+   "avg_precision": 0.882,
+   "precision": 0.443,
+   "recall": 0.973,
+   "f1": 0.609,
+   "flagged": 497,
+   "positives": 226
+  }
+ },
+ "gappy_test": {
+  "cases": 45,
+  "manipulation": 7,
+  "model recall": 1.0,
+  "rules recall": 1.0
+ },
+ "simulated": true
+}

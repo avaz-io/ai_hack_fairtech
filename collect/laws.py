@@ -30,10 +30,13 @@ DOCS = [
     ("consumer_rights_law", "4704", "221-I", "1996-04-26", None),
     ("advertising_law", "6052631", "OʻRQ-776", "2022-06-07", None),
     ("competition_law", "6518381", "OʻRQ-850", "2023-07-03", None),
+    # AI amendments (art. 7-1: decisions prepared by AI are confirmed by a responsible person)
+    ("ai_amendments_zru1115", "8011377", "OʻRQ-1115", "2026-01-21", None),
     # Administrative code: only articles about consumers, trade rules, prices, advertising
     ("admin_code_excerpts", "97661", "MJtK", "1994-09-22",
      re.compile(r"правил торговли|потребител|о рекламе|конкуренц|ценообразован|цен|скидк", re.I)),
 ]
+RU_ONLY = {"admin_code_excerpts", "ai_amendments_zru1115"}   # lex.uz serves these in Russian only
 LANGS = {"uz": "https://lex.uz/docs/-{id}", "ru": "https://lex.uz/ru/docs/{id}"}
 
 
@@ -110,10 +113,13 @@ def main():
     http = Polite(min_interval=3.0, timeout=120)
     all_chunks, report = [], []
     for slug, lid, number, date, keep in DOCS:
-        langs = {"ru": LANGS["ru"]} if slug == "admin_code_excerpts" else {"uz": LANGS["uz"]}
+        langs = {"ru": LANGS["ru"]} if slug in RU_ONLY else {"uz": LANGS["uz"]}
         for lang, pat in langs.items():
             url = pat.format(id=lid)
             r = http.get(url)
+            if r is not None and r.status_code == 404 and "/-" in url:   # newer acts: no "-" before the id
+                url = url.replace("/-", "/")
+                r = http.get(url)
             if r is None or r.status_code != 200:
                 print(f"FAIL {slug}.{lang} {url} {r.status_code if r is not None else ''}")
                 report.append((slug, lang, url, 0, 0))

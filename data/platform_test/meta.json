@@ -1,0 +1,15 @@
+{
+ "generator": "generate_platform_data.py",
+ "seed": 8,
+ "small": false,
+ "start": "2025-12-02",
+ "end": "2026-12-01",
+ "days": 365,
+ "simulated": true,
+ "rows": {
+  "receipts": 2054850,
+  "einvoices": 310213,
+  "promotions": 1167,
+  "truth": 1719
+ }
+}

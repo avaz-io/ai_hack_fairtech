@@ -1,7 +1,7 @@
 {
   "about": "Simulated demo data, fictional businesses (demo). Alerts show signs of a violation, not proof; the final decision is made by the competent authority.",
   "as_of": "2026-12-01",
-  "generated_at": "2026-12-02T21:35:08+05:00",
+  "generated_at": "2026-12-03T12:40:19+05:00",
   "id_counters": {
     "promo": 9,
     "trust": 5
@@ -52,7 +52,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "old_never_charged",
@@ -71,7 +73,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 30
+          "points": 30,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (2nd, 3rd para)"
         },
         {
           "kind": "impossible_markup",
@@ -92,7 +96,9 @@
               "EF-2026-000836"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "purchase cost (e-invoices): supporting evidence"
         },
         {
           "kind": "above_fair_price",
@@ -111,7 +117,9 @@
               "EF-2026-000836"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "model estimate: supporting evidence"
         }
       ],
       "rule_score": 100,
@@ -120,7 +128,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -176,7 +184,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "old_never_charged",
@@ -195,7 +205,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 30
+          "points": 30,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (2nd, 3rd para)"
         },
         {
           "kind": "impossible_markup",
@@ -216,7 +228,9 @@
               "EF-2026-001531"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "purchase cost (e-invoices): supporting evidence"
         },
         {
           "kind": "no_saving",
@@ -233,7 +247,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         },
         {
           "kind": "above_fair_price",
@@ -252,7 +268,9 @@
               "EF-2026-001531"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "model estimate: supporting evidence"
         }
       ],
       "rule_score": 100,
@@ -261,7 +279,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -317,7 +335,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "impossible_markup",
@@ -338,7 +358,9 @@
               "EF-2026-001183"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "purchase cost (e-invoices): supporting evidence"
         },
         {
           "kind": "pump",
@@ -362,7 +384,9 @@
               "EF-2026-001183"
             ]
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         },
         {
           "kind": "no_saving",
@@ -379,7 +403,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         },
         {
           "kind": "above_fair_price",
@@ -398,7 +424,9 @@
               "EF-2026-001183"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "model estimate: supporting evidence"
         }
       ],
       "rule_score": 100,
@@ -407,7 +435,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -463,7 +491,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "old_never_charged",
@@ -482,7 +512,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 30
+          "points": 30,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (2nd, 3rd para)"
         },
         {
           "kind": "impossible_markup",
@@ -503,7 +535,9 @@
               "EF-2026-000329"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "purchase cost (e-invoices): supporting evidence"
         },
         {
           "kind": "endless",
@@ -520,7 +554,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 35
+          "points": 35,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "no_saving",
@@ -537,7 +573,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         },
         {
           "kind": "above_fair_price",
@@ -556,7 +594,9 @@
               "EF-2026-000329"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "model estimate: supporting evidence"
         }
       ],
       "rule_score": 100,
@@ -565,7 +605,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -621,7 +661,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "old_never_charged",
@@ -640,7 +682,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 30
+          "points": 30,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (2nd, 3rd para)"
         },
         {
           "kind": "impossible_markup",
@@ -661,7 +705,9 @@
               "EF-2026-000500"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "purchase cost (e-invoices): supporting evidence"
         },
         {
           "kind": "endless",
@@ -678,7 +724,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 35
+          "points": 35,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "no_saving",
@@ -695,7 +743,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         },
         {
           "kind": "above_fair_price",
@@ -714,7 +764,9 @@
               "EF-2026-000500"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "model estimate: supporting evidence"
         }
       ],
       "rule_score": 100,
@@ -723,7 +775,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -782,7 +834,9 @@
               "EF-2026-001115"
             ]
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "purchase cost (e-invoices): supporting evidence"
         },
         {
           "kind": "pump",
@@ -806,7 +860,9 @@
               "EF-2026-001115"
             ]
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         }
       ],
       "rule_score": 65,
@@ -815,7 +871,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -871,7 +927,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 40
+          "points": 40,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-22 (2nd para)"
         },
         {
           "kind": "no_saving",
@@ -888,7 +946,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 25
+          "points": 25,
+          "legal_role": "evidence",
+          "legal_basis": "VM-75 187-22 (3rd para)"
         }
       ],
       "rule_score": 65,
@@ -897,7 +957,7 @@
       "level": "critical",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -951,7 +1011,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 52.5
+          "points": 52.5,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-25"
         }
       ],
       "rule_score": 52,
@@ -960,7 +1022,7 @@
       "level": "serious",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
@@ -1014,7 +1076,9 @@
             ],
             "einvoice_ids": []
           },
-          "points": 50.0
+          "points": 50.0,
+          "legal_role": "violation",
+          "legal_basis": "VM-75 187-25"
         }
       ],
       "rule_score": 50,
@@ -1023,7 +1087,7 @@
       "level": "serious",
       "status": "new",
       "created_at": "2026-12-02T21:35:08+05:00",
-      "updated_at": "2026-12-02T21:35:08+05:00",
+      "updated_at": "2026-12-03T12:40:19+05:00",
       "business_response": "",
       "committee_note": "",
       "history": [
